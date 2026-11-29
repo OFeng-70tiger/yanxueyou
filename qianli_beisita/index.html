@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>吴地时光机 · 千里研学 Citywalk 北寺塔图志（耆骥版）</title>
+<style>
+:root{
+  --bg:#fff8ec; --bg2:#fff3dd; --card:#ffffff;
+  --ink:#3d3226; --ink-soft:#6b5c48;
+  --blue:#3d9be9; --blue-deep:#1f6fb2;
+  --orange:#ff8a3d; --orange-deep:#e8641c;
+  --green:#57b26a; --green-deep:#2f8b47;
+  --yellow:#ffc53d; --yellow-deep:#e8a20a;
+  --pink:#ff7a7a;
+  --rounder:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--rounder);line-height:1.85;font-size:17px;
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(61,155,233,.10) 0 60px, transparent 61px),
+    radial-gradient(circle at 90% 4%, rgba(255,197,61,.14) 0 44px, transparent 45px),
+    radial-gradient(circle at 78% 18%, rgba(87,178,106,.08) 0 34px, transparent 35px);
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 90px}
+
+/* 顶部进度条 */
+#topbar{position:fixed;top:0;left:0;right:0;height:5px;background:transparent;z-index:99}
+#topbar i{display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--orange));}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;border-bottom:4px dashed var(--yellow);
+  background:linear-gradient(180deg,#bfe3ff 0%,#d9f0ff 34%,#fff3d6 78%,var(--bg) 100%)}
+/* 卡通太阳与云朵（CSS手绘） */
+.sun{position:absolute;top:34px;right:9%;width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#ffe28a,var(--yellow) 70%);
+  box-shadow:0 0 0 12px rgba(255,197,61,.25),0 0 0 26px rgba(255,197,61,.12)}
+.cloud{position:absolute;background:#fff;border-radius:60px;opacity:.9}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{top:52px;left:8%;width:120px;height:40px}
+.cloud.c1::before{width:52px;height:52px;top:-26px;left:20px}
+.cloud.c1::after{width:38px;height:38px;top:-16px;left:62px}
+.cloud.c2{top:120px;right:16%;width:92px;height:30px;opacity:.75}
+.cloud.c2::before{width:40px;height:40px;top:-20px;left:16px}
+.cloud.c2::after{width:28px;height:28px;top:-12px;left:50px}
+/* 卡通城门剪影 */
+.wall{position:absolute;bottom:0;left:0;right:0;height:64px;background:repeating-linear-gradient(90deg,#e9b98a 0 60px,#e2ac76 60px 120px);opacity:.5;
+  clip-path:polygon(0 100%,0 46%,7% 46%,7% 22%,13% 22%,13% 46%,30% 46%,30% 0,36% 0,36% 14%,44% 14%,44% 0,50% 0,50% 46%,68% 46%,68% 24%,74% 24%,74% 46%,88% 46%,88% 30%,94% 30%,94% 46%,100% 46%,100% 100%)}
+.hero-inner{position:relative;z-index:2;padding:56px 24px 84px;max-width:760px}
+.badge{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.92rem;letter-spacing:.18em;
+  border-radius:40px;padding:7px 24px;margin-bottom:22px;box-shadow:0 4px 0 var(--orange-deep);transform:rotate(-2deg)}
+.brand{font-size:clamp(2rem,6.8vw,3.1rem);font-weight:900;letter-spacing:.14em;margin-bottom:6px;
+  background:linear-gradient(90deg,var(--blue-deep),var(--green-deep) 40%,var(--orange-deep) 78%,var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(255,255,255,.9)) drop-shadow(0 6px 14px rgba(61,107,178,.25))}
+.brand-sub{font-size:clamp(1rem,3.4vw,1.3rem);font-weight:700;color:var(--ink);letter-spacing:.3em;margin-bottom:14px}
+.brand-emoji{font-size:2rem;letter-spacing:.4em;margin-bottom:10px}
+.hero p{color:var(--ink-soft);font-size:clamp(.95rem,2.7vw,1.05rem);max-width:600px;margin:0 auto}
+.hero-meta{margin-top:22px;font-weight:700;color:var(--blue-deep);font-size:.98rem;letter-spacing:.12em}
+.hero-meta span{margin:0 12px;color:var(--orange)}
+
+
+/* ===== 区块头 ===== */
+.sec-head{margin:52px 0 6px;display:flex;align-items:center;gap:16px}
+.sec-no{flex:none;width:56px;height:56px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;background:#fff;border:3px solid var(--blue);box-shadow:0 4px 0 rgba(61,155,233,.3);transform:rotate(-6deg)}
+.route2 .sec-no{border-color:var(--green);box-shadow:0 4px 0 rgba(87,178,106,.3);transform:rotate(6deg)}
+.sec-head h2{font-size:clamp(1.35rem,4.6vw,1.75rem);font-weight:900;letter-spacing:.06em}
+.sec-head .en{font-size:.78rem;color:var(--ink-soft);letter-spacing:.28em;margin-top:2px;font-weight:400}
+.sec-sub{color:var(--ink-soft);font-size:.97rem;margin:6px 0 0 72px}
+
+/* 卡片 */
+.card{background:var(--card);border:3px solid #f2e4c8;border-radius:26px;padding:26px 22px 24px;margin-top:28px;
+  position:relative;overflow:hidden;box-shadow:0 6px 0 rgba(226,172,118,.18);transition:transform .3s,box-shadow .3s}
+a.card{display:block;text-decoration:none;color:inherit}
+.card:hover{transform:translateY(-4px) rotate(.3deg);box-shadow:0 10px 0 rgba(226,172,118,.22)}
+.card.c1{border-color:#cfe8ff}
+.card.c2{border-color:#d8f0dc}
+.card .top-ico{position:absolute;top:-8px;right:14px;font-size:3.4rem;opacity:.16;transform:rotate(12deg)}
+.stopbadge{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-weight:900;
+  font-size:.9rem;letter-spacing:.14em;border-radius:30px;padding:4px 16px 4px 12px;margin-bottom:8px;box-shadow:0 3px 0 var(--blue-deep)}
+.route2 .stopbadge{background:var(--green);box-shadow:0 3px 0 var(--green-deep)}
+/* 名人堂徽章 */
+.pbadge{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:900;font-size:.9rem;
+  letter-spacing:.14em;border-radius:30px;padding:4px 16px 4px 12px;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--yellow-deep),#c47f08);box-shadow:0 3px 0 #a36805}
+.pbadge.up{background:linear-gradient(135deg,#7a5cc4,#5a3fa0);box-shadow:0 3px 0 #47307e}
+.pbadge.gold{background:linear-gradient(135deg,#c9492f,#9e2b22);box-shadow:0 3px 0 rgba(158,43,34,.3)}
+/* 名人堂持续补充提示 */
+.more-tip{margin-top:22px;text-align:center;color:var(--ink-soft);font-size:.92rem;
+  background:#fff;border:2px dashed var(--yellow-deep);border-radius:22px;padding:14px 18px}
+.more-tip b{color:var(--orange-deep)}
+.card h3{font-size:clamp(1.15rem,4vw,1.38rem);font-weight:900;letter-spacing:.04em;margin:2px 40px 6px 0}
+.card .tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--orange-deep);background:#fff3e4;
+  border-radius:30px;padding:2px 14px;margin:2px 6px 10px 0}
+.card p{color:var(--ink-soft);margin:8px 0;font-size:.99rem}
+.card p b{color:var(--ink)}
+.hl{color:var(--orange-deep);font-weight:700}
+/* 千里看点卡 */
+.key{background:linear-gradient(135deg,#fff8d6,#ffedb8);border:2px dashed var(--yellow-deep);
+  padding:12px 16px;border-radius:18px;color:var(--ink-soft);font-size:.94rem;margin-top:14px;position:relative}
+.key b{color:var(--orange-deep)}
+/* ===== 「千里」卷首语 ===== */
+.qintro{margin:18px 0 8px;background:linear-gradient(180deg,#fff8e0,#fffdf5);
+  border:2px solid var(--yellow-deep);border-radius:22px;padding:16px 20px 14px;
+  box-shadow:0 4px 0 rgba(232,162,10,.18)}
+.qintro h3{font-size:1.05rem;color:var(--orange-deep);letter-spacing:.03em;line-height:1.6}
+.qintro p{font-size:.95rem;color:var(--ink-soft);line-height:1.9;margin-top:8px}
+.qintro b{color:var(--orange-deep)}
+.key::before{content:"⭐ 千里看点卡";position:absolute;top:-14px;left:14px;background:var(--yellow);color:#5a4200;
+  font-size:.76rem;font-weight:900;border-radius:20px;padding:2px 14px;box-shadow:0 2px 0 var(--yellow-deep)}
+
+/* 图片区 */
+.media{margin:16px -4px 4px;border-radius:20px;overflow:hidden;border:3px solid #f2e4c8;position:relative;background:#fff}
+.card.c1 .media{border-color:#cfe8ff}
+.card.c2 .media{border-color:#d8f0dc}
+.media img{display:block;width:100%;height:clamp(210px,40vw,320px);object-fit:cover;transition:transform .6s}
+.card:hover .media img{transform:scale(1.02)}
+.media .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 8px;font-size:.8rem;font-weight:700;color:#fff;
+  background:linear-gradient(transparent,rgba(40,30,15,.72));letter-spacing:.08em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2 .media,.g3 .media{margin:0}
+.g2 img,.g3 img{height:clamp(150px,26vw,210px)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g3 .cap,.g2 .cap{font-size:.68rem;padding-top:16px}
+.vid video{display:block;width:100%;max-height:460px;background:#000}
+.vid .cap{position:absolute;top:10px;bottom:auto;padding:4px 12px;font-size:.76rem;background:rgba(255,138,61,.9);
+  border-radius:30px;left:12px;color:#fff;font-weight:700}
+
+/* ===== 段落导航（吸顶） ===== */
+.secnav{position:sticky;top:var(--stickH,0px);z-index:60;
+  margin:10px -18px 0;padding:10px 18px;display:flex;gap:8px;align-items:center;
+  background:rgba(255,248,236,.97);backdrop-filter:blur(8px);border-bottom:3px dashed var(--yellow);
+  overflow-x:auto;scrollbar-width:none}
+.secnav::-webkit-scrollbar{display:none}
+.secnav a{flex:none;text-decoration:none;font-size:.86rem;font-weight:700;color:var(--ink-soft);
+  background:#fff;border:2px solid #f2e4c8;border-radius:30px;padding:6px 15px;letter-spacing:.04em;
+  transition:transform .2s,background .2s,color .2s;white-space:nowrap}
+.secnav a:active{transform:scale(.95)}
+.secnav a.num{min-width:36px;text-align:center;padding:6px 0;font-family:Georgia,serif;font-size:.92rem;
+  border-color:var(--orange);color:var(--orange-deep)}
+.secnav a.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 3px 0 var(--blue-deep)}
+.secnav a.num.on{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 3px 0 var(--orange-deep)}
+.secnav .lb{flex:none;font-size:.82rem;font-weight:700;color:var(--ink-soft);letter-spacing:.06em;white-space:nowrap}
+.secnav .stops{display:contents}
+@media(max-width:560px){
+  .secnav{flex-wrap:wrap;justify-content:center;row-gap:6px}
+  .secnav .stops{display:flex;width:100%;justify-content:center;align-items:center;gap:8px}
+}
+[data-anchor]{scroll-margin-top:180px}
+
+/* 提示条 */
+.tip{margin-top:36px;border-radius:24px;padding:22px 20px 20px;position:relative;text-align:center;
+  background:linear-gradient(135deg,#eaf5ff,#e3f8e8);border:3px solid #bfe3c9;color:var(--ink-soft);font-size:.95rem}
+.tip .tip-head{display:inline-block;font-weight:900;color:var(--blue-deep);font-size:1.02rem;letter-spacing:.08em;
+  background:#fff;border-radius:30px;padding:7px 22px;box-shadow:0 3px 0 rgba(61,155,233,.22)}
+.tip p{margin:14px 0 0;background:rgba(255,255,255,.75);border-radius:16px;padding:14px 16px;text-align:left}
+.tip .seal{position:absolute;right:16px;top:-15px;background:#fff;border:3px solid var(--orange);color:var(--orange-deep);
+  border-radius:14px;padding:2px 12px;font-weight:900;transform:rotate(-4deg)}
+
+/* ===== 报名须知 ===== */
+.notes{display:grid;gap:14px;margin-top:26px}
+.note{background:var(--card);border:3px solid #f2e4c8;border-radius:22px;padding:18px 20px 16px;
+  box-shadow:0 6px 0 rgba(226,172,118,.16)}
+.note b{display:inline-flex;align-items:center;gap:8px;font-size:1.04rem;color:var(--orange-deep);letter-spacing:.06em}
+.note p{margin-top:6px;color:var(--ink-soft);font-size:.97rem}
+.note p b{display:inline;color:var(--ink);font-size:inherit}
+
+/* ===== 带队讲师 ===== */
+.teacher{display:block;margin:26px auto 0;max-width:400px;text-align:center;text-decoration:none;
+  background:var(--card);border:3px solid #f2e4c8;border-radius:26px;padding:20px 18px 20px;
+  box-shadow:0 6px 0 rgba(226,172,118,.18);transition:transform .3s,box-shadow .3s}
+.teacher:hover{transform:translateY(-4px);box-shadow:0 10px 0 rgba(226,172,118,.24)}
+.teacher img{display:block;width:clamp(200px,52vw,300px);margin:0 auto;border-radius:16px;
+  border:3px solid var(--yellow);box-shadow:0 8px 20px rgba(226,172,118,.35)}
+.teacher .t-name{margin-top:14px;font-weight:900;font-size:1.02rem;color:var(--ink);letter-spacing:.06em}
+.teacher .t-sub{font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+.teacher .t-link{display:inline-block;margin-top:10px;font-size:.9rem;font-weight:700;color:var(--orange-deep);
+  background:#fff3e4;border-radius:30px;padding:5px 20px;letter-spacing:.08em;
+  box-shadow:0 3px 0 var(--orange-deep)}
+.teacher:hover .t-link{background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange-deep)}
+
+/* 底部 */
+footer{margin-top:70px;text-align:center;color:var(--ink-soft);font-size:.86rem}
+footer .big{font-size:1.25rem;font-weight:900;letter-spacing:.2em;
+  background:linear-gradient(90deg,var(--blue-deep),var(--orange-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 动画 */
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.fade{opacity:0;animation:popIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .badge{animation-delay:0s}.brand{animation-delay:.08s}.brand-sub{animation-delay:.16s}
+.brand-emoji{animation-delay:.22s}.hero p{animation-delay:.3s}.hero-meta{animation-delay:.42s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sun{animation:floaty 5s ease-in-out infinite}
+.cloud{animation:floaty 7s ease-in-out infinite}
+.cloud.c2{animation-delay:1.2s}
+
+.route{display:none}
+.route.on{display:block;animation:popIn .45s ease}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .card{padding:20px 16px 18px}
+  .g3{grid-template-columns:1fr 1fr}
+  .g3 img{height:150px}
+  .sec-sub{margin-left:0}
+}
+@media(min-width:641px){
+  .spots{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start;grid-auto-flow:dense}
+  .card-big{grid-column:1/-1}
+}
+</style>
+<style>
+/* 照片待补占位框：用户提供照片后整块替换为 .media><img> 即可 */
+.media.ph{display:flex;align-items:center;justify-content:center;min-height:210px;
+  background:repeating-linear-gradient(45deg,#fffdf6 0 18px,#fff6e4 18px 36px);
+  border:3px dashed #d9b873;color:#8a6530;font-weight:700;letter-spacing:.08em;text-align:center;padding:12px}
+.media.ph span{font-size:.9rem}
+.g2 .media.ph,.g3 .media.ph{min-height:150px}
+/* 牌楼古今对比：一横一竖，上下排列、宽度统一、不裁切 */
+.stack{display:block}
+.stack .media{margin:10px 0 0}
+.stack .media:first-child{margin-top:0}
+.stack .media img{height:auto;object-fit:contain}
+.stack .media.noborder{border:0}
+/* 楠木内柱竖图原比例过长，按竖版 3:4（高:宽=4:3）居中裁切显示，原图不动 */
+.stack .media img[alt="楠木内柱"]{aspect-ratio:3/4;object-fit:cover}
+.teacher .ph{border:3px dashed #d9b873;background:#fff9ea;color:#8a6530;font-weight:700;
+  width:clamp(200px,52vw,300px);height:220px;display:flex;align-items:center;justify-content:center;
+  border-radius:16px;margin:0 auto;font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="topbar"><i id="pb"></i></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="wall"></div>
+  <div class="hero-inner">
+    <div class="badge fade">🌿 耆骥千里版 · City Walk</div>
+    <div class="brand fade">吴地时光机</div>
+    <div class="brand-sub fade">文史研学 CITYWALK · 千里北寺塔图志</div>
+    <div class="brand-emoji fade">🗼 ⛩️ 📜 🪵 🌳 🚶‍♂️‍➡️</div>
+    <p class="fade">先有报恩寺，后有北寺塔。六站慢走，从申祠牌楼到记功碑：看一座消失的大殿、读一张宋代城市图、认一殿明代楠木——边走边聊，读懂苏州古城的垂直坐标。</p>
+    <div class="hero-meta fade"><span>◆</span>北寺塔线 · 古城地标寻踪<span>◆</span><br>六站打卡 · 半日慢游</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== 段落导航（吸顶） ===== -->
+  <nav class="secnav" id="secnav">
+    <a href="#notes">📋 报名须知</a>
+    <a href="#teacher">🧑‍🏫 带队讲师</a>
+    <span class="stops">
+      <span class="lb">🚩 六站打卡</span>
+      <a href="#" class="num" data-stop="1">1</a>
+      <a href="#" class="num" data-stop="2">2</a>
+      <a href="#" class="num" data-stop="3">3</a>
+      <a href="#" class="num" data-stop="4">4</a>
+      <a href="#" class="num" data-stop="5">5</a>
+      <a href="#" class="num" data-stop="6">6</a>
+    </span>
+  </nav>
+
+  <!-- ===== 关于「千里」 ===== -->
+  <div class="qintro">
+    <h3>🌿 关于「千里」——这套长者研学线路的名字</h3>
+    <p>曹操《龟虽寿》有名句：「<b>老骥伏枥，志在千里；烈士暮年，壮心不已</b>。」——年长的骏马虽伏在马槽边，胸中仍装着千里的远方。</p>
+    <p>这套线路专为长者而设，取名「<b>千里</b>」，正是取这份心意：<b>脚步可以放慢，眼光仍要放远</b>。愿每一位同行的老友，都在熟悉的街巷里走出新的天地——看一回苏州，便多一分「志在千里」的少年心气。</p>
+    <p>所以本页里的每一段小提示，都叫「<b>千里看点卡</b>」：不为考记忆，只为给您一个由头——边走、边看、边聊。</p>
+  </div>
+
+  <div class="route on" id="r1">
+    <div class="sec-head">
+      <div class="sec-no">🗼</div>
+      <div><h2>苏州北寺塔 · 千里同行集合！</h2><div class="en">SUZHOU BAO'EN TEMPLE PAGODA</div></div>
+    </div>
+    <p class="sec-sub">主题：古城地标 · 寺与塔分开说，遗址与老照片对照看。全程步行，半日可游。</p>
+
+    <!-- ===== 北寺塔前置简介（不计站号） ===== -->
+    <div class="card c1">
+      <div class="top-ico">🗼</div>
+      <h3>北寺塔 · 寺是寺，塔是塔</h3>
+      <p class="sec-sub" style="margin:0 0 6px 0">先有报恩寺，后有北寺塔</p>
+      <div class="media"><img src="images/01_beisita_quanjing.jpg" loading="lazy"></div>
+      <p>塔和寺要分开说：报恩寺始建于三国吴赤乌年间，相传孙权为报母恩而建；第一座塔要到南朝梁才有（一说中大通四年 532 年，僧正慧募建，十一层），比寺晚了约二百五十年；今天这座塔是南宋重建的，建塔延续到 1155 年，距今八百多年，高 78.6 米（另有 76 米一说），砖身木檐——1860 年那场战火只烧掉了外层的木檐、平座与栏杆，砖的塔身烧不掉，1900 年重修木构，也就是今天看到的木檐。</p>
+      <div class="key">看点：先有「报恩」的心，才有这座塔——寺比塔早了约二百五十年。苏州古城限高 24 米，大约就是这座塔的第三层。</div>
+    </div>
+
+
+    <div class="spots">
+    <div class="card c1">
+      <div class="top-ico">⛩️</div>
+      <div class="stopbadge">🚩 第一站</div>
+      <h3>山门 · 牌楼</h3>
+      <span class="tag">🏷️ 明代石柱木构</span><span class="tag">🏷️ 苏州仅存</span>
+      <p class="sec-sub" style="margin:0 0 6px 0">申时行祠牌楼 · 1979 年移建</p>
+      <div class="g2 stack"><div class="media"><img src="images/03_pailou_laozhao.jpg" loading="lazy"></div><div class="media"><img src="images/04_pailou_xinzhao.jpg" loading="lazy"></div></div>
+      <p>进门之前先回头：这座牌楼不是报恩寺的原生建筑，它是明代万历年间内阁首辅申时行家祠堂门前的牌楼，1979 年 9 月移建到这里。四柱三间五楼、飞檐翘角，中柱高近 10 米、每柱重约 8 吨，斗拱用香樟木，是苏州仅存的明代石柱木构大型牌楼。</p>
+      <div class="key">看点：同一座牌楼，挂什么匾就讲什么故事——申祠原额「忠良柱石」、赵朴初题「知恩报恩」、今为书法家华人德先生书「报恩寺」，背面「北塔胜迹」。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🏛️</div>
+      <div class="stopbadge">🚩 第二站</div>
+      <h3>塔前广场 · 消失的大雄宝殿</h3>
+      <span class="tag">🏷️ 遗址三证</span><span class="tag">🏷️ 有塔无殿</span>
+      <p class="sec-sub" style="margin:0 0 6px 0">脚下这片高低不平，就是殿基</p>
+      <div class="g2 stack"><div class="media"><img src="images/05_dadian_xianchang1.jpg" loading="lazy"></div><div class="media"><img src="images/06_dadian_xianchang2.jpg" loading="lazy"></div></div>
+      <p>进寺迎面这片广场，原来站着大雄宝殿：民国十年（1921）由盛宣怀夫人庄氏与李朴诚资助重建，上世纪 60 年代因年久坍毁被拆除，此后报恩寺「有塔无殿」。站在广场上，当年的殿基还认得出来——周边香樟树根把残存台基拱得高低起伏，这一片「不平」就是大殿站过的证据。广场正中是笑口常开的弥勒，与它相对而立的是韦陀；别处寺院这一前一后都供在天王殿内，报恩寺不设天王殿，它们就露天站在大殿的旧基上。</p>
+      <div class="key">看点：遗址三证——露天的弥勒与韦陀、香樟树根拱起的残基、老照片里尚存的大殿。看「少了什么」，比看「有什么」更有意思。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🖼️</div>
+      <div class="stopbadge">🚩 第三站</div>
+      <h3>姑苏繁华图 · 32 米漆画长廊</h3>
+      <span class="tag">🏷️ 徐扬《盛世滋生图》</span><span class="tag">🏷️ 12 块立屏</span>
+      <p class="sec-sub" style="margin:0 0 6px 0">节选放大 · 不是等比全卷</p>
+      <div class="g2 stack"><div class="media"><img src="images/07_qianmen_diaoqiao.jpg" loading="lazy"></div><div class="media"><img src="images/08_qihua_changlang.jpg" loading="lazy"></div></div>
+      <p>山门内东侧长廊陈列巨型漆画，以清·徐扬《盛世滋生图》（即《姑苏繁华图》）为蓝本，长约 32 米、高 2 米，由 12 块立屏拼成。它常被写作「漆雕」，其实是漆画——只因制作单位是苏州漆器雕刻厂，厂名里的「雕刻」被一路传抄成了工艺名。原作只有 36.5 厘米高、1241 厘米长；若按 2 米高等比放大，长度应约 68 米——可它只有 32 米，说明它没有把全卷等比放大，而是节选后重新编排的。作者徐扬是苏州人，住阊门内专诸巷，1751 年乾隆南巡时献画入如意馆。画中人物实为四千余人（旧说「一万二千人」系讹传）。</p>
+      <div class="key">看点：名字叫「全卷放大」，其实只用到原画的一半——比例尺会说话。画里能找到阊门、山塘街和北寺塔，都是我们走过的现场。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🪵</div>
+      <div class="stopbadge">🚩 第四站</div>
+      <h3>楠木观音殿</h3>
+      <span class="tag">🏷️ 苏州现存最完整明代古建</span><span class="tag">🏷️ 须弥座为南宋原物</span>
+      <p class="sec-sub" style="margin:0 0 6px 0">不染尘 · 宋座明殿</p>
+      <div class="g2 stack"><div class="media"><img src="images/09_guanyindian_yinxing.jpg" loading="lazy"></div><div class="media"><img src="images/10_nanmu_neizhu.jpg" loading="lazy"></div></div>
+      <p>寺东隅「不染尘」观音殿，重檐歇山顶、面阔五间，内柱皆用楠木，俗称楠木观音殿，是苏州现存最完整的明代古建筑之一。「不染尘」三个字不是形容木头：明·杨循吉《重创不染尘观音殿记》里写，旧菩萨像「以七宝末和泥而成，端颜妙丽，飞尘不集其上，故称不染尘观音」——是像不染尘。殿是明的，正中青石须弥座是南宋原物；顶板还保存着明代彩绘数十幅。楠木自带香气、驱虫耐腐，四百年不朽不蛀。苏州另一座楠木殿，是文庙大成殿的五十根金丝楠木柱。</p>
+      <div class="key">看点：一个名字，佛意与材料学两头都对上——这才是苏州人的讲究。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🏞️</div>
+      <div class="stopbadge">🚩 第五站</div>
+      <h3>梅圃</h3>
+      <span class="tag">🏷️ 5250 平方米</span><span class="tag">🏷️ 1986—1987 年修复</span>
+      <p class="sec-sub" style="margin:0 0 6px 0">寺中藏园 · 黄石假山与水中塔影</p>
+      <div class="g2 stack"><div class="media"><img src="images/11_meipu_jiashan.jpg" loading="lazy"></div><div class="media"><img src="images/12_meipu_shuibian.jpg" loading="lazy"></div></div>
+      <p>塔东北隅的梅圃，5250 平方米，原是报恩寺的后花园，解放后荒废，1986—1987 年修复成园。园门一座黄石假山高 5 米，园中主体是飞英堂——五楹四面厅，以朝北为正面，夏秋在厅北平台荫影中赏水景。苏州园林多用太湖石、讲究「瘦透漏皱」；这里用的是黄石，棱角分明、浑厚刚毅，堆出来的是一座「野」的山。清池分三支，名「花溪」「芹涧」「蒲湾」，蒲湾上一架廊桥，额题「漾碧」。「疏影」「暗香」出自林逋咏梅「疏影横斜水清浅，暗香浮动月黄昏」——园以梅为主题，亭名即诗。</p>
+      <div class="key">看点：园是新的，借来的景是老的——山顶水边，都是看塔的好位置。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🪨</div>
+      <div class="stopbadge">🚩 第六站</div>
+      <h3>张士诚记功碑</h3>
+      <span class="tag">🏷️ 元代石雕</span><span class="tag">🏷️ 碑面无一字</span>
+      <p class="sec-sub" style="margin:0 0 6px 0">亭额「武梁遗轨」· 118 人深浮雕</p>
+      <div class="g2 stack"><div class="media "><img src="images/13_jigongbei_laozhao.jpg" loading="lazy"><div class="cap">老照片 · 当年碑置于北寺塔前</div></div><div class="media noborder"><img src="images/14_jigongbei_gaoqing.jpg" loading="lazy"><div class="cap">石碑高清特写</div></div></div>
+      <p>观音殿与塔之间有两座亭：圆的是廉泉亭，方亭悬匾「武梁遗轨」，内藏一块罕见的元代石雕，本名「隆平造像碑」，青石质，高 3.06 米、宽 1.46 米，上下四段共刻 118 人，深浮雕。碑面通篇无铭文、碑额框内空无一字——学界推测是朱元璋灭张士诚后磨去了题刻。题「武梁遗轨」的吴荫培是光绪十六年探花，从艺术风格断代；李根源看过实物猜是三国时刻的，题「赤乌垂迹」；金松岑先后七次到现场考察，把冠服旗幡一件件比对，确证是元代雕刻。碑记元至正十八年（1358，另有十九年一说）张士诚宴请元使的场面。</p>
+      <div class="key">看点：三人三块匾，最后胜出的是跑现场最多的那一个。</div>
+    </div>
+
+    </div>
+
+    <div class="tip">
+      <span class="seal">学</span>
+      <div class="tip-head">🎈 给老友们的温馨提示</div>
+      <p>本线路全程位于报恩寺（北寺塔）内，适合半日慢游：开场先在塔下听北寺塔简介，再看牌楼与塔前殿基、漆画长廊与楠木观音殿，最后到梅圃与记功碑。六站走完，回到塔下聊聊今天的新发现。</p>
+    </div>
+  </div>
+
+  <!-- ===== 带走三句话 ===== -->
+  <div class="sec-head" id="takeaway" data-anchor>
+    <div class="sec-no">✨</div>
+    <div><h2>带走三句话</h2><div class="en">TAKEAWAY</div></div>
+  </div>
+  <div class="card c1">
+    <p><b>有塔没有殿</b>：报恩寺的大雄宝殿消失了几十年，只剩塔前一片高低不平的台地。</p>
+    <p><b>不在主轴线上的楠木殿</b>：谁能想到，这座观音殿竟是一座明代楠木殿。</p>
+    <p><b>一座塔看着一座城</b>：苏州古城限高 24 米，大约就是它的第三层。</p>
+  </div>
+
+  <!-- ===== 报名须知 ===== -->
+  <div class="sec-head" id="notes" data-anchor>
+    <div class="sec-no">📋</div>
+    <div><h2>报名须知</h2><div class="en">BOOKING NOTES</div></div>
+  </div>
+  <div class="notes">
+    <div class="note"><b>👥 同行方式</b><p>可个人报名，也欢迎<b>老友结伴</b>同行；如需家人陪同参加，请提前报备确认。</p></div>
+    <div class="note"><b>🎒 成团规模</b><p>每团上限 <b>25 人</b>，报满即截止。</p></div>
+    <div class="note"><b>🎯 适合人群</b><p>本线路为长者研学设计，适合 <b>55 岁以上</b>、行动自如的活力长者参加。</p></div>
+    <div class="note"><b>🎁 有奖闯关</b><p>全程设有 <b>多个有奖竞猜答题关卡</b>，更有<b>彩蛋大奖</b>等着你来夺取！</p></div>
+  </div>
+
+  <!-- ===== 带队讲师 ===== -->
+  <div class="sec-head" id="teacher" data-anchor>
+    <div class="sec-no">🧑‍🏫</div>
+    <div><h2>带队讲师</h2><div class="en">YOUR GUIDE</div></div>
+  </div>
+  <a class="teacher" href="https://ofeng-70tiger.github.io/shiguangji/Teacher%20introduce/" target="_blank" rel="noopener">
+    <img src="images/02_jiangshi_fengzi.jpg" loading="lazy">
+    <p class="t-name">封子老师</p>
+    <p class="t-sub">姑苏区老年大学特聘文史讲师 · 苏州本土文旅内容创作者</p>
+    <p class="t-link">教师风采，请点这里 →</p>
+  </a>
+
+  <footer>
+    <div style="margin-bottom:14px;font-size:1.4rem">🗼 ⛩️ ⛵</div>
+    <p class="big">吴地时光机 · 文史研学系列</p>
+    <p style="margin-top:8px">耆骥千里版 ｜ 图文素材 · 实景拍摄｜北寺塔单线六站，可微信转发</p>
+  </footer>
+</div>
+<script>
+var pb=document.getElementById('pb');
+addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  pb.style.width=(h>0?(scrollY/h*100):0)+'%';
+},{passive:true});
+
+var v=document.querySelector('video');
+if(v){v.addEventListener('play',function(){v.setAttribute('controls','')});}
+
+/* ===== 段落导航：吸顶偏移 + 跳转 + 高亮 ===== */
+(function(){
+  var nav=document.getElementById('secnav');
+  function syncStick(){
+    document.documentElement.style.setProperty('--stickH', '0px');
+  }
+  syncStick(); addEventListener('resize',syncStick); addEventListener('orientationchange',syncStick);
+
+  // 给两条线路的站点卡编号 1-4
+  [].slice.call(document.querySelectorAll('.route')).forEach(function(r){
+    [].slice.call(r.querySelectorAll('.spots > .card')).slice(0,6).forEach(function(c,i){
+      c.dataset.stop=String(i+1); c.setAttribute('data-anchor','');
+    });
+  });
+
+  function curStops(){
+    var r=document.querySelector('.route.on');
+    return r? [].slice.call(r.querySelectorAll('.spots > .card')).slice(0,6) : [];
+  }
+  function navH(){ return nav.offsetHeight + 12; }
+  function goTo(el){
+    if(!el) return;
+    var y=el.getBoundingClientRect().top + scrollY - navH();
+    scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  }
+
+  [].slice.call(nav.querySelectorAll('a')).forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      if(a.dataset.stop){ goTo(curStops()[+a.dataset.stop-1]); }
+      else { goTo(document.querySelector(a.getAttribute('href'))); }
+    });
+  });
+
+  // 滚动时高亮当前站点
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting || !en.target.dataset.stop) return;
+      [].slice.call(nav.querySelectorAll('a.num')).forEach(function(x){
+        x.classList.toggle('on', x.dataset.stop===en.target.dataset.stop);
+      });
+    });
+  },{rootMargin:'-38% 0px -52% 0px'});
+  addEventListener('load',function(){
+    [].slice.call(document.querySelectorAll('.route .spots > .card')).forEach(function(c){obs.observe(c);});
+  });
+})();
+</script>
+</body>
+</html>
