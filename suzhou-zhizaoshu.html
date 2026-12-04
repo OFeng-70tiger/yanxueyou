@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从织造署到振华女校｜苏州十中·网师园·南园宾馆文史导览</title>
+<style>
+:root{
+  --paper:#f7f4ec;
+  --paper-deep:#efe9dc;
+  --card:#fffdf8;
+  --ink:#2b2622;
+  --ink-soft:#5c534a;
+  --muted:#857b6e;
+  --line:#ded6c8;
+  --accent:#8a3b32;
+  --accent-soft:#f2e5e0;
+  --green:#3f6152;
+  --green-soft:#e7efea;
+  --gold:#a87b3c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:600;color:var(--ink);line-height:1.35}
+h1{font-size:2.1rem;margin:.2rem 0 .6rem}
+h2{font-size:1.6rem;margin:0 0 1rem;padding-bottom:.55rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.18rem;margin:1.7rem 0 .6rem}
+h4{font-size:1.02rem;margin:1.1rem 0 .4rem}
+p{margin:.65rem 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{color:var(--accent);font-weight:600}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  height:58px;display:flex;align-items:center;gap:14px;
+  padding:0 24px;
+  background:rgba(247,244,236,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .mark{font-family:"Songti SC","STSong",serif;font-size:1.15rem;letter-spacing:.08em;color:var(--accent)}
+.topbar .sub{font-size:.82rem;color:var(--muted);letter-spacing:.04em}
+.topbar .spacer{flex:1}
+.topbar .mini{font-size:.82rem;color:var(--muted)}
+.hero{
+  padding:56px 24px 40px;
+  background:linear-gradient(180deg,#fbf9f3 0%,var(--paper) 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{max-width:1080px;margin:0 auto}
+.hero .eyebrow{font-size:.82rem;letter-spacing:.22em;color:var(--accent);margin-bottom:.6rem}
+.hero .lead{font-size:1.08rem;color:var(--ink-soft);max-width:760px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tag{font-size:.78rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft)}
+.layout{max-width:1080px;margin:0 auto;padding:34px 24px 80px;position:relative}
+main{min-width:0}
+section{scroll-margin-top:82px;margin-bottom:60px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-no{font-family:"Songti SC",serif;font-size:.95rem;color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0}
+.card.tint{background:var(--paper-deep)}
+.card.accent{background:var(--accent-soft);border-color:#dcc7c0}
+.card.green{background:var(--green-soft);border-color:#cfded4}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.k{display:block;font-size:.78rem;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.v{font-size:1.02rem;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--paper-deep);font-family:"Songti SC",serif;font-weight:600;color:var(--ink)}
+td:first-child{white-space:nowrap;font-weight:600;color:var(--accent)}
+.timeline{position:relative;margin:18px 0 18px 8px;padding-left:26px;border-left:1px solid var(--line)}
+.timeline .item{position:relative;margin-bottom:18px}
+.timeline .item:before{content:"";position:absolute;left:-32px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--card);box-shadow:0 0 0 1px var(--accent)}
+.timeline .year{font-family:"Songti SC",serif;color:var(--accent);font-weight:600;margin-right:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--green);font-family:"Songti SC",serif}
+details p{margin-top:10px;color:var(--ink-soft)}
+blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--accent);background:var(--card);color:var(--ink-soft);font-family:"Songti SC","STSong",serif;font-size:1.05rem}
+.quote-from{display:block;margin-top:6px;font-size:.8rem;color:var(--muted);font-family:sans-serif}
+.note{font-size:.86rem;color:var(--muted)}
+ul,ol{padding-left:1.4rem;margin:.6rem 0}
+li{margin:.32rem 0}
+.fix{background:var(--accent-soft);border:1px solid #dcc7c0;border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:12px 0}
+.fix .bad{color:var(--accent);font-weight:600}
+.fix .good{color:var(--green);font-weight:600}
+.sidebar{
+  position:fixed;top:78px;right:24px;width:238px;max-height:calc(100vh - 100px);
+  overflow:auto;padding:16px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+}
+.sidebar h4{margin:0 0 10px;font-size:.82rem;letter-spacing:.14em;color:var(--muted);font-family:sans-serif;font-weight:500}
+.sidebar a{display:block;padding:6px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--ink-soft);font-size:.88rem;line-height:1.45}
+.sidebar a:hover{background:var(--paper-deep);text-decoration:none}
+.sidebar a.active{border-left-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+@media(max-width:1180px){.sidebar{display:none}}
+.toc-fab{display:none;position:fixed;right:18px;bottom:76px;z-index:60;border:none;border-radius:999px;background:var(--accent);color:#fff;padding:11px 17px;font-size:.9rem;box-shadow:0 4px 14px rgba(60,30,20,.18);cursor:pointer}
+.toc-mask{display:none;position:fixed;inset:0;background:rgba(30,24,18,.32);z-index:70}
+.toc-panel{display:none;position:fixed;right:0;bottom:0;top:0;width:min(84vw,320px);background:var(--card);z-index:80;padding:64px 18px 24px;overflow:auto;box-shadow:-6px 0 24px rgba(40,30,20,.12)}
+.toc-panel.open{display:block}
+.toc-mask.open{display:block}
+.toc-panel h4{margin:0 0 12px}
+.toc-panel a{display:block;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink-soft);font-size:.94rem}
+.toc-panel a.active{color:var(--accent);font-weight:600}
+.toc-close{position:absolute;top:16px;right:18px;border:none;background:none;font-size:1.5rem;color:var(--muted);cursor:pointer}
+@media(max-width:1180px){.toc-fab{display:block}}
+.to-top{display:none;position:fixed;right:18px;bottom:18px;z-index:60;border:1px solid var(--line);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 14px;font-size:.84rem;cursor:pointer;box-shadow:0 3px 12px rgba(60,30,20,.10)}
+.to-top.show{display:block}
+.relation{width:100%;height:auto;display:block;margin:18px 0}
+.legend{font-size:.82rem;color:var(--muted)}
+.src{font-size:.86rem;color:var(--ink-soft)}
+.src li{margin:.45rem 0;word-break:break-word}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.84rem}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .topbar,.sidebar,.toc-fab,.toc-mask,.toc-panel,.to-top{display:none !important}
+  .hero{padding:0 0 16px;background:#fff}
+  .layout{max-width:none;padding:0}
+  section{page-break-inside:avoid;margin-bottom:24px}
+  .card,.timeline,table,details{background:#fff}
+  details{display:block}
+  details:not([open]) > :not(summary){display:block !important}
+  details summary{list-style:none}
+  a{color:var(--ink);text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="mark">从织造署到振华</span>
+  <span class="sub">苏州十中 · 网师园 · 南园宾馆</span>
+  <span class="spacer"></span>
+  <span class="mini">文史导览 · 点击目录跳转</span>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">一街之隔，三处文脉</div>
+    <h1>一座皇家织造署，一所百年女校，一个家族的化私为公</h1>
+    <p class="lead">从十全街向北，网师园、南园宾馆与苏州十中几乎连成一线。它们被同一条线索串起：清代皇家丝绸工场 → 振华女校 → 辛亥元老何澄与夫人王季山 → 核物理学家何泽慧。本页把现场打卡点、讲解词、家族关系与考据辨析整理在一起，供 Citywalk 讲解与深度学习使用。</p>
+    <div class="meta">
+      <span class="tag">全国重点文物保护单位</span>
+      <span class="tag">振华女校 1906—2026</span>
+      <span class="tag">何泽慧 · 中国的居里夫人</span>
+      <span class="tag">网师园 · 世界遗产</span>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+<aside class="sidebar" aria-label="章节目录">
+  <h4>目 录</h4>
+  <a href="#sec-intro">00 一页速览与三处辨误</a>
+  <a href="#sec-site">01 织造署旧址：现场打卡点</a>
+  <a href="#sec-craft">02 苏州织造：制度与工艺</a>
+  <a href="#sec-history">03 旧址沿革与瑞云峰</a>
+  <a href="#sec-school">04 苏州十中：百年校史</a>
+  <a href="#sec-people">05 两代校长与名人校友</a>
+  <a href="#sec-he">06 何家脉络与网师园</a>
+  <a href="#sec-nanyuan">07 南园宾馆：灌木楼</a>
+  <a href="#sec-route">08 一条可走的讲解路线</a>
+  <a href="#sec-notes">09 考据与口径提醒</a>
+  <a href="#sec-visit">10 参观实用信息</a>
+  <a href="#sec-sources">11 资料来源</a>
+</aside>
+
+<main>
+
+<section id="sec-intro">
+  <div class="sec-head"><span class="sec-no">00</span><h2>一页速览与三处辨误</h2></div>
+  <div class="grid3">
+    <div class="card"><span class="k">地点</span><span class="v">姑苏区带城桥下塘18号，苏州十中本部校园西南部；网师园北门在其南侧。</span></div>
+    <div class="card"><span class="k">身份</span><span class="v">江南三织造中现存遗迹最多的一处；2013年3月5日列为第七批全国重点文物保护单位。</span></div>
+    <div class="card"><span class="k">核心人物链</span><span class="v">王谢长达 → 王季山（四女）嫁何亚农 → 何泽慧（次女）→ 振华校友、核物理学家。</span></div>
+  </div>
+
+  <h3>你给的脉络里，有三处需要在讲解时修正</h3>
+  <div class="fix">
+    <p><span class="bad">原说法：</span>“首任校长王谢成”——应为 <strong>王谢长达</strong>（语音笔误），振华女校创办人、首任主事者。她的三女王季玉是第二任校长。</p>
+    <p><span class="good">准确说法：</span>嫁给何澄（字亚农）的是王谢长达的<strong>四女王季山</strong>（亦作王季珊），不是三女王季玉。何泽慧是何澄与王季山的<strong>次女</strong>，6岁入外祖母创办的振华女校。</p>
+  </div>
+  <div class="fix">
+    <p><span class="bad">原说法：</span>“南园宾馆的冠云楼是何家当年住过的地方”——检索不到权威依据。</p>
+    <p><span class="good">准确说法：</span>何家在南园宾馆的旧居是<strong>灌木楼</strong>，今天为<strong>9号楼“兰竹精舍”</strong>；何泽慧与钱三强抗战前曾住灌木楼东斋。“冠云楼/冠云峰”在留园，与何家无关，应为名称混淆。</p>
+  </div>
+  <div class="fix">
+    <p><span class="bad">常见误说：</span>“曹寅是首任苏州织造”“织造署就是大观园原型”“李政道是振华女校在册学生”。</p>
+    <p><span class="good">准确说法：</span>织署设于1674年，曹寅1690年才任苏州织造；“大观园原型”是红学推论而非史实；李政道属东吴附中并入体系形成的十中校友，非振华在册学生。</p>
+  </div>
+</section>
+
+<section id="sec-site">
+  <div class="sec-head"><span class="sec-no">01</span><h2>织造署旧址：现场打卡点与动线</h2></div>
+  <p>建议按<strong>官署遗建 → 行宫遗建 → 西花园核心</strong>的顺序讲，逻辑最顺。实际开放区域以校方现场指引为准。</p>
+
+  <table>
+    <thead><tr><th>点位</th><th>看什么</th><th>一句话讲解</th></tr></thead>
+    <tbody>
+      <tr><td>头门</td><td>硬山造，面阔三间13.4米、进深6.4米；脊柱间设将军门三座，门簪、抱框、下槛、砷石多为原物</td><td>“这是当年的机关大门，规格不是普通宅第，而是直属内务府的皇家机构。”</td></tr>
+      <tr><td>石狮与碑刻</td><td>大门外石狮；顺治四年《织造经制记》及顺治、乾隆、同治修建碑记共五方，含同治十一年《重建苏州织造署记》</td><td>“碑是织造署的档案，同治那块还纠正过前人记载的错误。”</td></tr>
+      <tr><td>仪门</td><td>面阔五间，正三间鱼龙吻脊、东西梢间哺鸡脊；方砖铺地、覆盆式柱础，梁架前后双川</td><td>“五开间、鱼龙吻脊，是官署身份的硬指标。”</td></tr>
+      <tr><td>长廊·多祉轩</td><td>长廊接仪门处为歇山半亭；多祉轩（亦作多祉堂）为歇山式方亭，山墙面嵌三方碑刻</td><td>“这一段已不是办公区，而是行宫花园的遗建。”</td></tr>
+      <tr><td>瑞云峰</td><td>水池中的太湖石峰，高5.12米、宽3.25米；池周湖石驳岸、假山、石桥、平台</td><td>“它是北宋花石纲遗物，比织造署还早六百年。”</td></tr>
+      <tr><td>龙井·水海</td><td>多祉轩北侧龙井，“龙井”二字为瓦翁题；原雕龙井栏残件存校史陈列室</td><td>“相传为织署旧物；严格说原物归属已有争议，讲时宜用‘旧称’。”</td></tr>
+      <tr><td>振华旧址建筑</td><td>太炎楼、振华堂、长达图书馆（蔡元培题匾）、伟绩长留碑、来今雨斋、紫藤绿荫廊</td><td>“1906年王谢长达创办振华女学，1928年中学部迁入织署旧址。”</td></tr>
+    </tbody>
+  </table>
+
+  <details>
+    <summary>30秒开场讲解词</summary>
+    <p>“我们脚下这所中学，三百年前是皇家驻江南的特供局。它直属内务府，管着江南最顶尖的丝绸生产；它西边的花园是康熙、乾隆南巡的行宫；池子里那块石头，是宋徽宗花石纲没运走的遗物。后来衙署毁于战火，学堂接手了这片地——皇家的事，最后变成了读书的事。我们按头门、仪门、多祉轩、瑞云峰这条线走，一层一层看。”</p>
+  </details>
+</section>
+
+<section id="sec-craft">
+  <div class="sec-head"><span class="sec-no">02</span><h2>苏州织造：制度、工艺与御用织物</h2></div>
+
+  <h3>先分清“署”与“局”</h3>
+  <div class="grid2">
+    <div class="card"><span class="k">织造署 / 织造衙门</span><span class="v">官署。织造官吏驻扎、管理行政钱粮、承办迎驾与密折奏事。就是我们今天走进的这处国保。</span></div>
+    <div class="card"><span class="k">织造局</span><span class="v">工场。直接经营生产。苏州分南局（总织局，带城桥下塘）与北局（织染局，今北局一带）。</span></div>
+  </div>
+  <p>清顺治三年（1646）陈有明在明末周奎故宅建总织局，与尚志所管织染局合计<strong>铺机800张、匠役2602名</strong>；康熙十三年（1674）改称织造衙门。织造官品级仅正五品，但属内务府钦差，与督抚行宾主礼，并负密折奏事之责——是皇帝安插在江南的耳目。任职最久的李煦从1693到1722近三十年；曹寅1690年任苏州织造，1692年调江宁。</p>
+
+  <h3>从“佥报”到“买丝招匠”</h3>
+  <p>清初沿用明末旧法，佥派苏、松、常三府富户充当机户，官价常不足市价一半，致富户破产。顺治八年（1651）给事中袁懋功揭发其弊，朝廷谕令“照额定钱粮，买丝招匠，按式织造”；顺治十年再度整顿后彻底废除佥派。工匠由服劳役者变为雇员，但口粮仅每月4斗、工钱1—5两，常由子侄顶替，形成技术稳定传承却效率低下的官营工场。补充制度还有“领机给帖”“承值应差”。</p>
+
+  <h3>织什么：上用、官用与宋锦</h3>
+  <p>据道光《苏州府志》，织局“分织龙衣、彩布、锦缎、纱、绸、绢、棉甲及采买金丝绒之属。上用者陆运，官用者水运”。品种涵盖缎、纱、罗、绸、绢、锦、缂丝、刺绣、丝绒、漳绒、闪缎、蟒缎、妆花缎、织金缎等。<strong>清宫所藏18万余件织绣中，一半以上为苏州织造承制</strong>；乾隆朝苏州年产约3900匹。</p>
+  <div class="card tint">
+    <h4>宋锦：一厘米织一天的奢华</h4>
+    <p>宋锦采用“三枚斜纹组织”、两经三纬，经分底经（有色熟丝）与面经（本色生丝），纬分纹地兼用纬与两道纹纬；从缫丝、染色、意匠、挑花结本、牵经上机到织造整理共20余道。传统提花木机上挽花工提拉经线、织花工投梭打纬，用“彩抛换色”可变化出丰富花色。<strong>手工宋锦一天约织10厘米</strong>。分重锦、细锦、匣锦、小锦；故宫藏乾隆“极乐世界织成锦图轴”在2米独幅中有278个人物佛像，是重锦极品。2006年列首批国家级非遗，2009年随中国蚕桑丝织技艺入选世界非遗，2014年北京APEC领导人服装面料即用苏州宋锦。</p>
+    <p class="note">同属苏州绝技的还有缂丝（通经断纬）、漳缎（17世纪苏州人在漳绒基础上的发明，有24件“祖本”存苏州中国丝绸档案馆）、吴罗。</p>
+  </div>
+
+  <h3>从皇家织造到世界记忆</h3>
+  <p>光绪三十二年（1906）苏州织造局裁撤，历时260年。但丝脉未断：19世纪至20世纪末苏州丝绸企业形成的<strong>29592卷</strong>近现代中国苏州丝绸档案，2015年入《中国档案文献遗产名录》，2017年10月入选联合国教科文组织<strong>《世界记忆名录》</strong>，是中国内地唯一由地市级档案部门单独申报成功的档案文献。2022年苏州中国丝绸档案馆建成；苏州十中2018年成为“世界记忆项目进校园实践基地”，并与苏州丝绸博物馆共建“江南织造文化课程基地”。</p>
+</section>
+
+<section id="sec-history">
+  <div class="sec-head"><span class="sec-no">03</span><h2>旧址沿革与瑞云峰</h2></div>
+
+  <div class="timeline">
+    <div class="item"><span class="year">1646</span>清顺治三年，陈有明在带城桥下周奎故宅建总织局（南局），占地约五十亩。</div>
+    <div class="item"><span class="year">1674</span>康熙十三年，划南半部为织造衙门，称织造府/织造署，与江宁、杭州并称江南三织造。</div>
+    <div class="item"><span class="year">1684</span>康熙二十三年起在署西建行宫，作为南巡驻跸之所；康熙四十二/四十三年又有扩建改造，史料口径不一。据相关资料统计，康熙六次南巡至苏州均驻跸于此，乾隆六下江南五次驻跸。</div>
+    <div class="item"><span class="year">1779</span>乾隆四十四年，织造使全德为迎乾隆南巡，将瑞云峰从阊门外东园（留园前身）移入行宫水池，峰正面朝北对皇帝寝宫。</div>
+    <div class="item"><span class="year">1860</span>咸丰十年毁于庚申之劫。同治十年（1871）德寿在原址重建，次年落成，建房廊四百余间，难复旧观。</div>
+    <div class="item"><span class="year">1906</span>光绪三十二年织造局停织；同年王谢长达创办振华女学。</div>
+    <div class="item"><span class="year">1928</span>吴县教育局将织署及行宫旧址拨给振华女校，中学部迁入；1934年学生徐湘贞记：“今全宫被毁无遗，而该峰犹巍然独存。”</div>
+    <div class="item"><span class="year">2013</span>3月5日，苏州织造署旧址列为第七批全国重点文物保护单位。</div>
+    <div class="item"><span class="year">2025</span>6月28日起织造署旧址预约开放，校园“晒宝”启动。</div>
+  </div>
+
+  <h3>瑞云峰：一块石头的千年漂流</h3>
+  <p>出自太湖洞庭西山，传为北宋“花石纲”中未及北运的“小谢姑”，石上有“臣朱勔进”字样。明代弘治年间为陈霁所得，始以“瑞云”名；嘉靖间转归董份，后作为嫁妆赠苏州徐泰时，置于阊门外东园（留园前身）。袁宏道《园亭纪略》赞其<strong>“妍巧甲于江南”</strong>。清乾隆四十四年移入织造署西花园。与上海豫园玉玲珑、杭州西湖绉云峰并称“江南三大名石”——此说源自童寯1937年《江南园林志》，并非古代定说。</p>
+  <blockquote>“垂花门以西有瑞云峰一座，耸峙屹立该处，下瞰全宫，历历在目。今全宫被毁无遗，而该峰犹巍然独存。”
+    <span class="quote-from">——1934年振华高一学生徐湘贞</span>
+  </blockquote>
+  <p class="note">“江南三大名石”的“绉云峰”常被误写为“皱云峰”。龙井、水海虽称织署旧物，现代研究者认为原物属性“已很难说清”，讲解宜用“相传”“旧称”。</p>
+</section>
+
+<section id="sec-school">
+  <div class="sec-head"><span class="sec-no">04</span><h2>苏州十中：百年女校到今日名校</h2></div>
+  <p>校训<strong>诚、朴、仁、勇</strong>；校庆日10月22日。2018年启用金阊新城校区，2026年迎来建校120周年。校本部校园本身就是全国重点文物保护单位——这正是“名园办名校，名人办名校，名校出名人，名校彰名园”。</p>
+
+  <div class="timeline">
+    <div class="item"><span class="year">1906</span>王谢长达赁屋创办振华女子两等小学堂于严衙前，取“振兴中华”之意；蔡元培以校董身份参与办学直至去世。</div>
+    <div class="item"><span class="year">1918</span>秋，在小学及简易师范科基础上增设中学部。</div>
+    <div class="item"><span class="year">1926</span>正式立案定名“私立振华女子中学”，王季玉正式任校长。</div>
+    <div class="item"><span class="year">1928</span>秋，中学部迁入原苏州织造署新校舍；吴县教育局将织署及行宫旧址拨给学校。</div>
+    <div class="item"><span class="year">1937</span>苏州沦陷，部分师生迁吴县东山，其后停办；1938年在上海租界复校，由校友杨绛出任校长。</div>
+    <div class="item"><span class="year">1945</span>抗战胜利后复校，王季玉募款3700余万法币修缮校舍、扩建科学馆。</div>
+    <div class="item"><span class="year">1953</span>市政府接办，改名苏州市女子中学；同年改属江苏师范学院，称附属女子中学。</div>
+    <div class="item"><span class="year">1956</span>秋开始招收男生，女校历史终结，改称江苏师范学院附属中学。</div>
+    <div class="item"><span class="year">1970</span>更名“苏州市第十中学”；2000年八中并入，2003/2004转评江苏省四星级高中。</div>
+    <div class="item"><span class="year">2026</span>建校120周年。昔日皇家织造档案，成为学生研究性学习的教材。</div>
+  </div>
+
+  <div class="card accent">
+    <h4>王谢长达：放足、公益、女学</h4>
+    <p>丈夫王颂蔚因甲午战败悲愤而逝后，她带九个孩子重启人生。一生做三件大事：创办苏州放足会，让女子摆脱缠足；组织苏州女子公益团，让妇女走出闺阁；创办振华女校，让女子在精神上站立。她说：“肢体完善固为莫大幸福，不学无才终为社会诟病。”1912年前后将校务交女儿王季玉。</p>
+  </div>
+
+  <div class="card green">
+    <h4>王季玉：“我已经嫁给振华了”</h4>
+    <p>王谢长达三女，人称“三先生”，学生背后叫她“叫花子校长”。早年就读景海女师，赴日本补习英数理，再赴美国蒙特霍克女子大学与伊利诺伊大学攻读文学与生物学，获硕士学位。1917年学成归国接手校务，1918年增设中学部，1926年正式任校长至1953年，后任名誉校长至1967年去世。</p>
+    <p>接办中学部时仅5名学生、1人中途辍学；她募款12000余元改建校园，引入美国课程体系，用英语教授理科，同时不降低国学要求；1925年作为中国代表团成员出席太平洋国际学会。每月只领二三十元生活费，其余用于校务与资助师生。1937年苏州沦陷，她拒与日伪合作，校产图书仪器藏于东山农家，自己隐姓埋名做化验员维生，八年未领“良民证”。</p>
+    <blockquote>学生问她为何不结婚，她神色庄严地答：“我已经嫁给振华了！”
+      <span class="quote-from">——振华校史流传</span>
+    </blockquote>
+  </div>
+</section>
+
+<section id="sec-people">
+  <div class="sec-head"><span class="sec-no">05</span><h2>名人校友与校园里的“名字”</h2></div>
+  <p>振华有一股“味儿”——杨绛、蒋恩钿、何泽慧、彭子冈、陆璀都这样说过。2005年杨绛为百年校庆题写<strong>“实事求是”</strong>，并注明“季玉先生训话”。</p>
+
+  <table>
+    <thead><tr><th>人物</th><th>与振华/十中的关系</th><th>成就</th></tr></thead>
+    <tbody>
+      <tr><td>何泽慧</td><td>1932届；王谢长达外孙女，6岁入振华；校内实验楼命名“泽慧楼”</td><td>核物理学家、中科院院士，发现铀核三分裂与四分裂，被誉为“中国的居里夫人”；中国首颗X射线天文卫星“慧眼”以其名纪念</td></tr>
+      <tr><td>杨绛</td><td>1923年考入，就读近6年，1928届；1938年上海复校时曾任校长</td><td>作家、翻译家；短篇小说《事业》被认为取材于振华经历</td></tr>
+      <tr><td>费孝通</td><td>约1920—1924年破格入振华小学部，是当时唯一男生；“苏州市第十中学”校牌由其题写</td><td>社会学家、人类学家，《江村经济》《乡土中国》作者</td></tr>
+      <tr><td>沈骊英</td><td>先为学生后回校任教，教过费孝通、杨绛；校内“骊英楼”命名</td><td>育成“中农28”小麦，西北增产六至七成，被称为“麦子女圣”；陶行知称她为自己最崇拜的三位女性之一</td></tr>
+      <tr><td>何怡贞</td><td>王谢长达外孙女，何泽慧之姐</td><td>光谱学家、固体物理学家，中国第一位物理学女博士</td></tr>
+      <tr><td>王淑贞</td><td>王谢长达孙女，振华第一批学生</td><td>妇产科专家，约翰斯·霍普金斯大学医学博士</td></tr>
+      <tr><td>李敏华</td><td>曾就读振华小学</td><td>固体力学专家，1980年当选中科院学部委员</td></tr>
+      <tr><td>蒋恩钿</td><td>1919年毕业，清华西洋文学系录取，王季玉筹资助学</td><td>“月季夫人”，中国现代月季事业奠基人之一</td></tr>
+      <tr><td>陆璀 / 彭子冈</td><td>振华校友；校内“子冈楼”等以校友命名</td><td>“一二·九”运动学生领袖 / 著名女记者</td></tr>
+      <tr><td>王守武、王守觉</td><td>王谢长达之孙，曾就读振华</td><td>中国科学院院士兄弟</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fix">
+    <p><span class="bad">需辨析：</span>李政道并非振华女校在册学生。他1938—1941年就读东吴大学附中，抗战后东吴附中体系经多轮合并，其小学部并入振华女校，最终成为今天的苏州十中、苏州中学。1994年他回访十中作《科学的挑战》演讲，题“英才出自少年，全校皆是俊杰”；2008年再题“以天之语，解物之道”。可称“苏州十中校友”，不宜称“振华女校在册学生”。蔡元培、章太炎、竺可桢、胡适、陶行知等是校董或客座讲师，也不是校友。</p>
+  </div>
+
+  <div class="card tint">
+    <h4>校园里的“名字”</h4>
+    <p>王鏊厅、可桢楼、子冈楼、元培楼、太炎楼、一麐楼、泽慧楼、骊英楼、孝通图书馆、长达图书馆（蔡元培题匾）、振华堂、来今雨斋、己巳亭、凝怀亭、摩崖石刻、紫藤绿荫廊——每处楼名旁刻有名人小传。南北校区气息相通：北区有孝通图书馆，南区有孝通楼；北区有泽慧楼，南区有泽慧园。</p>
+  </div>
+</section>
+
+<section id="sec-he">
+  <div class="sec-head"><span class="sec-no">06</span><h2>何家脉络：从两渡书屋到网师园</h2></div>
+
+  <svg class="relation" viewBox="0 0 900 340" role="img" aria-label="王谢长达家族与何澄家族关系图">
+    <title>王谢长达家族与何澄家族关系图</title>
+    <rect x="330" y="20" width="240" height="62" rx="10" fill="#fffdf8" stroke="#ded6c8"/>
+    <text x="450" y="46" text-anchor="middle" font-size="17" font-family="Songti SC,STSong,serif" fill="#2b2622">王谢长达 · 王颂蔚</text>
+    <text x="450" y="67" text-anchor="middle" font-size="12" fill="#857b6e">振华女校创办人 / 蔡元培恩师</text>
+    <line x1="450" y1="82" x2="450" y2="110" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="205" y1="110" x2="695" y2="110" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="205" y1="110" x2="205" y2="132" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="450" y1="110" x2="450" y2="132" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="695" y1="110" x2="695" y2="132" stroke="#a87b3c" stroke-width="1.5"/>
+    <rect x="95" y="132" width="220" height="70" rx="10" fill="#f2e5e0" stroke="#dcc7c0"/>
+    <text x="205" y="158" text-anchor="middle" font-size="16" font-family="Songti SC,STSong,serif" fill="#8a3b32">王季玉（三女）</text>
+    <text x="205" y="180" text-anchor="middle" font-size="12" fill="#5c534a">第二任校长 · “嫁给振华”</text>
+    <rect x="340" y="132" width="220" height="70" rx="10" fill="#e7efea" stroke="#cfded4"/>
+    <text x="450" y="158" text-anchor="middle" font-size="16" font-family="Songti SC,STSong,serif" fill="#3f6152">王季山（四女）</text>
+    <text x="450" y="180" text-anchor="middle" font-size="12" fill="#5c534a">嫁何澄 · 振华校董</text>
+    <rect x="585" y="132" width="220" height="70" rx="10" fill="#fffdf8" stroke="#ded6c8"/>
+    <text x="695" y="158" text-anchor="middle" font-size="16" font-family="Songti SC,STSong,serif" fill="#2b2622">其他子女</text>
+    <text x="695" y="180" text-anchor="middle" font-size="12" fill="#857b6e">王季同等 · 一门六院士</text>
+    <line x1="450" y1="202" x2="450" y2="228" stroke="#a87b3c" stroke-width="1.5"/>
+    <rect x="330" y="228" width="240" height="52" rx="10" fill="#fffdf8" stroke="#ded6c8"/>
+    <text x="450" y="252" text-anchor="middle" font-size="16" font-family="Songti SC,STSong,serif" fill="#2b2622">何澄（何亚农）</text>
+    <text x="450" y="271" text-anchor="middle" font-size="12" fill="#857b6e">同盟会元老 · 收藏家 · 实业家</text>
+    <line x1="450" y1="280" x2="450" y2="300" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="175" y1="300" x2="725" y2="300" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="175" y1="300" x2="175" y2="316" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="450" y1="300" x2="450" y2="316" stroke="#a87b3c" stroke-width="1.5"/>
+    <line x1="725" y1="300" x2="725" y2="316" stroke="#a87b3c" stroke-width="1.5"/>
+    <rect x="65" y="316" width="220" height="22" rx="6" fill="#f2e5e0" stroke="#dcc7c0"/>
+    <text x="175" y="331" text-anchor="middle" font-size="12" fill="#8a3b32">长女 何怡贞 · 物理学家</text>
+    <rect x="340" y="316" width="220" height="22" rx="6" fill="#f2e5e0" stroke="#dcc7c0"/>
+    <text x="450" y="331" text-anchor="middle" font-size="12" fill="#8a3b32">次女 何泽慧 · 与钱三强</text>
+    <rect x="615" y="316" width="220" height="22" rx="6" fill="#f2e5e0" stroke="#dcc7c0"/>
+    <text x="725" y="331" text-anchor="middle" font-size="12" fill="#8a3b32">三女 何泽瑛 · 植物学家</text>
+  </svg>
+  <p class="legend">示意：何澄与王季山育有八位子女，均学有所成；除何怡贞、何泽慧、何泽瑛三姐妹外，还有何泽明、何泽涌、何泽源、何泽诚、何泽庆。</p>
+
+  <h3>何澄（1880—1946）：从辛亥元老到网师园主人</h3>
+  <p>名澄，字亚农，号真山，别署灌木楼主人。祖籍山西灵石两渡村，“五世翰林”科举世家，有“无何不开科”之说。1902年作为山西最早一批自费留日学生赴日，先学农艺后入陆军士官学校；1905年加入同盟会，是“铁血丈夫团”骨干，与何应钦同学。1911年南下辅佐陈其美光复上海，任沪军第二师参谋长。1912年退出军界定居苏州，在十全街营建“灵石何寓”，先后建两渡书屋、灌木楼；同年开办益亚织布厂，生产“爱国”牌丝布，并任振华女校校董。</p>
+  <p>他精于收藏，与吴湖帆、张大千、叶恭绰交游，1933年发起“正社书画会”并任社长。1946年在北平因脑溢血（脑血栓）去世。</p>
+
+  <h3>网师园：最后一位私人园主与“化私为公”</h3>
+  <div class="timeline">
+    <div class="item"><span class="year">1917</span>张作霖以30万两购得此园赠其师张锡銮，改名“逸园”；张善孖、张大千兄弟曾借寓近四年。</div>
+    <div class="item"><span class="year">1940</span>何澄从张师黄手中购得荒废的逸园，耗时约三年全面整修，“悉从旧规”，恢复“网师园”旧名，充实古玩书画。他并未常住，购园动机是保全名园免遭拆毁流失。</div>
+    <div class="item"><span class="year">1950</span>何澄1946年去世后园由妻王季山继承；王季山病故后，子女何怡贞、何泽明、何泽慧等商议，7月致函苏州市长王东年，将网师园及邻近房屋献交国家。</div>
+    <div class="item"><span class="year">1994</span>因手续未落实，何泽慧1990年委托中科院高能所党委向苏州市委转达兄弟姐妹愿望：“既然捐了就捐得干净利落。”1994年房屋产权与捐赠手续最终办结。</div>
+  </div>
+  <p>网师园始建于南宋淳熙年间史正志“万卷堂”“渔隐”故址，清代宋宗元重建定名。何家并非建园者，而是<strong>最后一位私人园主、保护性整修者、捐献者</strong>。1982年列全国重点文物保护单位，1997年作为苏州古典园林首批四座之一列入《世界遗产名录》；园中殿春簃还是纽约大都会博物馆“明轩”的蓝本。</p>
+
+  <h3>何泽慧：从振华女校到“中国的居里夫人”</h3>
+  <p>1914年3月5日生于苏州十全街两渡书屋。6岁入外祖母谢长达创办的振华女校，1932年考入清华大学物理系，1936年以毕业论文全班最高分毕业（第二名是钱三强）。同年赴德国柏林高等工业大学攻读者称“实验弹道学”专业，是该系首位外国学生、首位女学生；1940年获博士学位。1943年入海德堡威廉皇家学院核物理研究所，1945年首先观察到正负电子弹性碰撞现象，被《自然》称为“科学珍闻”。1946年赴法与钱三强结婚，同在约里奥·居里夫妇实验室工作，合作发现铀的三分裂、四分裂现象，获法国科学院亨利·德巴维奖。1948年回国参与创建中科院近代物理研究所；1980年当选学部委员，2011年6月20日逝世，享年97岁。</p>
+  <blockquote>“我们早知道国内的情形，回来并不是来享受的，而是来吃苦的。希望在自己国家的环境里，领导本国的青年做一些事，创造一些工作。”
+    <span class="quote-from">——何泽慧</span>
+  </blockquote>
+</section>
+
+<section id="sec-nanyuan">
+  <div class="sec-head"><span class="sec-no">07</span><h2>南园宾馆：灌木楼，不是冠云楼</h2></div>
+  <div class="fix">
+    <p><span class="bad">名称辨析：</span>南园宾馆的建筑序列为1号楼真趣楼、2号楼荷花轩、5/6号楼香趣楼、7号楼丽夕阁（蒋纬国故居）、8号楼南枝楼、9号楼兰竹精舍、10号楼吴中谊宫。<strong>没有“冠云楼”</strong>。何家旧居是<strong>灌木楼，今9号楼兰竹精舍</strong>；“冠云楼/冠云峰”属留园，与何家无涉。</p>
+  </div>
+
+  <p>南园之地近代为姚冶诚与蒋纬国母子居所，1929年落成“蒋公馆”（今7号楼丽夕阁），1952年在旧宅基础上建成苏州最早的国宾馆。何澄的“灵石何寓”就在这一带，两渡书屋与灌木楼构成他苏州生活的核心。</p>
+
+  <h3>两处秘藏，两次捐赠</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>两渡书屋：1374件文物 + 642册善本</h4>
+      <p>1937年日军侵占苏州前夕，何澄将一批古物秘藏于两渡书屋浴室上方阁楼。1955年南园宾馆（南园饭店）整修时发现，20余箱字画碑志、玺印古墨、铜器牙雕等共1374件、善本古籍642册。八位子女一致决定捐赠国家，1960年苏州博物馆成立后接管，计<strong>952号1374件</strong>。</p>
+    </div>
+    <div class="card">
+      <h4>灌木楼：假山上的72方印章</h4>
+      <p>何澄另将72枚印章及印材装入青花瓷罐，埋藏于灌木楼前假山之上。1990年6月，幼女何泽瑛凭儿时记忆指认位置，南京博物院工作人员挖出瓷罐，经家族同意捐赠南京博物院。印文如“觉今是而昨非”“有道则隐”“多读书少说话”，颇见主人性情。</p>
+    </div>
+  </div>
+  <p class="note">何泽慧与钱三强抗战前曾住灌木楼东斋。灌木楼旁的“南园山庄”是何澄所建的小土墩园林，亭台奇石俱全，今天仍在宾馆园区内。2025年11月28日至2026年2月27日，苏州博物馆举办“真山卜隐——何亚农与苏州”特展，汇集何家捐赠文物、南博藏印章及后人家藏126件/套展品。</p>
+</section>
+
+<section id="sec-route">
+  <div class="sec-head"><span class="sec-no">08</span><h2>一条可走的三点讲解路线</h2></div>
+  <p>网师园北门 — 步行约3分钟 — 南园宾馆 — 步行至带城桥下塘 — 苏州十中。三点在地理上几乎连成一线，主题可定为<strong>“从皇家织造到科学报国：一条街上的三百年”</strong>。</p>
+
+  <table>
+    <thead><tr><th>站点</th><th>讲解主题</th><th>核心话术</th></tr></thead>
+    <tbody>
+      <tr><td>① 网师园</td><td>名园的最后一任主人</td><td>“1940年何亚农买下这座荒废的名园，不是为自己享乐，而是怕它毁掉。1950年他的子女把它献给了国家。”</td></tr>
+      <tr><td>② 南园宾馆</td><td>灌木楼里的秘密</td><td>“1955年整修时发现两渡书屋阁楼里的1374件文物，1990年又在灌木楼假山上挖出72方印章。何家两次化私为公。”</td></tr>
+      <tr><td>③ 苏州十中</td><td>从织造署到振华女校</td><td>“这块地先给皇帝织丝绸，后来给中国培养科学家。何泽慧就是在这所女校里，从苏州走向清华、德国和法国。”</td></tr>
+    </tbody>
+  </table>
+
+  <details>
+    <summary>三分钟完整串联讲解词</summary>
+    <p>“我们从网师园出发。这座世界遗产在1940年差点荒废，是一位叫何澄的辛亥元老买下它、花了三年修好，还给恢复了‘网师园’的名字。他去世后，1950年子女把园子献给了国家。何澄的夫人王季山，是苏州振华女校创办人王谢长达的四女儿。他们的次女何泽慧，6岁就在外祖母的学校读书，后来成了发现铀核三分裂、四分裂的核物理学家，被称为‘中国的居里夫人’。</p>
+    <p>往前走到南园宾馆，何家的老宅‘灌木楼’还在，现在是9号楼兰竹精舍。1937年抗战前夕，何澄把文物藏进两渡书屋的阁楼和灌木楼前的假山。1955年宾馆整修时，阁楼里的1374件文物重见天日；1990年，他女儿何泽瑛凭记忆指认假山位置，挖出72方印章。两批都捐了。</p>
+    <p>最后我们走进十中。这里原先是清代苏州织造署，直属内务府，给皇帝织龙袍和宋锦；旁边西花园是康乾南巡的行宫，池子里那块瑞云峰是北宋花石纲遗物。1906年王谢长达办起振华女校，1928年中学部搬进织造署。皇家织丝绸的地方，最后成了出费孝通、杨绛、何泽慧的地方。这就是苏州最了不起的地方——它总能把最讲究的东西，变成最日常的教育。”</p>
+  </details>
+
+  <div class="card tint">
+    <h4>摄影与打卡建议</h4>
+    <p>瑞云峰水池倒影、仪门框景、长廊纵深、碑刻细节、振华堂与紫藤绿荫廊最适合静态拍摄。校内参观须守纪律：禁触摸攀爬文物与假山、禁烟禁明火、禁无人机、谢绝商业写真；按指定路线走。网师园与南园宾馆园区对外规则各自不同，进园前请分别确认。</p>
+  </div>
+</section>
+
+<section id="sec-notes">
+  <div class="sec-head"><span class="sec-no">09</span><h2>考据与口径提醒</h2></div>
+  <ol>
+    <li><strong>王季玉接任校长有三个年份：</strong>1912（王谢长达移交校务）、1917（王季玉归国接管）、1926（正式任校长、学校立案定名），引用时加限定词。</li>
+    <li><strong>中学部增设：</strong>主流记为1918年秋，个别资料写1907年增设中学属讹传。停办年份有1941年与1942年冬两说。</li>
+    <li><strong>何澄妻名：</strong>“王季山”与“王季珊”两种写法并存，官方展览多用“王季山”；她是王谢长达四女，也是振华女中校董。</li>
+    <li><strong>网师园捐献时间：</strong>1950年子女致函捐献，但产权与手续1994年才落实；两个年份都要讲，才算完整。</li>
+    <li><strong>南园宾馆旧居：</strong>是灌木楼（今9号楼兰竹精舍），不是冠云楼；部分游记写作“观木楼”亦为误写。</li>
+    <li><strong>行宫始建：</strong>1684年与1703/1704年口径不一；瑞云峰1779年移置较为一致。</li>
+    <li><strong>织造数字：</strong>清初匠役2602名、康熙二十四年1320+1292人、乾隆机匠1933+高手243名，来自不同年份与统计范围，引用时标明年份。</li>
+    <li><strong>红学说法：</strong>曹寅1690年任苏州织造而非首任；“曹雪芹童年在此”“大观园原型”是红学观点或传说，不是史实定论。</li>
+    <li><strong>江南三大名石：</strong>说源自童寯1937年《江南园林志》，并非古代定说；杭州那一峰是“绉云峰”。</li>
+    <li><strong>现任校领导：</strong>公开资料口径不一，请以学校官网 nths.cn 或苏州市教育局公示为准。</li>
+  </ol>
+</section>
+
+<section id="sec-visit">
+  <div class="sec-head"><span class="sec-no">10</span><h2>参观实用信息</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h4>苏州织造署旧址（苏州十中）</h4>
+      <p>地址：姑苏区带城桥下塘18号。交通：公交501路、511路至“网师园北”站，步行约200米。</p>
+      <p>免费实名预约，渠道为“苏州园林”官微、“苏州园林旅游”公众号、苏周到APP。常见开放日为周末、法定节假日及寒暑假，时段约10:00—16:00（部分平台写16:30、16:45前离校），每30分钟一档，限流口径20—60人不等，<strong>以预约平台当日显示为准</strong>。教学、维修改造期间暂停开放。客服电话18915419086。</p>
+    </div>
+    <div class="card">
+      <h4>网师园 / 南园宾馆</h4>
+      <p>网师园为正常开放的古典园林，需购票或按景区公告预约；北门在网师巷，与十中隔街相望。</p>
+      <p>南园宾馆为在营酒店，园区导览与建筑参观规则以酒店当日安排为准；7号楼丽夕阁（蒋纬国故居）曾对外开放参观，9号楼兰竹精舍为客房楼，请勿擅自进入影响住客。</p>
+    </div>
+  </div>
+  <div class="card green">
+    <h4>延伸阅读</h4>
+    <p>孙珮《苏州织造局志》（康熙二十五年刊，1959年江苏人民出版社标点本）；苏州十中校本教材《校园碑文选读》《西花园的树》；钱小萍《中国宋锦》；苏州博物馆“真山卜隐——何亚农与苏州”特展图录；《何泽慧传》（刘晓著）。</p>
+  </div>
+</section>
+
+<section id="sec-sources">
+  <div class="sec-head"><span class="sec-no">11</span><h2>资料来源</h2></div>
+  <ul class="src">
+    <li>苏州市地方志工作办公室《说古道今｜苏州十中藏着一座皇家织造府》 dfzb.suzhou.gov.cn</li>
+    <li>苏州市文广旅局《对市政协十五届三次会议第393号提案的答复》 zx.suzhou.gov.cn</li>
+    <li>苏州市教育局《对市政协十五届三次会议第506号提案的答复》 jyj.suzhou.gov.cn</li>
+    <li>苏州新闻网《苏州十中把“振华”的故事说给你听》；中国教育新闻网《苏州十中：百年名校的那一股味儿》</li>
+    <li>澎湃新闻《以“振兴中华”为魂，两代校长铸校魂》《从这里出发，梦想开出了花》</li>
+    <li>作家文摘《苏州王氏母女与振华女校》；人民日报客户端《王季玉：发现教育的真谛》</li>
+    <li>中国科学院《何泽慧：被称为中国的“居里夫人”》；中科院高能所《我国第一代女核物理学家——何泽慧》</li>
+    <li>苏州博物馆“真山卜隐——何亚农与苏州”特展通稿（苏州市文广旅局，2025-11-28）</li>
+    <li>江苏省文旅厅《灌木楼藏珍——何澄及其子女捐赠展》；中国政协新闻网《何氏后人三捐国宝》</li>
+    <li>苏州市地方志办《品位街巷｜网师巷》；中国文物报《吴门山下是吾居：何亚农的苏州栖寄》</li>
+    <li>国家档案局《近现代中国苏州丝绸档案入选〈世界记忆名录〉》；苏州图书馆《世界记忆遗产 苏州丝绸档案》</li>
+    <li>故宫博物院相关研究文献；澎湃新闻《从天下衣履到江南名片——明清以来苏州丝绸织造产业的发展》</li>
+  </ul>
+  <p class="note">本页为讲解与研学资料汇编，非学术论文。涉及年代、人名、捐献手续等处已尽量标注口径差异；现场讲解请以官方展陈与校方说明为准。</p>
+</section>
+
+</main>
+</div>
+
+<button class="toc-fab" id="tocFab" aria-label="打开目录">目录</button>
+<div class="toc-mask" id="tocMask"></div>
+<aside class="toc-panel" id="tocPanel" aria-label="移动端目录">
+  <button class="toc-close" id="tocClose" aria-label="关闭目录">×</button>
+  <h4>目 录</h4>
+  <a href="#sec-intro">00 一页速览与三处辨误</a>
+  <a href="#sec-site">01 织造署旧址：现场打卡点</a>
+  <a href="#sec-craft">02 苏州织造：制度与工艺</a>
+  <a href="#sec-history">03 旧址沿革与瑞云峰</a>
+  <a href="#sec-school">04 苏州十中：百年校史</a>
+  <a href="#sec-people">05 两代校长与名人校友</a>
+  <a href="#sec-he">06 何家脉络与网师园</a>
+  <a href="#sec-nanyuan">07 南园宾馆：灌木楼</a>
+  <a href="#sec-route">08 一条可走的讲解路线</a>
+  <a href="#sec-notes">09 考据与口径提醒</a>
+  <a href="#sec-visit">10 参观实用信息</a>
+  <a href="#sec-sources">11 资料来源</a>
+</aside>
+<button class="to-top" id="toTop" aria-label="返回顶部">↑ 返回顶部</button>
+
+<footer>从织造署到振华 · 苏州文史导览 · 单文件离线可用</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidebar a, .toc-panel a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var panel = document.getElementById('tocPanel');
+  var mask = document.getElementById('tocMask');
+  var fab = document.getElementById('tocFab');
+  var close = document.getElementById('tocClose');
+  var toTop = document.getElementById('toTop');
+
+  function setActive(id){
+    links.forEach(function(a){
+      if(a.getAttribute('href') === '#' + id){a.classList.add('active');}
+      else{a.classList.remove('active');}
+    });
+  }
+
+  function closePanel(){
+    panel.classList.remove('open');
+    mask.classList.remove('open');
+  }
+
+  fab.addEventListener('click', function(){
+    panel.classList.add('open');
+    mask.classList.add('open');
+  });
+  close.addEventListener('click', closePanel);
+  mask.addEventListener('click', closePanel);
+  links.forEach(function(a){a.addEventListener('click', closePanel);});
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  function onScroll(){
+    if(window.scrollY > 420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+    var mark = 120;
+    var current = sections[0] ? sections[0].id : '';
+    sections.forEach(function(s){
+      if(s.getBoundingClientRect().top <= mark){current = s.id;}
+    });
+    setActive(current);
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
