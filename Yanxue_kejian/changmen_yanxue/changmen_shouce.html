@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阊门 · 苏州城市漫游研学｜解说手册 · 讲师备课版｜吴地时光机</title>
+<style>
+:root{
+  --paper:#fbf7ef; --card:#ffffff; --ink:#33302a; --ink-soft:#6e675c;
+  --red:#a4423a; --red-deep:#7d2f28; --gold:#b58a2c; --gold-bg:#faf3e0;
+  --teal:#3d7a78; --teal-bg:#eef6f5; --blue:#3a6ea5; --blue-bg:#edf3fa;
+  --line:#e5dcc9;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:16px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 56px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 100px}
+p{margin:8px 0;color:var(--ink-soft)}
+b,strong{color:var(--ink)}
+.hl{color:var(--red);font-weight:700}
+
+/* ===== 封面 ===== */
+.cover{padding:64px 8px 30px;text-align:center}
+.cover .kicker{display:inline-block;font-family:var(--serif);letter-spacing:.5em;text-indent:.5em;color:var(--gold);
+  border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:4px 18px;font-size:.9rem;margin-bottom:22px}
+.cover h1{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,6vw,2.8rem);letter-spacing:.12em;margin-bottom:10px}
+.cover .sub{font-family:var(--serif);color:var(--ink-soft);font-size:clamp(1rem,3vw,1.2rem);letter-spacing:.25em;margin-bottom:18px}
+.cover .desc{max-width:660px;margin:0 auto;font-size:.95rem}
+.cover .seal{margin-top:26px;display:inline-block;font-family:var(--serif);color:#fff;background:var(--red);
+  border-radius:10px;padding:10px 26px;font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;
+  box-shadow:0 4px 0 var(--red-deep)}
+.sister-link{display:inline-block;margin-top:16px;font-size:.88rem;color:var(--blue);text-decoration:none;
+  border:1px dashed var(--blue);border-radius:30px;padding:4px 16px}
+.sister-link:hover{background:var(--blue-bg)}
+
+/* ===== 信息卡 ===== */
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 8px}
+.meta .m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.meta .m b{display:block;font-size:.8rem;color:var(--gold);letter-spacing:.15em;margin-bottom:4px}
+.meta .m span{font-size:.95rem;color:var(--ink)}
+
+/* ===== 顶栏导航（含下拉） ===== */
+.toc-wrap{position:sticky;top:0;z-index:50;background:rgba(251,247,239,.97);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:20px -20px 0;padding:10px 20px 12px}
+.toc-wrap nav.toc{display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a,nav.toc .drop-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  text-decoration:none;color:var(--ink-soft);font-size:.86rem;font-weight:700;line-height:1.5;
+  background:var(--card);border:1px solid var(--line);border-radius:30px;padding:5px 14px;white-space:nowrap;
+  transition:background .2s,color .2s;font-family:var(--sans);cursor:pointer;appearance:none;-webkit-appearance:none}
+nav.toc a:active{transform:scale(.96)}
+nav.toc a.active,nav.toc .drop-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.drop-wrap{flex:none;position:static}
+.drop-btn .caret{display:inline-block;font-size:.68em;transform:translateY(-1px);margin-left:3px;transition:transform .2s}
+.drop-wrap.open .drop-btn .caret{transform:translateY(-1px) rotate(180deg)}
+.drop-panel{display:none;position:fixed;z-index:80;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px rgba(51,48,42,.16);
+  padding:8px;flex-direction:column;min-width:230px}
+.drop-panel.open{display:flex}
+.drop-panel .d-head{font-family:var(--serif);font-size:.8rem;color:var(--gold);letter-spacing:.3em;
+  padding:2px 10px 6px;border-bottom:1px dashed var(--line);margin-bottom:4px;text-align:center}
+.drop-panel a{display:block;text-decoration:none;color:var(--ink-soft);font-size:.9rem;font-weight:700;
+  padding:8px 12px;border-radius:9px;white-space:nowrap}
+.drop-panel a:hover{background:var(--gold-bg);color:var(--ink)}
+.drop-panel a.active{background:#fdf1ef;color:var(--red)}
+.drop-panel a small{font-weight:400;color:var(--ink-soft)}
+
+/* ===== 侧边栏目录 ===== */
+.side-tab{position:fixed;right:0;top:52%;transform:translateY(-50%);z-index:90;border:none;cursor:pointer;
+  background:var(--red);color:#fff;font-family:var(--serif);font-size:.92rem;letter-spacing:.3em;
+  writing-mode:vertical-rl;padding:18px 9px;border-radius:12px 0 0 12px;opacity:.92;
+  box-shadow:-3px 4px 12px rgba(0,0,0,.18)}
+.side-tab:hover{opacity:1}
+.sidebar{position:fixed;top:0;right:0;height:100dvh;width:min(320px,84vw);background:var(--card);z-index:100;
+  border-left:1px solid var(--line);box-shadow:-10px 0 34px rgba(0,0,0,.14);transform:translateX(105%);
+  transition:transform .28s ease;padding:16px 0 24px;overflow-y:auto}
+.sidebar.open{transform:translateX(0)}
+.side-mask{position:fixed;inset:0;background:rgba(51,48,42,.35);z-index:95;opacity:0;pointer-events:none;transition:opacity .28s}
+.side-mask.show{opacity:1;pointer-events:auto}
+.side-head{display:flex;align-items:center;gap:10px;padding:6px 16px 12px 20px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.side-head .side-title{font-family:var(--serif);font-weight:900;letter-spacing:.25em;font-size:1rem;flex:1}
+.side-head .mode-switch{font-size:.76rem;color:var(--ink-soft);display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.side-close{flex:none;border:none;background:none;color:var(--ink-soft);font-size:1.5rem;line-height:1;cursor:pointer;padding:2px 6px}
+.side-close:hover{color:var(--red)}
+.side-nav{display:flex;flex-direction:column}
+.side-nav .group{font-size:.74rem;color:var(--gold);letter-spacing:.2em;padding:8px 20px 2px}
+.side-nav a{padding:8px 20px 8px 30px;color:var(--ink-soft);text-decoration:none;font-size:.92rem;font-weight:700;
+  border-left:3px solid transparent;transition:background .15s,color .15s}
+.side-nav a:hover{background:var(--gold-bg);color:var(--ink)}
+.side-nav a.active{color:var(--red);border-left-color:var(--red);background:var(--gold-bg)}
+.side-nav .divider{margin:6px 20px;border-top:1px dashed var(--line)}
+
+/* ===== 章节与点位卡 ===== */
+.part{margin-top:70px}
+.part-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px double var(--gold);padding-bottom:10px;margin-bottom:6px}
+.part-head .no{font-family:var(--serif);font-size:1rem;color:var(--gold);letter-spacing:.2em;white-space:nowrap}
+.part-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.3rem,4.5vw,1.7rem);letter-spacing:.08em}
+.part-sub{color:var(--ink-soft);font-size:.95rem;margin:8px 0 0}
+
+.spot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;margin-top:28px;position:relative}
+.spot .s-tag{display:inline-block;font-family:var(--serif);color:#fff;font-size:.82rem;letter-spacing:.15em;
+  border-radius:8px;padding:3px 12px;margin-bottom:8px}
+.spot h3{font-family:var(--serif);font-size:1.3rem;font-weight:900;letter-spacing:.05em}
+.spot .en{font-size:.78rem;color:var(--ink-soft);letter-spacing:.15em;margin-bottom:6px}
+.spot h4{font-family:var(--serif);font-size:1.02rem;font-weight:900;color:var(--red);letter-spacing:.1em;
+  margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.spot h4::before{content:"§";color:var(--gold);font-size:.9rem}
+
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--gold-bg);font-weight:700;color:var(--ink);white-space:nowrap}
+td{color:var(--ink-soft)}
+td b{color:var(--ink)}
+
+.quote{font-family:var(--serif);background:var(--gold-bg);border-left:4px solid var(--gold);
+  border-radius:0 12px 12px 0;padding:12px 18px;margin:12px 0;color:var(--ink);font-size:1.02rem;line-height:2}
+.quote small{display:block;color:var(--ink-soft);font-size:.82rem;margin-top:4px}
+
+.story{background:var(--blue-bg);border-radius:14px;padding:14px 18px;margin:10px 0}
+.story b.t{color:var(--blue)}
+.story p{margin:6px 0}
+
+.tip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 12px 12px 0;
+  padding:10px 16px;margin:10px 0;font-size:.92rem;color:var(--ink-soft)}
+.tip b{color:var(--red)}
+
+.egg{background:#fdf6e8;border:1px dashed var(--gold);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:.92rem}
+.egg b.t{color:var(--gold);font-family:var(--serif);letter-spacing:.1em}
+.pic{margin:12px 0;text-align:center}.pic img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(51,48,42,.08)}.pic figcaption{font-size:.8rem;color:var(--ink-soft);margin-top:6px;line-height:1.7}
+.img-slot{margin:8px 0;border:2px dashed var(--gold);border-radius:12px;background:var(--gold-bg);
+  padding:34px 16px;text-align:center;font-family:var(--serif);font-weight:700;color:var(--ink);font-size:.98rem}
+.img-slot small{display:block;font-family:var(--sans);font-weight:400;color:var(--ink-soft);font-size:.8rem;margin-top:4px}
+
+/* ===== 名人关联 ===== */
+.person-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.person-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.88rem;font-weight:700;
+  border-radius:30px;padding:6px 16px;border:1px solid var(--teal);color:var(--teal);background:var(--teal-bg);
+  transition:transform .15s,box-shadow .15s}
+.person-link:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(61,122,120,.25)}
+.person-link small{font-weight:400;color:var(--ink-soft)}
+.person-link.primary{border-color:var(--red);color:var(--red);background:#fdf1ef}
+.relation-note{font-size:.9rem;color:var(--ink-soft);margin:6px 0 0}
+.relation-note b{color:var(--teal)}
+
+/* ===== 动线图 ===== */
+.route-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 12px;margin-top:20px;text-align:center}
+.route-flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:6px;margin:10px 0}
+.rf-b{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:.92rem;border-radius:10px;padding:8px 14px;min-width:96px;text-align:center;flex:0 1 auto}
+.rf-b small{font-family:var(--sans);font-weight:400;font-size:.72rem;opacity:.85;margin-top:2px}
+.rf-b.main{background:var(--red);color:#fff}
+.rf-b.outline{background:var(--card);color:var(--red);border:2px solid var(--red)}
+.rf-b.gold{background:var(--gold);color:#fff}
+.rf-a{align-self:center;color:var(--ink-soft);font-weight:700}
+
+.route-box svg{max-width:none;min-width:900px}
+.route-box .rb-title{font-family:var(--serif);font-weight:900;letter-spacing:.15em;color:var(--ink);margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:.85rem;color:var(--ink-soft);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+
+/* ===== 信源 ===== */
+.src{font-size:.78rem;color:#9a9080;margin:6px 0 0;line-height:1.7;padding-top:4px;border-top:1px dashed var(--line)}
+.src b{color:var(--gold);font-weight:700;letter-spacing:.08em}
+.src code{font-family:var(--sans);font-size:.76rem;background:var(--gold-bg);border-radius:4px;padding:0 4px}
+
+/* ===== 心法与题库 ===== */
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:24px}
+.layer{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.layer .ln{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-family:var(--serif);font-weight:900}
+.layer:nth-child(odd) .ln{background:var(--teal)}
+.layer p{margin:0}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:8px 0}
+.q summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:.95rem}
+.q summary .qn{color:var(--gold);font-family:var(--serif);margin-right:6px}
+.q .ans{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink-soft);font-size:.9rem}
+.q .ans b{color:var(--red)}
+
+footer{margin-top:80px;text-align:center;color:var(--ink-soft);font-size:.85rem;border-top:1px solid var(--line);padding-top:24px}
+footer .big{font-family:var(--serif);font-size:1.15rem;font-weight:900;letter-spacing:.25em;color:var(--ink);margin-bottom:6px}
+
+@media print{.toc-wrap,.side-tab,.sidebar,.side-mask,.drop-panel{display:none}body{background:none}}
+@media(max-width:640px){
+  .spot{padding:20px 16px}
+  th,td{padding:6px 7px;font-size:.86rem}
+}
+[data-anchor]{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= 封面 ================= -->
+<header class="cover">
+  <div class="kicker">吴地时光机 · 苏州文史研学 · 户外篇</div>
+  <h1>阊门 · 苏州城市漫游研学</h1>
+  <div class="sub">解 说 手 册 ｜ 讲 师 备 课 版</div>
+  <p class="desc">一条古城 citywalk 的讲师向解说手册：登楼·望塔·数五水，过桥·访庙·看五峰，侧重<b>城建史 × 商业史 × 吴文化寻根</b>。体例与《文庙打卡点解说手册 v2》一致：逐站讲解词要点 + 现场看点 + 研学延伸 + 纠错彩蛋 + 信源标注。</p>
+  <a class="sister-link" href="index.html">⟵ 研学总目录（全系列入口）</a>
+  <a class="sister-link" href="changmen_mingren.html" style="margin-left:8px">⟶ 配套：《阊门名人篇 · 教学大纲》（人物备多讲少）</a><a class="sister-link" href="changmen_ziliao.html" style="margin-left:8px">⟶ 配套：《阊门线 · 研学图片资料库》（课后回顾）</a>
+  <div class="seal">一座城门聚五龙 · 泰伯庙旁列五峰</div>
+</header>
+
+<div class="meta">
+  <div class="m"><b>手册定位</b><span>一条动线 · 六站逐点解说词（讲师备课）</span></div>
+  <div class="m"><b>动线节奏</b><span>约3小时 / 步行2km / 地铁2号线石路站</span></div>
+  <div class="m"><b>讲解主线</b><span>门 → 水 → 街 → 庙 → 园（空间五字诀）</span></div>
+  <div class="m"><b>资料版本</b><span>2026-09 v2（拆分修订版）· 与文庙系列同设计语言</span></div>
+</div>
+
+<!-- ================= 顶栏导航 ================= -->
+<div class="toc-wrap" id="topbar">
+  <nav class="toc">
+    <a href="#overview">总览</a>
+    <a href="#route">动线图</a>
+    <div class="drop-wrap" id="dw1">
+      <button class="drop-btn" id="db1" aria-haspopup="true" aria-expanded="false">阊门线<span class="caret">▾</span></button>
+    </div>
+    <a href="#matrix">人物矩阵</a>
+    <a href="#method">讲述心法</a>
+    <a href="#quiz">研学题库</a>
+  </nav>
+  <div class="drop-panel" id="dp1">
+    <div class="d-head">阊 门 线 · 六 站</div>
+    <a href="#cm1">① 阊门城楼 · 红尘第一门</a>
+    <a href="#cm2">② 瓮城遗址 · 嵌套瓮城</a>
+    <a href="#cm3">③ 北码头 · 五龙汇阊</a>
+    <a href="#cm4">④ 西中市 · 民国金融街</a>
+    <a href="#cm5">⑤ 泰伯庙 · 三让至德</a>
+    <a href="#cm6">⑥ 五峰园 · 花石纲遗存 + 苏式面</a>
+  </div>
+</div>
+
+<!-- ================= 侧边栏目录 ================= -->
+<button class="side-tab" id="sideTab" aria-label="打开目录">目 录</button>
+<div class="side-mask" id="sideMask"></div>
+<aside class="sidebar" id="sidebar" aria-label="侧边栏目录">
+  <div class="side-head">
+    <span class="side-title">点位目录</span>
+    <label class="mode-switch"><input type="checkbox" id="topbarSwitch" checked>顶部导航</label>
+    <button class="side-close" id="sideClose" aria-label="关闭目录">×</button>
+  </div>
+  <nav class="side-nav">
+    <a href="#overview">总览 · 定位与口诀</a>
+    <a href="#route">动线图</a>
+    <div class="divider"></div>
+    <div class="group">阊 门 线</div>
+    <a href="#cm1">① 阊门城楼</a>
+    <a href="#cm2">② 瓮城遗址</a>
+    <a href="#cm3">③ 北码头 · 五龙汇阊</a>
+    <a href="#cm4">④ 西中市</a>
+    <a href="#cm5">⑤ 泰伯庙</a>
+    <a href="#cm6">⑥ 五峰园 + 聚新春</a>
+    <div class="divider"></div>
+    <a href="#matrix">人物 × 打卡点矩阵</a>
+    <a href="#method">讲述心法</a>
+    <a href="#quiz">研学题库（18题）</a>
+    <div class="divider"></div>
+    <a href="index.html" style="color:var(--red)">⟶ 苏州研学游 · 总目录 ↗</a>
+    <a href="changmen_mingren.html" style="color:var(--red)">⟶ 阊门名人篇 · 教学大纲 ↗</a>
+  </nav>
+</aside>
+
+<!-- ================= 总览 ================= -->
+<section class="part" id="overview" data-anchor>
+  <div class="part-head"><span class="no">总览</span><h2>定位与记忆口诀</h2></div>
+  <div class="quote">阊门线——"一座城门聚五龙，泰伯庙旁列五峰。”<small>—— 上句：城门(军事) + 五龙汇阊(交通)；下句：泰伯庙(文化) + 五峰园(雅趣)。两句十四字，走完一条线</small></div>
+  <div class="method">
+    <div class="layer"><div class="ln">壹</div><p><b>阊门线 = 一部苏州城的书脊：</b>伍子胥在此筑城（城建史）、五水在此汇阊（交通史）、钱庄在此扎堆（商业史）、泰伯在此受祀（文化史）。讲解主线是<b>"门—水—街—庙—园"</b>的空间叙事，每站回答同一个问题：这扇门为什么能养出"红尘中一二等富贵风流之地"？</p></div>
+    <div class="layer"><div class="ln">贰</div><p><b>与其他线的钩子：</b>登阊门城楼东北望即北寺塔（姊妹线，另册详解）；北寺塔的《姑苏繁华图》漆雕里画着阊门；张士诚在阊门增瓮城、在北寺塔后留记功碑——讲本线时埋下姊妹线的钩子，反之亦然。各线独立成册，互链不混编。</p></div>
+    <div class="layer"><div class="ln">叁</div><p><b>时间安排建议：</b>上午最佳（聚新春面馆正好当早午餐）；泰伯庙、五峰园下午关门早（16:00/16:30），不宜午后起线。若与北寺塔线同日连排，先走本线、机动安排。</p></div>
+  </div>
+  <p><b>每站讲解节奏：</b>先问"你看到了什么"，再讲"它背后是谁"，最后落"它留下了什么"——与文庙手册同一节奏。</p>
+</section>
+
+<!-- ================= 动线图 ================= -->
+<section class="part" id="route" data-anchor>
+  <div class="part-head"><span class="no">动线</span><h2>动线一览</h2></div>
+  <div class="route-box">
+    <div class="rb-title">阊 门 线 · 六 站</div>
+    <div class="route-flow"><span class="rf-b main">壹 · 阊门城楼<small>红尘第一门</small></span><span class="rf-a">→</span><span class="rf-b outline">贰 · 瓮城遗址<small>嵌套瓮城</small></span><span class="rf-a">→</span><span class="rf-b outline">叁 · 北码头<small>五龙汇阊</small></span><span class="rf-a">→</span><span class="rf-b outline">肆 · 西中市<small>民国金融街</small></span><span class="rf-a">→</span><span class="rf-b outline">伍 · 泰伯庙<small>三让至德</small></span><span class="rf-a">→</span><span class="rf-b gold">陆 · 五峰园+面<small>花石纲遗存</small></span></div>
+    <div class="legend"><span><i style="background:#a4423a"></i>主线讲解站</span><span><i style="background:#b58a2c"></i>收官站（园+餐）</span></div>
+  </div>
+</section>
+
+<!-- ================= 阊门线 ================= -->
+<section class="part" id="line-cm" data-anchor>
+  <div class="part-head"><span class="no">阊门线</span><h2>寻根阊门下 · 六站</h2></div>
+  <p class="part-sub">动线：阊门城楼 →（西侧）瓮城遗址 →（外北侧）北码头·聚龙桥 →（入城）西中市 →（拐入下塘）泰伯庙 → 五峰园 → 聚新春面馆。全程约2km、3小时，地铁2号线石路站起。</p>
+
+  <!-- CM1 -->
+  <article class="spot" id="cm1" data-anchor>
+    <span class="s-tag" style="background:var(--red)">阊门线 · 壹</span>
+    <h3>阊门城楼 · 红尘第一门</h3>
+    <div class="en">城建史起点 × 文学出场率最高的苏州地标</div>
+    <p><b>开场定位：</b>公元前514年，吴王阖闾命伍子胥"相土尝水，象天法地"筑阖闾大城，阊门即八门之一。《吴越春秋》："立阊门者，以象天门，通阊阖风也"——"阊"即天门，是八门中唯一以"通天"命名的大门；又因伐楚大军由此出征，别名<b>破楚门</b>。它是八大城门中<b>水陆并行</b>的双城门。</p>
+    <h4>讲解要点</h4>
+    <table>
+      <tr><th>主题</th><th>内容</th></tr>
+      <tr><td><b>八门与六门</b></td><td>伍子胥辟陆门八、水门八（以象天之八风、地之八卦）：阊、胥、盘、蛇、娄、匠（相）、平、齐。老苏州口传"六城门"=阊、胥、盘、娄、齐、<b>葑</b>——<b>平门不在口传六门之列，第六门是葑门</b>。注意这是两套口径：文献"八门"里反而没有葑门，口传"六门"里没有平门——正好用来说明"文献记载"与"民间记忆"各有各的系统（可让孩子现场问问街坊老人，作口述史小作业）。</td></tr>
+      <tr><td><b>名称流变</b></td><td>阊门 → 破楚门（伐楚）→ 战国复名 → 元末重建题额"金昌门"而"吴人呼阊门已久，不能遽改" → 清初重修水门、题"气通阊阖"（<b>水门并非清代新辟</b>：宋《平江图》与明王鏊《姑苏志》苏州府城图上均已见明确水门之设；是否曾有一段封塞后重开，<b>待复核</b>，但"新辟"之说可弃） → 民国1934年改建罗马式三拱门。</td></tr>
+      <tr><td><b>兴衰时间轴</b></td><td>北宋门上楼三间（苏舜钦题诗）→ 南宋建炎毁、宝祐二年复建 → 1927年拆旧城门 → 1958年城门拆除、1966年后城墙续拆 → <b>2006年依考古与《姑苏繁华图》重建</b>：主体高11.6米、长60米，4.5万块仿古城砖+近5000块石材，城楼五开间进深四进、重檐歇山，参照盘门。城门外西南角现存文保碑，碑文"<b>阊门遗址</b>"四字（立碑年份<b>待现场核对</b>）——碑称"遗址"，潜台词即<b>现存城门为当代重建</b>；对照南侧不远处的<b>金门</b>文保碑只书"金门"二字、无"遗址"（金门1920年代末新建、主体未经拆毁重建）——两块碑的措辞之差，就是"遗存"与"重建"的现场读法课。</td></tr>
+      <tr><td><b>文学现场</b></td><td>陆机《吴趋行》"吴趋自有始，请从阊门起"；唐寅《阊门即事》"世间乐土是吴中，中有阊门更擅雄。翠袖三千楼上下，黄金百万水西东"；刘禹锡送别"流水阊门外，秋风吹柳条"；曹雪芹《红楼梦》开篇第一回定场："这东南一隅有处曰姑苏，有城曰阊门者，<b class="hl">最是红尘中一二等富贵风流之地</b>"。</td></tr>
+    </table>
+    <h4>现场看点</h4>
+    <ul>
+      <li>登城墙远眺：<b class="hl">东北望北寺塔、西北望虎丘塔</b>——两塔一逾千年（虎丘塔，五代）、一不足千年（北寺塔塔身，南宋），<b class="hl">东偏南望东方之门</b>。苏州建城<b>约2500年</b>，但眼前可见的"古"各有年纪——城内并没有2500年前的地面遗存可看。真正的好戏是<b>古今同框</b>：把两座古塔与当代地标收进同一眼、讲清各自年代，"同框"才立得住，不要笼统说成"看到2500年"。</li>
+      <li>城门斜对面码头区即<b>阊门寻根纪念地</b>（望苏埠、朝宗阁、寻根驿站）：明初"洪武赶散"大量苏南人口迁苏北，后代移民皆自称"来自苏州阊门"，阊门是数百万人家的<b>寻根原点</b>。</li>
+      <li><b>重建的模板（三方对照）：</b>2006年重建的阊门，照着什么建的？讲三个"样本"：①<b>《姑苏繁华图》</b>里的阊门段——盛世图景中的城门形态（城墙、瓮城、"阊门"门额、吊桥、城楼皆入画，截图见下方图位②）；②<b>民国老照片</b>——能远远看到阊门城楼的，仅"万人码头"明信片一张（同机位对照见下方图位③④，门洞特写见图位①）；③眼前<b>现在的阊门</b>。三方一比，重建的取舍与想象就都看得见了。</li>
+      <li><b>城砖铭文（机动素材，别打包票）：</b>老城砖上的<b>烧造铭文</b>是几百年前的"产地溯源"，但现状墙体历经整修、<b>新砖居多</b>（相门段城墙重修后即以新砖为主），铭文砖现场<b>不一定看得到</b>——讲这条先低姿态："如果今天运气好，找到一块带铭文的老砖……"；确定能看到铭文砖的点位<b>待踩点核实</b>。</li>
+    </ul>
+    <div class="egg"><b class="t">彩蛋 · 民国阊门的最后一点遗迹</b>：民国老城门虽然拆了，却留了一点"尾巴"——现在城楼西面一个城门洞的<b>边门上，残存一段拱券门</b>，与民国老照片上的形态<b>一模一样</b>（现场实物观察；民国门洞原貌见下方图位①）。指着这段老拱券讲："阊门2006年才'回来'，但这段拱券，是地地道道的<b>民国古董</b>。"老照片—残迹—新城三方对读，重建这桩事就立体了。</div>
+    <div class="egg"><b class="t">研学配图 · 开场两图（讲到这里按 ①→② 发群）</b>
+      <p><b>开场第一图（图位①）：</b>集合站定，先问："大家知道以前的阊门是什么样子吗？"——随后发此图导入。这张门洞特写是民国阊门留给我们的最清楚影像：拱券上方"阊门"门额清晰可辨（日据时期明信片，右侧标"苏州 阊门"），与今城楼西面城门洞边门残存的拱券对照着看。</p>
+      <figure class="pic"><img src="images/changmen_shouce_01.jpg" loading="lazy" alt="民国阊门门洞特写" loading="lazy"><figcaption><b>图位① · 民国阊门门洞特写</b> —— 拱券上方"阊门"门额清晰可辨（日据时期明信片，右侧标"苏州 阊门"）；与今城楼西面城门洞边门残存的拱券对照着看</figcaption></figure>
+      <p><b>紧随追问：</b>"民国时已经没有城楼了，眼前这座城楼的样貌又是怎么回事？"——把时间拨回更早的1759年，看2006年重建取样的"底稿"（图位②）。</p>
+      <figure class="pic"><img src="images/changmen_shouce_02.jpg" loading="lazy" alt="姑苏繁华图阊门段" loading="lazy"><figcaption><b>图位② · 《姑苏繁华图》阊门段（清·徐扬，1759）</b> —— 城墙、瓮城、拱门上"阊门"二字门额、前景跨外城河的<b>吊桥</b>、城内的红阁与西中市街市、远处北寺塔，皆入画。2006年重建的主要"样本"就是它</figcaption></figure>
+          </div>
+    <div class="egg"><b class="t">研学配图 · 同机位百年对照（图位③④，讲到这里发群）</b>
+      <p><b>小遗憾也说给孩子：</b>能远远看到<b>城楼</b>的老照片，存世仅此一张；带城楼的城门正门近景特写，至今没有找到——开场那张门洞特写（图位①），已是民国阊门留给我们的最清楚影像。</p>
+      <figure class="pic"><img src="images/changmen_shouce_03.jpg" loading="lazy" alt="民国万人码头明信片" loading="lazy"><figcaption><b>图位③ · 民国 · "万人码头"明信片</b> —— 英文注 The Busy Canal outside of Changmen, Soochow；外城河两岸帆樯如林，河道尽头的城楼，就是尚未拆除的阊门城楼</figcaption></figure>
+      <figure class="pic"><img src="images/changmen_shouce_04.jpg" loading="lazy" alt="南新桥同角度翻拍" loading="lazy"><figcaption><b>图位④ · 今 · 南新桥同角度翻拍</b> —— 与上图同机位对照："水还是那条水，位置还是那个位置"——当年城楼站在哪里，一眼可辨</figcaption></figure>
+      <p>图位③④是<b>同一机位、相隔约百年</b>的对照。凭什么断定老照片远处的城楼就是阊门城楼？依据有二：①明信片英文注释直书 <b>Changmen</b>（中文却只写"万人码头"）；②今<b>南新桥</b>同角度翻拍几乎一模一样，位置严丝合缝。</p>
+          
+    </div>
+    <div class="story"><b class="t">研学故事 · 孔子登泰山望阊门（寓言与科学对照）</b>
+      <p>《论衡·书虚》《韩诗外传》载：孔子与颜渊登泰山，东南望吴阊门外系一白马。颜渊说"像一匹白练"，孔子纠正"是白马系青草"，并"抚其目而止之"——传说颜渊因此精力耗竭早逝。东汉王充在《论衡》里直接批"殆虚言也"。</p>
+      <p>科学对照：泰山望吴圣迹坊海拔约1470米，理论视距 d≈112.88×√h（公里）≈<b>137公里</b>；而泰山到苏州阊门直线约<b>636公里</b>——寓言讲的不是视力，是圣人"登泰山而小天下"的洞察力。给孩子讲：<b>传说负责情怀，科学负责诚实</b>。（下面专门算一回，配图可发群）</p>
+    </div>
+    <div class="story" style="margin-top:14px"><b class="t">科普插图（图位⑤）· 现代科学算一回：泰山望吴，究竟能望多远？</b>
+      <p><b>方法：</b>地球近似一个标准球体。站得再高、眼神再好，视线最终都会被地球"压"住——视线与球面<b>相切</b>，切点就是肉眼的理论最远视距，也就是地平线。站得越高，切点越远，这就是"站得高看得远"的几何本质。</p>
+      <p><b>公式：</b>d = √[(R+h)² − R²] ≈ √(2Rh)，其中 R=地球半径≈6371公里，h=观察点海拔（单位先统一成公里）。工程上常用速算式：<b>d(公里) ≈ 3.57 × √h(米)</b>。</p>
+      <p><b>代入：</b>望吴圣迹坊海拔约<b>1470米</b>（约数，待核；泰山玉皇顶1532.7米可作上限，d≈140公里）→ d ≈ 3.57×√1470 ≈ <b>137公里</b>。就算计入正常大气折射（视距约+8%），也只有<b>150公里</b>上下。而望吴坊朝苏州方向137公里，<b>连鲁苏省界（约170公里开外）都够不到</b>。</p>
+      <p><b>反算更有意思：</b>要真正"望见"636公里外的阊门，需要站到 h ≈ d²÷(2R) ≈ <b>31.7公里</b>的高空——约为珠峰的3.6倍、民航巡航高度的3倍，妥妥的平流层。孔子若真望得见吴门，那就不是圣人了，是宇航员。</p>
+      <p><b>数据备注：</b>望吴圣迹坊→阊门直线距离，你用高德地图"测距"功能从阊门拉到泰山东侧望吴坊，得约<b>636公里</b>；我按两地经纬度几何估算约<b>635公里</b>——两条路几乎重合，数据可信，<b>讲解口径说"六百三十多公里"最稳妥</b>。</p>
+      <svg viewBox="0 0 760 472" role="img" aria-label="泰山望吴地平线切线示意图" style="max-width:100%;height:auto;display:block;margin:14px auto;background:var(--card);border:1px solid var(--line);border-radius:14px">
+        <!-- 底注（左上角空白区） -->
+        <text x="14" y="24" font-size="11.5" fill="var(--ink-soft)">底注：若按真实比例，1470米的山高只有约0.02个像素——图中山体已放大数万倍，</text>
+        <text x="14" y="40" font-size="11.5" fill="var(--ink-soft)">仅为呈现"视线与球面相切"的几何关系。切点即地平线，站得越高切得越远。</text>
+        <!-- 地球 -->
+        <circle cx="300" cy="1160" r="890" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="2"/>
+        <text x="300" y="415" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">地球 R≈6371公里（示意图，未按比例）</text>
+        <!-- 地平线以远的地表（虚线示意） -->
+        <path d="M 690 360 A 890 890 0 0 1 760 398" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
+        <!-- 最远视距弧（金色，泰山→切点） -->
+        <path d="M 300 270 A 890 890 0 0 1 690 360" fill="none" stroke="var(--gold)" stroke-width="4"/>
+        <text x="470" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold)">最远视距 d≈137公里</text>
+        <!-- 视线（切线，红虚线） -->
+        <line x1="300" y1="170" x2="690" y2="360" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <text x="470" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)" transform="rotate(26 470 238)">视线（切线）</text>
+        <!-- 切点 -->
+        <circle cx="690" cy="360" r="6" fill="var(--red)"/>
+        <text x="704" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">地平线（切点）</text>
+        <text x="704" y="398" text-anchor="middle" font-size="12" fill="var(--red)">视线到此为止</text>
+        <!-- 泰山 -->
+        <path d="M 262 270 L 300 170 L 338 270 Z" fill="var(--gold)" stroke="var(--red-deep)" stroke-width="1.5"/>
+        <text x="300" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red-deep)">孔子·颜渊 登泰山望吴处</text>
+        <text x="300" y="158" text-anchor="middle" font-size="12" fill="var(--ink-soft)">泰山 · 望吴圣迹坊 海拔≈1470米</text>
+        <!-- h 标注 -->
+        <line x1="348" y1="176" x2="348" y2="266" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <line x1="342" y1="176" x2="354" y2="176" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <line x1="342" y1="266" x2="354" y2="266" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <text x="358" y="226" font-size="13" font-weight="700" fill="var(--ink)">h≈1470米</text>
+        <!-- 阊门（在地平线之外） -->
+        <line x1="690" y1="360" x2="700" y2="424" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle cx="700" cy="430" r="6" fill="var(--red)"/>
+        <text x="690" y="446" text-anchor="end" font-size="13" font-weight="700" fill="var(--red)">苏州阊门 · 直线约636公里</text>
+        <text x="690" y="464" text-anchor="end" font-size="11" fill="var(--ink-soft)">远在地平线之外，肉眼不可见（示意）</text>
+      </svg>
+      <p style="font-size:.88rem"><b>群发用法：</b>讲到上一段"寓言与科学对照"时，把这张图发研学学习群——先让孩子看"切线停在哪里"，再抛一句："137公里连山东省都没出去，孔子看得见阊门吗？"让计算自己说话。</p>
+    </div>
+    <div class="story" style="margin-top:14px"><b class="t">文本源流 · 这个故事，都有谁记过？</b>
+      <p><b>先回答一个关键问题：</b>《论衡·书虚》开头是"<b>传书或言</b>"、《太平御览》引《论衡》另一处作"<b>儒书称</b>"——王充自己也说他是从当时流传的<b>成文读物</b>里抄来的，而那批"传书"原书<b>已亡佚</b>。所以传下来的链条不是"王充孤证"，而是：口传 → 西汉成书 → 汉代"传书"（亡佚）→ 王充引录并批驳 → 唐宋各自落地 → 后世诗文典故化。</p>
+      <table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0">
+        <tr style="background:var(--gold-bg)"><th style="text-align:left;padding:6px 8px;border:1px solid var(--line);width:32%">文献</th><th style="text-align:left;padding:6px 8px;border:1px solid var(--line)">记了什么</th></tr>
+        <tr><td style="padding:6px 8px;border:1px solid var(--line)"><b>西汉·《韩诗外传》</b>（韩婴）</td><td style="padding:6px 8px;border:1px solid var(--line)"><b>现存最早成文记载</b>——但今本十卷无此条，系<b>佚文</b>，赖北宋《太平御览》卷818引存："孔子、颜渊登鲁泰山，望吴阊门。渊曰：'见一匹练，前有生蓝。'子曰：'白马，蓝刍也。'"（比王充早约一个半世纪）</td></tr>
+        <tr><td style="padding:6px 8px;border:1px solid var(--line)"><b>东汉·《论衡·书虚》</b>（王充）</td><td style="padding:6px 8px;border:1px solid var(--line)"><b>最完整版本＋最早反驳</b>："传书或言……抚其目而止之，因与俱下。下而颜渊发白齿落，遂以病死。"王充批"殆虚言也"——目力极限十里，鲁吴相距千余里，连传说中目力最好的<b>离朱</b>也未必望得见。另《御览》卷897引《论衡》还有一个异本："儒书称……使人视之，<b>果然</b>"（竟派人去验看了）。</td></tr>
+        <tr><td style="padding:6px 8px;border:1px solid var(--line)"><b>东汉·马第伯《封禅仪记》</b></td><td style="padding:6px 8px;border:1px solid var(--line)">"泰山<b>吴观</b>者，望见会稽"——泰山的官方游览记载里早有"<b>吴观</b>"这个观景点（今望吴峰/越观峰一带，原文<b>待复核</b>）。</td></tr>
+        <tr><td style="padding:6px 8px;border:1px solid var(--line)"><b>唐·陆广微《吴地记》</b></td><td style="padding:6px 8px;border:1px solid var(--line)"><b>苏州侧的落地记忆</b>："孔子登山，望吴阊门，叹曰吴门有<b>白气如练</b>。今置<b>曳练坊</b>及<b>望舒坊</b>，因此。"——苏州城里两个坊名即源于此传说！注意细节漂移：这里"白马"已变成"白气"。</td></tr>
+        <tr><td style="padding:6px 8px;border:1px solid var(--line)"><b>宋·李石《续博物志》卷七</b></td><td style="padding:6px 8px;border:1px solid var(--line)">全文转述，沿用王充"发白齿落"版本——传说定型后的标准复述。</td></tr>
+        <tr><td style="padding:6px 8px;border:1px solid var(--line)">《孔子家语》等</td><td style="padding:6px 8px;border:1px solid var(--line)">方志江苏等文称"《孔子家语》《吴地记》等典籍多有记载"，《吴地记》已检得；<b>《孔子家语》未检得原文，待复核</b>。</td></tr>
+        <tr><td style="padding:6px 8px;border:1px solid var(--line)"><b>文学化用（典故化）</b></td><td style="padding:6px 8px;border:1px solid var(--line)">定型为典故"<b>吴练</b>""<b>吴门白马</b>"，兼指白马与极目远望：庾信《哀江南赋》"白马如练"；骆宾王"辨马之峰""辨练光于乱马"；唐·刘威《伤曾秀才马》"吴练已知随影没"；明·王世贞《登岱》"依微白马吴阊在"；袁宏道"白马望吴门，惨淡无边际"；清·蒲松龄《登岱行》"吴门白马望依稀"；明·谢肇淛《泰山》"马向吴门摇匹练"。泰山上"望吴圣迹"坊、"孔子登临处"坊（明罗洪先书"孔子登临处"五字）皆为纪念性建筑。</td></tr>
+      </table>
+      <p><b>给研学的两句话：</b>①传说的"保鲜"靠的是两头的<b>实体锚点</b>——泰山上的望吴坊、苏州城里的曳练坊，地名把故事钉在了地上；②对比各版本细节（白马/白气、泰山/东山、"抚目而止"/"使人视之"），让亲眼看着传说在转抄中<b>变形</b>——这本身就是最好的"虚实分明"课。</p>
+    </div>
+    <div class="tip"><b>沉浸式互动 · 反向凝望（讲完"望吴"就做）：</b>孔子从泰山朝东南望苏州，我们反过来——站在城楼上朝<b>北偏西、虎丘塔的方向</b>凝望（泰山恰在那一头）：直线约3公里外的虎丘塔清晰可见，而按登楼后视线高约15—20米算，理论视距也只有约14—16公里——636公里外的泰山，在我们视距的<b>40倍之外</b>。收尾话术："越过虎丘塔的塔尖，被地球弧度挡住的，就是孔子当年站的地方。他望不见我们——但他当年，一定很想望见这座城。"</div>
+    <div class="egg"><b class="t">彩蛋 · 由小见大</b>：城砖铭文 ≈ 今天的"商品溯源二维码"；"金昌门"改名失败 ≈ 老苏州的"名字使用权"在民间手里；"阊门遗址碑"vs"金门碑"的一字之差 ≈ 文保碑的"措辞即结论"。</div>
+    <div class="tip"><b>手机摄影</b>：雉堞为框对准虎丘塔；超广角收北寺塔+东方之门，拍"古今同框"；延时摄影录西中市车水马龙。</div>
+    <div class="person-row">
+      <span class="person-link primary">伍子胥<small>筑城选址</small></span>
+      <span class="person-link">孙武<small>伐楚出发地</small></span>
+      <span class="person-link">唐伯虎<small>阊门即事</small></span>
+      <span class="person-link">曹雪芹<small>红楼梦开篇</small></span>
+      <span class="person-link">孔子<small>望吴传说 · 见文庙名人篇</small></span>
+    </div>
+    <p class="src"><b>信源</b>：《吴越春秋》（原典）；宋《平江图》、明王鏊《姑苏志》苏州府城图（水门之设，图证）；顶端新闻《苏州阊门》；今日头条"苏州古城八门之一——阊门"（2021）；美篇游记引姑苏区资料（2025，寻根纪念地段<b>待复核</b>）；金门文保碑措辞为现场实物观察（2026-09）；deepseek对话导出 <code>537_孔子登泰山望阊门</code> / <code>542_望吴圣迹坊</code> / <code>667_研学游文案</code>；视距计算为几何推算 d≈3.57√h（望吴坊海拔1470米为约数<b>待核</b>，玉皇顶1532.7米为通用数据；泰山—阊门636公里为用户高德地图直线测距，经纬度几何估算约635公里印证）；"万人码头"民国明信片（The Busy Canal outside of Changmen, Soochow）与日据时期阊门门洞明信片为用户自藏素材，南新桥同角度翻拍为用户实拍；文本源流：宋《太平御览》卷818引《韩诗外传》佚文/卷897引《论衡》异文（维基文库《孔子集语》卷16汇录）、唐陆广微《吴地记》、宋李石《续博物志》、光明网《孔子和泰山》（2023）、方志江苏（腾讯新闻转载）、《韩诗外传》佚文原书已佚、《孔子家语》条目待复核）。</p>
+  </article>
+
+  <!-- CM2 -->
+  <article class="spot" id="cm2" data-anchor>
+    <span class="s-tag" style="background:var(--red)">阊门线 · 贰</span>
+    <h3>瓮城遗址 · 嵌套瓮城</h3>
+    <div class="en">苏州最大瓮城 · 大瓮城套小瓮城</div>
+    <p><b>开场提问：</b>"瓮中捉鳖"怎么捉？——敌军攻破第一道门进了瓮城，四面城墙上箭矢滚石居高临下，这就是瓮城。</p>
+    <h4>讲解要点</h4>
+    <ul>
+      <li><b>苏州之最：</b>阊门瓮城基础一直延伸到吊桥，是苏州发掘出的<b>最大瓮城</b>；更是罕见的<b>嵌套瓮城</b>——大瓮城内还套小瓮城，南北各有<b>童梓门</b>（小门）。参考规模：外圈南北约120米、东西约90米，内圈约45米见方（姑苏区资料转引，<b>待现场复核</b>）。</li>
+      <li><b>谁建的（信源已落实，可放心讲）：</b>同治《苏州府志》："至张士诚入据，<b>增置月城</b>。"铁证是阊门出土的元代<b>《新建瓮城记铭碑》</b>——碑文："隆平府阊门，元设二关。天佑三年（1356）……复造<b>南北二关</b>，重加备御。出足以振千里之威风，入则以布万民之德泽。"苏州博物馆对阊门瓮城遗址、阊门北码头等地的考古发掘亦证实张士诚踞平江修筑城墙之事。他在六城门外普遍加筑瓮城（现存盘门瓮城亦为同期增建），以糯米石灰浆砌筑、号称"天下第一坚城"——这条钩子直通姊妹线的张士诚记功碑。</li>
+      <li><b>毁与立：</b>瓮城前部毁于太平天国战火，后部1927年因开马路拆除；2004年维修施工中发现<b>水城门遗址</b>（与城门本体水门一体，宋明图籍可证其古）；2006年瓮城遗迹辟为<b>瓮城遗址公园</b>，保留原貌展示。</li>
+      <li><b>差点一起回来（施小平《苏州城门城墙那些事》）：</b>2006年重建阊门时，曾有<b>连瓮城一并复建</b>的规划——书中收录"<b>阊门修复方案二</b>"，附<b>阊门重建含瓮城的示意图</b>。方案最终未照此全建，但它是最直观的想象底稿：对照示意图＋古画，让孩子们还原"金城汤池"的雄关雄姿。</li>
+      <li><b>门额的意味：</b>"气通阊阖"四字从军事雄心渐变出商贸通达之意——<b>从军事首门到商贸首门</b>，一句话讲完阊门身份的千年转身。</li>
+    </ul>
+    <div class="tip"><b>研学互动</b>：让孩子在遗址公园用手画瓮城平面示意（外门—瓮城—内门错位），理解"二道门不直线贯通"的防御逻辑。</div>
+    <div class="egg"><b class="t">研学配图位（图位⑥⑦）· 讲到这里发群里</b>
+      <p>两图已内嵌本页，讲解到"瓮城雄姿"时把图存下来发研学学习群，边看边讲：先看<b>方案图</b>想象"如果瓮城还在"，再看<b>年画</b>印证"它真的长这样"。</p>
+      <figure class="pic"><img src="images/changmen_shouce_05.jpg" loading="lazy" alt="阊门修复方案二示意图" loading="lazy"><figcaption><b>图位⑥ · 《阊门修复方案二》示意图</b> —— 施小平《苏州城门城墙那些事》，2006年阊门重建含瓮城复建规划（原图已压缩内嵌）</figcaption></figure>
+      <figure class="pic"><img src="images/changmen_shouce_06.jpg" loading="lazy" alt="桃花坞木刻年画阊门图" loading="lazy"><figcaption><b>图位⑦ · 桃花坞木刻年画《阊门图》</b> —— 瓮城入画的雄关雄姿；讲时另备《康熙南巡图》中阊门瓮城作对照</figcaption></figure>
+    </div>
+    <div class="person-row"><span class="person-link primary">张士诚<small>增筑瓮城 · 记功碑见北寺塔手册</small></span></div>
+    <p class="src"><b>信源</b>：施小平《苏州城门城墙那些事》（2006年含瓮城复建规划及"修复方案二"示意图）；同治《苏州府志》"增置月城"；阊门出土《新建瓮城记铭碑》（碑文转引自苏州新闻网《张士诚固筑平江城》2018）；苏州图书馆《苏州城墙建造史》；苏州博物馆城墙考古调查；今日头条（苏友影像2021）；顶端新闻《苏州阊门》；deepseek导出 <code>667_研学游文案</code>。</p>
+  </article>
+
+  <!-- CM3 -->
+  <article class="spot" id="cm3" data-anchor>
+    <span class="s-tag" style="background:var(--red)">阊门线 · 叁</span>
+    <h3>北码头 · 五龙汇阊</h3>
+    <div class="en">聚龙桥上数五水 · 山塘河与白居易码头</div>
+    <p><b>开场定位：</b>眼前水面古称<b>沙盆潭</b>。五条水系如五条龙在此汇聚，是为"<b class="hl">五龙汇阊</b>"：西来<b>上塘河</b>、西北<b>山塘河</b>、东入城的<b>中市河</b>，加上南北两道<b>护城河</b>。护城河以脚下<b>阊门吊桥</b>为界：<b>往北叫北濠，往南叫南濠</b>——我们熟悉的<b>南浩街</b>，本名就是"南濠"，后因谐音写作"浩"；北面同样还有一条<b>北浩弄</b>，都由这两段护城河得名（地名是活着的水系档案）。脚下<b>聚龙桥</b>（明末清初建，1978年拆，2006年重建）因"聚五龙"得名——苏州水城逻辑的现场课。</p>
+    <h4>讲解要点</h4>
+    <ul>
+      <li><b>上塘河：</b>春秋时期开凿的攻楚伐齐水道，东起阊门西至枫桥，全长约3600米；隋代以后成为大运河入城故道——张继《枫桥夜泊》就写在这条河的西端。</li>
+      <li><b>山塘河：</b>唐宝历元年（825）<b>白居易</b>任苏州刺史，开河筑街，阊门到虎丘"七里山塘"。乾隆《虎丘山》诗："阊门西转历山塘，寻胜云岩春载阳。"</li>
+      <li><b>对岸白居易码头：</b>即山塘街奠基人的纪念；可顺势推荐登船水上游（介绍即可，不过分推销），从水上回望阊门别有韵味。</li>
+      <li><b>繁华的来历：</b>水路 = 明清的高速公路。西通枫桥寒山寺、北至虎丘、南沿运河、东入苏州城内——四通八达造就"翠袖三千楼上下，黄金百万水西东"，《姑苏繁华图》亦将阊门作为重点描绘。</li>
+      <li><b>繁华的底层逻辑（表象与核心）：</b>看到的表象是繁华，深层的核心是<b>交通运输</b>。正因为五龙汇阊、水陆转运之便，阊门成为当年全国赫赫有名的<b>物流转运中心</b>；物资流动的巨大与频繁，成就了商业的极度繁华与全国顶流的经济中心地位。《姑苏繁华图》上呈现的一切，其实就是这个"水运物流枢纽"的缩影与直观展现——讲繁华，别停在繁华，落点在<b>水</b>。</li>
+    </ul>
+    <div class="tip"><b>手机摄影</b>：水面倒影对称构图；傍晚蓝调时刻拍灯笼映水；人像靠石栏侧身，水巷做虚化背景。引导学员在桥上找"五水同框"角度并拍摄阊门城楼。</div>
+    <div class="egg"><b class="t">彩蛋 · 两句话记住五龙</b>：<b>东一条</b>（中市河），<b>西两条</b>（正西是上塘河，往西北的是山塘河），<b>南濠北濠把城绕</b>（护城河）——两句把五龙说清。别背"几横几竖"：真正竖着的那条是环城的护城河，硬编口诀反而容易讲错。</div>
+    <div class="egg"><b class="t">研学配图位（图位⑧）· "五龙汇阊"要上天上看</b>
+      <p>站在地面很难看清五水汇聚的格局——俯视视角才一目了然。讲到本站时，把下面这条<b>航拍视频</b>发研学学习群，让大家先"上天"看清水从哪儿来、在哪儿汇，再低头对照眼前的水面：</p>
+      <figure class="pic" style="text-align:left"><a href="https://weixin.qq.com/sph/AkpiAaFjJt" target="_blank" rel="noopener"><img src="images/changmen_shouce_07.jpg" loading="lazy" alt="五龙汇阊航拍视频封面" loading="lazy" style="width:100%"></a><figcaption><b>▶ 视频 · 现代航拍五龙汇阊</b>（2025-07-27，苏州阊门）—— 点击封面或 <a href="https://weixin.qq.com/sph/AkpiAaFjJt" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">打开视频号</a>；发群时可直接转发链接，观后回桥上对照实景——"水还是那些水"</figcaption></figure>
+    </div>
+    <div class="person-row"><span class="person-link primary">白居易<small>开山塘河 · 山塘街奠基人</small></span><span class="person-link">张继<small>枫桥夜泊（上塘河西端）</small></span></div>
+    <p class="src"><b>信源</b>：deepseek导出 <code>667_研学游文案</code>（五水分述/聚龙桥沿革）；百度百科（山塘河）；360百科"阊门"（"水路要冲和物资集散地"表述）；信源间对"五龙"构成表述略有出入，<b>以现场指认为准</b>。</p>
+  </article>
+
+  <!-- CM4 -->
+  <article class="spot" id="cm4" data-anchor>
+    <span class="s-tag" style="background:var(--red)">阊门线 · 肆</span>
+    <h3>西中市 · 民国金融街</h3>
+    <div class="en">苏州唯一保存完整的民国老街 · 曾经的"陆家嘴"</div>
+    <p><b>开场定位：</b>西中市东起皋桥、西至阊门，全长453米。名字一路变：宋元"<b>皋桥西巷</b>" → 清代"<b>阊门大街</b>" → 1935年拓建后定名"西中市" → 1966年"井岗山西路" → 1980年恢复。<b>一条街的名字史=半部苏州近代史。</b></p>
+    <h4>讲解要点</h4>
+    <table>
+      <tr><th>主题</th><th>内容</th></tr>
+      <tr><td><b>皋桥彩蛋</b></td><td>街口皋桥因汉皋伯通居此得名——成语"<b>举案齐眉</b>"的现场就藏在这里（完整故事见下方"研学故事"，值得展开细讲）。</td></tr>
+      <tr><td><b>金融街</b></td><td>清末民初苏州金融中心：1903年两江总督张之洞奏设<b>裕苏官银钱局</b>于德馨里；1908年苏州24家钱庄中<b>20家（一说21家）</b>在此街；1914年中国银行苏州分行在德馨里开业，为中国银行全国最早分支机构之一。德馨里今存门楼题字与严家淦故居、中国银行旧址。</td></tr>
+      <tr><td><b>民国建筑</b></td><td>太平天国战火焚毁后同治年间重建仅2米多宽小巷；<b>1935年拓建</b>，路幅由2米多增至<b>约12米</b>（江南时报、百科等各源一致作"12米左右"；百度百科信息栏另作14米）——欧风东来，沿街翻建成二三层带外廊洋楼，即今日民国风街区的直接来源。<b>讲法提示</b>："12米"是含人行道的<b>路幅</b>宽度，不是纯车行道——所以今天看街面没那么宽、还成了单行道，与文献并不矛盾（车行道实宽<b>待现场核</b>）。即便如此，在当年苏州城内也足以排进最宽阔的马路之列。2008年对31处民国建筑改造、恢复14家老字号。</td></tr>
+      <tr><td><b>老字号</b></td><td>陆稿荐（酱肉，康熙年间）、雷允上诵芬堂（国药，雍正年间，六神丸）、采芝斋（茶食糖果，同治年间）、五福楼（糕团）、杜三珍（卤菜）——"抬眼看廊檐雕花与券窗，辨认民国西式装饰"的辨识练习素材。</td></tr>
+    </table>
+    <div class="story"><b class="t">研学故事 · 举案齐眉：一条街口的完整版（据《后汉书·逸民列传·梁鸿》）</b>
+      <p><b>第一拍 · 互相"挑"出来的一对：</b>梁鸿，字伯鸾，扶风平陵人，太学毕业后家贫牧猪。曾经失火烧了邻舍，他把猪全赔了还不够，主动去人家里做工抵债——乡里因此知道这是个<b>有担当的老实人</b>，很多有女之家想把女儿嫁他，他一概不娶。孟光那边同样"挑"：相貌不出众、力气大到能<b>举起石臼</b>，三十岁还不嫁。父母追问，她说："<b>欲得贤如梁伯鸾者。</b>"梁鸿一听，反过来聘了她。孟光初入门盛装打扮，梁鸿七天不理她；孟光跪下问缘故，梁鸿说我要的是能陪我穿粗布衣隐居深山的人；孟光当即换上椎髻布衣、操持家务——梁鸿大喜："<b>此真梁鸿妻也。</b>"（这段开场孩子最爱听：原来成语的主角是"互相看对眼"的硬核夫妻。）</p>
+      <p><b>第二拍 · 一首歌闯了祸：</b>夫妻隐居霸陵山，耕织为业。后来梁鸿东出函谷关经过洛阳，见宫室巍峨、百姓劳苦，写了一首《五噫歌》——全诗五句，每句结尾一个"噫"："陟彼北芒兮，噫！顾览帝京兮，噫！宫室崔嵬兮，噫！人之劬劳兮，噫！辽辽未央兮，噫！"汉章帝读到很不高兴，下令抓人。梁鸿只好<b>改名换姓</b>，带着孟光先逃齐鲁、再南下吴地——这就来到了苏州阊门。</p>
+      <p><b>第三拍 · 庑下舂米，举案齐眉：</b>到吴后，梁鸿投靠富室<b>皋伯通</b>（皋桥即因其宅第得名），住在堂边廊屋（<b>庑下</b>），白天受雇替人舂米。每天收工回家，孟光备好饭食，<b>不敢在丈夫面前抬头</b>，把盛食物的食案举到与眉毛齐平——"每归，妻为具食，不敢于鸿前仰视，<b>举案齐眉</b>"。注意"案"是带脚的小食案，不是桌子——可让孩子比划一下这个动作。</p>
+      <p><b>第四拍 · 一个细节暴露了高人：</b>皋伯通看在眼里，暗暗吃惊："<b>彼佣能使其妻敬之如此，非凡人也。</b>"——一个佣人能让妻子敬到这个地步，绝非常人！于是请他们搬进正屋住。梁鸿从此闭门著书十余篇。这个故事最有味道的地方：<b>不是"敬夫"这个动作本身，而是旁观者皋伯通从细节里识人的眼光。</b></p>
+      <p><b>尾声 · 葬在要离旁边：</b>梁鸿病重时嘱咐主人：学延陵季子葬子的老规矩，<b>不要送我回老家安葬</b>。他死后，皋伯通等把他在吴地葬于<b>刺客要离墓旁</b>，理由是"要离烈士，而伯鸾清高，可令相近"——一个壮烈、一个清高，做邻居正合适。孟光带孩子回扶风去了。</p>
+    </div>
+    <div class="egg"><b class="t">彩蛋 · 由小见大</b>：钱庄 = 没有App的银行。1908年苏州24家钱庄挤在一条453米的街上——明清"富贵风流"到近代"金融中枢"的接力棒，就交在这条街上。举案齐眉的主角"落户"皋伯通家，皋桥因宅得名——课本成语在苏州有对应的现场坐标。</div>
+    <div class="tip"><b>手机摄影</b>：仰拍骑楼廊柱切割天光，黑白滤镜出民国质感；街角老招牌+行人虚化，烟火气十足。</div>
+    <div class="person-row"><span class="person-link">梁鸿 · 孟光<small>举案齐眉（皋桥）</small></span></div>
+    <p class="src"><b>信源</b>：《后汉书·逸民列传·梁鸿》（举案齐眉故事原典，四拍结构与引文均出自该传）；百度百科"西中市"；江南时报《西中市改造升级完成》（2020，2米多→12米左右路幅）；今日头条《西中市》（2022）/《苏州历史上的CBD商圈》（2022）；《桃花坞历史地标》引文（ima知识库，"21家"与"20家"两说并存）。</p>
+  </article>
+
+  <!-- CM5 -->
+  <article class="spot" id="cm5" data-anchor>
+    <span class="s-tag" style="background:var(--red)">阊门线 · 伍</span>
+    <h3>泰伯庙 · 三让至德</h3>
+    <div class="en">三吴首祠 · 吴文化寻根终点站</div>
+    <p><b>开场定位：</b>从西中市拐进阊门内下塘街（庙址250号，一说252号，以门牌为准），即<b>"三吴首祠"</b>泰伯庙，又名至德庙。这一站别急着报"何时建庙、供着谁"——先把问题抛出来。</p>
+    <p><b>开场三问（带着问题进庙，看完回来对答案）：</b>①苏州凭什么给一个<b>从来没当过王、也没来过苏州</b>的人立祠，还敢称"三吴首祠"？②他爹周太王把王位绕过老大传给老三——是偏心，还是深谋远虑？③一个连王位都不要的人，你敢不敢跟着他干？</p>
+    <div class="quote">"泰伯，其可谓至德也已矣！三以天下让，民无得而称焉。"<small>——《论语·泰伯》（孔子原话；"民无得而称焉"=让得毫无痕迹，百姓找不出具体事来夸）</small></div>
+    <div class="story"><b class="t">研学故事 · 泰伯奔吴：一场"反常"的让位</b>
+      <p><b>第一拍 · 周太王的难题：</b>商末周原，周太王（古公亶父）想把位子传给三子<b>季历</b>——理由是季历的儿子<b>姬昌</b>（后来的周文王）贤而聪慧，"我世当有兴者，其在昌乎？"可长子<b>泰伯</b>就在跟前，贤名素著。搁在任何时代，"废长立幼"都是取乱之道。问题来了：<b>周太王是老糊涂了吗？</b>——他可是带着周人从豳地一路迁到岐山、把小部族做成强邦的雄主。</p>
+      <p><b>第二拍 · 三个解释，你信哪个？</b>一是<b>偏爱</b>：喜欢季历和孙子姬昌，人之常情；二是<b>私心</b>：可他为部族私心图什么，说不太通；三是<b>公器</b>：他看中的不是儿子是孙子，为族群未来选接班人，季历只是"过渡桥梁"。再注意一个细节：如果泰伯死活不让，周太王这步棋根本走不通——所以这局能成，<b>前提恰恰是泰伯看破并成全了父意</b>。你说这是父亲"算计"儿子，还是父子三代心照不宣的一场接力？（姬昌后来果然成了周文王——若真是"为国选贤"，周太王这眼光也太毒了。）</p>
+      <p><b>第三拍 · 泰伯的选择：</b>换成你是泰伯：二弟仲雍站在身边，父亲心思明明白白，族里上下又都敬你——<b>争，大概率能赢；让，净身出户。</b>泰伯选了让，而且让得彻底：以采药为名出走，奔到千里之外的江南；父亲去世也不回去奔丧（避免被族人推立）；索性<b>断发文身</b>，从体貌上自绝于周人的继承礼制——"示不可用"，用身体告诉所有人：我绝不会回去争了。</p>
+      <p><b>第四拍 · 到了江南做什么？</b>他没有隐居摆烂，而是入乡随俗、筑城立国——《史记·吴太伯世家》："泰伯奔荆蛮，自号句吴"，把中原的农耕与礼乐带进水乡，土著"千余家归之"，垒起了勾吴国的地基。几百年后伍子胥才得以在这片土地上筑起阖闾大城——<b>没有泰伯下江南，就没有后来这扇阊门</b>。苏州人祀他，祀的不是某个王，而是<b>吴文化的人格源头：让得彻底，干得认真</b>。</p>
+      <p><b>尾声 · 回答开场三问：</b>为什么敢称"三吴首祠"？——全江南奉吴姓先祖的祠庙都认这一支；为什么是他在庙里？——因为"让"出的那个王朝（周）八百年基业与"干"出的这个邦国（吴）都从他这儿起步；跟着他干放不放心？——连王位都不要的人，还能图你什么。</p>
+    </div>
+    <div class="tip"><b>反思讨论（把"与我无关"变成"与我相关"，任选一两问抛出去，没有标准答案，吵起来才算讲到位）：</b>①你是泰伯，<b>争还是让</b>？争，你有什么底牌；让，你拿什么说服自己？②周太王"废长立幼"：如果纯属偏爱，国家会怎样？如果真是为国选贤，那他识人的眼光服不服？③一个连王位都不觊觎的人，还有私心吗？让他带队，大家放不放心？④<b>断发文身</b>是"背叛祖宗"还是"尊重当地"？你进入一个陌生群体，会坚持原习惯还是先融入？</div>
+    <div class="egg"><b class="t">研学配图（图位⑨）· 泰伯让位 · 人物关系图谱（讲到这里发群）</b>
+      <p>一张图理清"让位"两头：周室一头——太王属意季历，实为传位好孙子昌（文王），昌之子发（武王）牧野一战灭商；吴国一头——泰伯让而奔吴立国，卒而无子，其弟仲雍继立，<b>后世吴王（阖闾、夫差……）全是仲雍后裔</b>。</p>
+      <svg viewBox="0 0 760 610" role="img" aria-label="泰伯让位人物关系图谱" style="max-width:100%;height:auto;display:block;margin:10px auto;background:var(--card);border:1px solid var(--line);border-radius:14px">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-soft)"/></marker></defs>
+        <!-- 周太王 -->
+        <rect x="270" y="18" width="220" height="52" rx="12" fill="var(--red)"/>
+        <text x="380" y="40" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="var(--serif)">周太王（古公亶父）</text>
+        <text x="380" y="58" text-anchor="middle" font-size="11" fill="#f5ded6">周人部落首领</text>
+        <!-- 传位说明 -->
+        <rect x="150" y="86" width="460" height="40" rx="10" fill="var(--gold-bg)"/>
+        <text x="380" y="103" text-anchor="middle" font-size="12.5" fill="var(--ink)" font-weight="700">传位难题："我世当有兴者，其在昌乎"——不传长子，属意三子季历</text>
+        <text x="380" y="119" text-anchor="middle" font-size="11" fill="var(--ink-soft)">不为季历能干，为孙子昌贤——这次"看走眼"了吗？见右列</text>
+        <!-- 三子连线（灰线先画，说明框后画覆盖） -->
+        <line x1="320" y1="70" x2="130" y2="150" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <line x1="380" y1="70" x2="380" y2="150" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <!-- 属意传位金线（绕开说明框） -->
+        <polyline points="490,44 630,44 630,146" fill="none" stroke="var(--gold)" stroke-width="3" marker-end="url(#ar)"/>
+        <text x="560" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="var(--gold)">属意传位</text>
+        <!-- 三子 -->
+        <rect x="25" y="150" width="210" height="64" rx="12" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/>
+        <text x="130" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="var(--red)" font-family="var(--serif)">泰伯（长子）</text>
+        <text x="130" y="196" text-anchor="middle" font-size="11" fill="var(--ink-soft)">让王南奔 · 勾吴始祖</text>
+        <rect x="275" y="150" width="210" height="64" rx="12" fill="var(--card)" stroke="var(--red)" stroke-width="2"/>
+        <text x="380" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="var(--red)" font-family="var(--serif)">仲雍（次子）</text>
+        <text x="380" y="196" text-anchor="middle" font-size="11" fill="var(--ink-soft)">同奔江南 · 勾吴二世</text>
+        <rect x="525" y="150" width="210" height="64" rx="12" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/>
+        <text x="630" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="var(--gold)" font-family="var(--serif)">季历（三子）</text>
+        <text x="630" y="196" text-anchor="middle" font-size="11" fill="var(--ink-soft)">继位 · 是为王季</text>
+        <!-- 泰伯支线 -->
+        <line x1="130" y1="214" x2="130" y2="268" stroke="var(--ink-soft)" stroke-width="1.5" marker-end="url(#ar)"/>
+        <rect x="25" y="270" width="210" height="60" rx="12" fill="var(--red)"/>
+        <text x="130" y="294" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="var(--serif)">奔吴 · 自号句吴</text>
+        <text x="130" y="314" text-anchor="middle" font-size="11" fill="#f5ded6">断发文身 · 千家归之</text>
+        <!-- 无子过继 -->
+        <line x1="380" y1="214" x2="140" y2="392" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+        <text x="285" y="330" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">《史记·吴太伯世家》：</text>
+        <text x="285" y="346" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">"泰伯卒，无子，弟仲雍立"</text>
+        <rect x="25" y="394" width="210" height="60" rx="12" fill="var(--card)" stroke="var(--red)" stroke-width="2"/>
+        <text x="130" y="418" text-anchor="middle" font-size="14" font-weight="800" fill="var(--red)" font-family="var(--serif)">仲雍继立</text>
+        <text x="130" y="438" text-anchor="middle" font-size="11" fill="var(--ink-soft)">后世吴王皆其后人</text>
+        <line x1="130" y1="454" x2="130" y2="500" stroke="var(--ink-soft)" stroke-width="1.5" marker-end="url(#ar)"/>
+        <rect x="25" y="502" width="340" height="56" rx="12" fill="var(--gold-bg)"/>
+        <text x="195" y="524" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">勾吴世系 · 诸樊—余祭—余眜—季札（辞）</text>
+        <text x="195" y="542" text-anchor="middle" font-size="11" fill="var(--ink-soft)">僚 → 阖闾（伍子胥筑阊门）→ 夫差……</text>
+        <!-- 周室支线 -->
+        <line x1="630" y1="214" x2="630" y2="268" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ar)"/>
+        <rect x="525" y="270" width="210" height="60" rx="12" fill="var(--card)" stroke="var(--gold)" stroke-width="2.5"/>
+        <text x="630" y="294" text-anchor="middle" font-size="14" font-weight="800" fill="var(--gold)" font-family="var(--serif)">昌 · 周文王</text>
+        <text x="630" y="314" text-anchor="middle" font-size="11" fill="var(--ink-soft)">他叫泰伯"大伯"、仲雍"二伯"</text>
+        <line x1="630" y1="330" x2="630" y2="384" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ar)"/>
+        <rect x="525" y="386" width="210" height="60" rx="12" fill="var(--card)" stroke="var(--gold)" stroke-width="2.5"/>
+        <text x="630" y="410" text-anchor="middle" font-size="14" font-weight="800" fill="var(--gold)" font-family="var(--serif)">发 · 周武王</text>
+        <text x="630" y="430" text-anchor="middle" font-size="11" fill="var(--ink-soft)">牧野之战灭商 · 奠定周室</text>
+        <rect x="525" y="470" width="210" height="52" rx="10" fill="var(--gold-bg)"/>
+        <text x="630" y="491" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">周室天下，源头正是</text>
+        <text x="630" y="507" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">泰伯那次让位</text>
+        <!-- 底注 -->
+        <text x="380" y="590" text-anchor="middle" font-size="11" fill="var(--ink-soft)">泰伯一头开出吴国（本线），季历一头开出周室——一张图看懂"三以天下让"让出了什么。</text>
+      </svg>
+      <p style="font-size:.85rem"><b>讲法：</b>先问"太王传小三子，图上哪根线是金色的？"再顺着金线讲孙子昌、重孙发；最后指左下角——吴国这边王位全走仲雍一系，<b>所以伍子胥、阖闾的故事，追到底都是泰伯让位的"续集"</b>。</p>
+    </div>
+    <div class="story" style="margin-top:14px"><b class="t">拓展故事（时间充裕再讲）· 让位的"续集"：从季札辞位到专诸刺王僚</b>
+      <p><b>历史的惊人巧合：</b>让位这事儿，吴国王室像是有了"家族传统"。到了春秋末，吴王<b>寿梦</b>也想学老祖宗周太王——把王位传给小儿子<b>季札</b>。巧了，又是个名字里带"季"的小儿子（与当年周太王的三子季历遥遥相对）。不同的是：季历当年"接住了"，而季札这位贤达的学者<b>根本无意王位</b>，坚辞不受。</p>
+      <p><b>寿梦的美妙设想：</b>小儿子不肯接，那就立下规矩：先传位<b>长子诸樊</b>，但这一辈不搞嫡长子继承，改行<b>兄终弟及</b>——老大传老二，老二传老三，老三传老四季札，转一圈，王位不就"顺理成章"落他头上了吗？听起来滴水不漏。</p>
+      <p><b>计划卡壳：</b>诸樊→余祭→余眜，兄弟几个挨个传。到老三余眜去世，怎么轮也该轮到季札了——季札却再次<b>避让，死活不肯继位</b>。国不可一日无君，众人一合计，把王位给了<b>余眜的儿子僚</b>——吴王僚。僚的理由听上去也没毛病："这王位早晚是我四叔的，无奈四叔不要；我爹走了，接力棒我先拿着吧。"</p>
+      <p><b>有人心里过不去：</b>老大诸樊的儿子<b>公子光</b>不服："四叔既然不继位，那就该回到父死子继——寿梦这一支的老大是我爹，我爹走了，该轮到我，凭什么落到僚头上？"这枚大疙瘩越积越硬，于是就有了那段耳熟能详的<b>专诸刺王僚</b>：伍子胥引荐勇士专诸，把<b>鱼肠剑</b>藏进炙鱼的鱼腹，宴席之上当场刺杀吴王僚，公子光夺位——他就是<b>吴王阖闾</b>。</p>
+      <p><b>收束两句：</b>好在公子光上位后没有乱来，重用伍子胥、孙武，西破强楚都城，成就一代霸主——阊门这座大城，正是他在位时由伍子胥修筑的（<b>钩子落回本线伍子胥</b>）。回望这串连锁反应：<b>让位是美德，把让位安排周全是智慧</b>——泰伯让得干净利落，寿梦让得后患无穷。两场"让位"对照着讲，问题就都出来了：同样是让，差别为什么这么大？是"人"的差别，还是"规矩"的差别？</p>
+    </div>
+    <h4>讲解要点</h4>
+    <table>
+      <tr><th>主题</th><th>内容</th></tr>
+      <tr><td><b>建庙史</b></td><td>东汉永兴二年（154）吴郡太守<b>麋豹</b>奉旨建于<b>阊门外</b> → 五代后梁乾化四年（914）吴越王钱镠避兵乱<b>迁建于今址</b> → 北宋元祐七年（1092）诏号"至德庙" → 南宋建炎毁、乾道元年（1165）知府沈度重建 → 明清况钟、汤斌等名臣屡修 → 咸丰十年（1860）毁，<b>同治年间重建</b>（同治六年说，百度百科系年作1875，<b>待复核</b>）→ 1982年市文保 → 2009年依《至德志》修复，扩至7492平方米。</td></tr>
+      <tr><td><b>御匾双璧</b></td><td>康熙四十四年（1705）南巡钦赐"<b>至德无名</b>"；乾隆十六年（1751）南巡御书"<b>三让高踪</b>"——两块匾就是两代皇帝给泰伯的"官方认证"。</td></tr>
+      <tr><td><b>建筑轴</b></td><td>至德桥（泰伯庙桥，《平江图》标"庙桥"）→ 至德坊（四柱三间冲天式，光绪二年1876江苏巡抚<b>吴元炳</b>书，其名"炳/柄"两写并存待核）→ 至德殿（面阔14米、进深10米）+ 东西两庑、吴门书道馆。</td></tr>
+      <tr><td><b>"三让"两解</b></td><td>郑玄版：采药出走一让 / 奔丧不回二让 / 断发文身三让；朱熹版：知父意而走 / 不返奔丧 / 终身不返。核心都是<b>让权、让名、让得干净</b>——按孩子年龄选讲一版即可。</td></tr>
+    </table>
+    <div class="egg"><b class="t">纠错彩蛋 · 主殿三尊是谁？</b>现至德殿塑像为<b>泰伯（中）、仲雍（右）、季札（左）</b>——季札是仲雍十九世孙、孔子盛赞的"延陵君子"，与泰伯"三让"一脉相承（相传孔子手书"呜呼有吴延陵君子之墓"悼他）。家长宣传页曾写"泰伯、仲雍、季简"——季简是仲雍之子、谱牒人物，<b>不在殿上</b>，现场讲解以塑像为准。</div>
+    <div class="tip"><b>研学</b>：对照文庙名人篇孔子单元讲"至德"一词的两个落点——孔子赞泰伯（阊门线）、文庙祭孔子（文庙线），同一个"德"字串起两条线。开放时间以当日公告为准（常见9:00–16:30，注意闭馆日）。</div>
+    <div class="person-row">
+      <span class="person-link primary">泰伯 · 仲雍<small>让王南奔 · 断发文身</small></span>
+      <span class="person-link primary">季札<small>南方夫子 · 三让遗风</small></span>
+      <span class="person-link">孔子<small>"至德"评价 · ⟶文庙名人篇</small></span>
+      <span class="person-link">钱镠<small>914年迁庙 · ⟶文庙名人篇钱氏单元</small></span>
+    </div>
+    <p class="src"><b>信源</b>：苏州市地方志办《中市河上的老桥——苏州老桥记》（建庙/迁庙/1092诏号/御匾系年）；百度百科"泰伯庙"；维基百科"苏州泰伯庙"；deepseek导出 <code>482_孔子评泰伯</code>；故事部分据《史记·吴太伯世家》"泰伯奔荆蛮，自号句吴……文身断发，示不可用"及《论语·泰伯》，"三让"两解为后世经解（郑玄/朱熹），人性讨论题为教学设计、非史实；拓展故事（寿梦→兄终弟及→专诸刺王僚）据《史记·吴太伯世家》《刺客列传》——兄终弟及四兄弟为诸樊/余祭/余眜/季札，僚系余眜之子、阖闾（公子光）系诸樊之子。</p>
+  </article>
+
+  <!-- CM6 -->
+  <article class="spot" id="cm6" data-anchor>
+    <span class="s-tag" style="background:var(--gold)">阊门线 · 陆（收官）</span>
+    <h3>五峰园 + 聚新春面馆</h3>
+    <div class="en">花石纲遗存 · "园是新的，石是真的" · 非遗紧酵馒头</div>
+    <p><b>开场定位：</b>泰伯庙步行数分钟即五峰园弄15号的<b>五峰园</b>——明代嘉靖年间宅园，占地仅1453平方米（约2.5亩），一说画家<b>文伯仁</b>（文徵明之侄，号五峰老人）所筑，一说长洲尚书杨成所筑（俗称"杨家园"）——两说并存，正合"虚实分明"的讲解习惯。古城区少见的<b>免费省级文保</b>园林（2002年第五批省保），开放8:00–16:00。</p>
+    <h4>讲解要点</h4>
+    <ul>
+      <li><b>五峰名字</b>：丈人峰、观音峰、三老峰、庆云峰、擎云峰——各高约两丈，"皱瘦漏透"，形似五位老者，故又名"五老峰"。</li>
+      <li><b>来历两说</b>：①北宋<b>花石纲</b>遗物——朱勔在阊门内筑养植园囤石，事败后"仅存二丈大石六七方，偃仰柳毅桥畔"（南宋徐大焯《烬余录》），明代移入园中；②北宋熙宁年间梅宣义"五亩园"石峰移置。无论哪说，都是<b>太湖石中的佼佼者</b>，可与留园冠云峰媲美。</li>
+      <li><b>柳毅井 / 柳毅墓</b>：园西南角土墩俗传为唐<b>柳毅墓</b>，旁有柳毅亭，园外旧有柳毅桥。《柳毅传书》（唐李朝威）本为传奇小说；但《异闻集》《吴县志》确称柳毅为吴县人、住阊门下塘——<b>小说人物 vs 方志记载，虚实分明的好例子</b>。</li>
+      <li><b>诚实看点</b>：1998年整修后园内建筑多为重建——<b>"园是新的，石是真的"</b>：柱石舫（旱船）、五峰山房可看格局，五峰太湖石才是真古董。</li>
+    </ul>
+    <div class="tip"><b>手机摄影</b>：低角度仰拍五峰，以天空为背景出轮廓；池中倒影+石峰留白构图，出宋画意境。</div>
+    <h4>收官 · 聚新春面馆（西中市44号，6:00–20:00，人均约¥28）</h4>
+    <p>非遗<b>紧酵馒头</b>传承店：皮酥掉渣、肉馅汁水足。点单：特色焖肉面 / 苏式爆鱼面 / 枫镇大肉面；双浇推荐"焖肉+大排"。给孩子们讲"<b>头汤面</b>"——面馆清晨第一锅水煮的面最爽滑，老苏州起大半生就为这一口。行程以"门—水—街—庙—园"开篇，以一碗面收尾：苏州的繁华，最后都落回市井烟火。</p>
+    <p class="src"><b>信源</b>：百度百科"五峰园"；中文百科/360百科（五亩园说、《烬余录》引文）；今日头条转姑苏发布（2023）；开放时间以现场公告为准。</p>
+  </article>
+</section>
+
+<!-- ================= 人物矩阵 ================= -->
+<section class="part" id="matrix" data-anchor>
+  <div class="part-head"><span class="no">联动</span><h2>人物 × 打卡点矩阵</h2></div>
+  <p class="part-sub">讲人带点、讲点带人。⟶ 标注为系列手册交叉链接（同目录存放时可直接点击）。</p>
+  <table>
+    <tr><th>人物</th><th>阊门线落点</th><th>深挖入口</th></tr>
+    <tr><td><b>伍子胥</b></td><td>城楼（相土尝水筑大城）、瓮城（城防体系）</td><td>桌面《阖闾大城与伍子胥专题探讨记录》（行人/太宰之辨、清华简《系年》）；⟶ <a href="../suzhou_yanxue/xumen-xianchang.html">伍子胥筑城 · 现场讲解大纲</a>（存放于桌面临时文件夹）</td></tr>
+    <tr><td><b>孙武</b></td><td>城楼（伐楚出发地）</td><td>同上（七荐孙武）。<b>疲楚战术一句话：</b>吴军分三师轮番袭扰楚国边境——楚军出动就退、楚军一退又来，令其连年救边、疲于奔命，兵力士气俱耗；待楚军疲敝误判，吴军主力一举深入，柏举五战五捷直捣郢都。</td></tr>
+    <tr><td><b>泰伯 · 仲雍</b></td><td>泰伯庙（三让至德）</td><td>deepseek <code>482_孔子评泰伯</code></td></tr>
+    <tr><td><b>季札</b></td><td>泰伯庙（主殿左位塑像）</td><td>同上（季札与孔子年龄差、观周乐）</td></tr>
+    <tr><td><b>白居易</b></td><td>北码头（山塘河/白居易码头）</td><td>七里山塘、宝历元年开河</td></tr>
+    <tr><td><b>唐伯虎</b></td><td>城楼/西中市（《阊门即事》）</td><td>"世间乐土是吴中"</td></tr>
+    <tr><td><b>曹雪芹</b></td><td>城楼（《红楼梦》开篇定场）</td><td>"红尘中一二等富贵风流之地"</td></tr>
+    <tr><td><b>张士诚</b></td><td>瓮城（增筑者）</td><td>记功碑在姊妹线：⟶ <a href="../beisita_shouce.html">北寺塔手册 · 张士诚记功碑</a>；deepseek <code>558_张士诚</code></td></tr>
+    <tr><td><b>柳毅</b></td><td>五峰园（柳毅井/墓，虚实两分）</td><td>《柳毅传》vs《吴县志》</td></tr>
+    <tr><td><b>孔子</b></td><td>城楼（登泰山望阊门寓言）</td><td>⟶ <a href="../wenmiao_mingren.html">文庙名人篇 · 孔子单元</a></td></tr>
+    <tr><td><b>徐扬</b></td><td>《姑苏繁华图》重点描绘阊门（原画）</td><td>漆雕版藏姊妹线：⟶ <a href="../beisita_shouce.html">北寺塔手册 · 32米漆雕</a>；⟶ <a href="../wenmiao_shouce.html">文庙手册v2 · 牌坊疑云考据</a></td></tr>
+  </table>
+</section>
+
+<!-- ================= 讲述心法 ================= -->
+<section class="part" id="method" data-anchor>
+  <div class="part-head"><span class="no">方法</span><h2>讲述心法（与文庙系列同源）</h2></div>
+  <div class="method">
+    <div class="layer"><div class="ln">1</div><p><b>由小见大：</b>一块城砖铭文→产地溯源制度；一家钱庄门楼→苏州金融史；一碗头汤面→"不时不食"的时间观。先给手边的小东西，再给背后的大学问。</p></div>
+    <div class="layer"><div class="ln">2</div><p><b>人带人：</b>伍子胥→阖闾→孙武（君臣搭档）；泰伯→仲雍→季札（让德三棒）；白居易→山塘→富贵风流（一任刺史留一条街）。人物链讲顺了，地点自己会串起来。</p></div>
+    <div class="layer"><div class="ln">3</div><p><b>虚实分明：</b>孔子望阊门是寓言（王充批"殆虚言也"+地平线计算137km）；柳毅墓是"俗传"；沈万三出资是线索。每讲一句"传说"，就补一句"史实怎么说"——把判断力也教给孩子。</p></div>
+    <div class="layer"><div class="ln">4</div><p><b>空间五字诀（本线专用）：</b>门（军事）→ 水（交通）→ 街（商业）→ 庙（文化）→ 园（雅趣）。每转换一站，问一句"上一站的功能为什么能养出这一站？"——层层递进，不散点。</p></div>
+    <div class="layer"><div class="ln">5</div><p><b>线间互文（进阶）：</b>阊门楼望北寺塔、北寺塔漆雕画阊门；张士诚一武（瓮城）一文（记功碑）两处印记分在两线；文庙线的"至德"（孔子赞泰伯）在本线泰伯庙落地——各线独立成册，钩子互埋，总目录一键跳转。</p></div>
+    <div class="layer"><div class="ln">6</div><p><b>把"与我无关"变成"与我相关"：</b>没有话题性的故事不是好故事，不引发反思的故事记不住。讲泰伯，不先报"何时建庙、供着哪三位"，先抛"你是泰伯，争还是让？""周太王是不是偏心？"；讲瓮城，先问"'瓮中捉鳖'怎么捉"。每站至少留<b>一个没有标准答案的人性问题</b>——知其然更要知其所以然，让人带着问题走进去、带着自己的答案走出来。</p></div>
+  </div>
+</section>
+
+<!-- ================= 题库 ================= -->
+<section class="part" id="quiz" data-anchor>
+  <div class="part-head"><span class="no">题库</span><h2>有奖研学题库 · 18题</h2></div>
+  <p class="part-sub">用法与文庙题库一致：答对发小奖品；点开显示答案与讲解落点。★=高频送分题，☆=拔尖题。</p>
+
+  <details class="q"><summary><span class="qn">★1</span>阊门还有一个杀气腾腾的别名，叫什么？为什么？</summary>
+    <div class="ans"><b>破楚门。</b>吴国伐楚，大军由此门出征，门向楚国方向——名字就是宣战书。</div></details>
+
+  <details class="q"><summary><span class="qn">★2</span>"阊"字本义是什么？出自哪部古籍的记载？</summary>
+    <div class="ans"><b>天门。</b>《吴越春秋》："立阊门者，以象天门，通阊阖风也。"阊阖即传说中的天门。</div></details>
+
+  <details class="q"><summary><span class="qn">★3</span>《红楼梦》开篇如何评价苏州阊门？请说出关键词。</summary>
+    <div class="ans">"这东南一隅有处曰姑苏，有城曰阊门者，<b>最是红尘中一二等富贵风流之地</b>。"——曹雪芹把全书开场定在阊门。</div></details>
+
+  <details class="q"><summary><span class="qn">★4</span>伍子胥建城时辟几座陆门？老苏州口中的"六城门"是哪六座？</summary>
+    <div class="ans">八座陆门（阊、胥、盘、蛇、娄、匠/相、平、齐）；口传六城门=<b>阊、胥、盘、娄、齐、葑</b>——注意两套口径：八门里反而<b>没有葑门</b>，六门里<b>没有平门</b>，别混。</div></details>
+
+  <details class="q"><summary><span class="qn">★5</span>阊门瓮城有两个"苏州之最"，是什么？</summary>
+    <div class="ans">①<b>苏州最大的瓮城</b>（基础延伸到吊桥）；②罕见的<b>嵌套瓮城</b>——大瓮城里套小瓮城，南北各有童梓门。</div></details>
+
+  <details class="q"><summary><span class="qn">★6</span>"五龙汇阊"是哪五条水？</summary>
+    <div class="ans"><b>上塘河、山塘河、中市河 + 南北两道护城河（北濠、南濠）。</b>速记两句：东一条（中市河），西两条（正西上塘河、西北山塘河），南濠北濠把城绕。</div></details>
+
+  <details class="q"><summary><span class="qn">★7</span>七里山塘是谁修的？哪个朝代、哪一年？</summary>
+    <div class="ans"><b>白居易</b>，唐宝历元年（825）任苏州刺史时开山塘河、筑山塘街，阊门直通虎丘。</div></details>
+
+  <details class="q"><summary><span class="qn">★8</span>清末民初西中市是什么街？1908年苏州24家钱庄有多少家在这条街上？</summary>
+    <div class="ans">苏州的<b>金融中心</b>（金融街）；24家钱庄中<b>20家（一说21家）</b>在西中市。1903年裕苏官银钱局、1914年中国银行苏州分行都设在街内德馨里。</div></details>
+
+  <details class="q"><summary><span class="qn">★9</span>苏州泰伯庙始建于何时、由谁所建？后来为何搬到今址？</summary>
+    <div class="ans">东汉永兴二年（154）吴郡太守<b>麋豹</b>建于阊门外；五代后梁乾化四年（914）吴越王<b>钱镠</b>为避兵乱迁建于阊门内下塘今址。</div></details>
+
+  <details class="q"><summary><span class="qn">★10</span>孔子评价泰伯的原话是？</summary>
+    <div class="ans">"泰伯，其可谓<b>至德</b>也已矣！<b>三以天下让，民无得而称焉</b>。"（《论语·泰伯》）</div></details>
+
+  <details class="q"><summary><span class="qn">11</span>五峰园五座石峰分别叫什么名字？</summary>
+    <div class="ans"><b>丈人峰、观音峰、三老峰、庆云峰、擎云峰</b>——形似五位老者，又名"五老峰"。</div></details>
+
+  <details class="q"><summary><span class="qn">☆12</span>五峰园五座太湖石峰的来历有哪两说？</summary>
+    <div class="ans">①北宋<b>花石纲</b>遗物（朱勔养植园散石，《烬余录》"仅存二丈大石六七方，偃仰柳毅桥畔"）；②北宋梅宣义<b>五亩园</b>石峰移置。两说并存。</div></details>
+
+  <details class="q"><summary><span class="qn">13</span>泰伯庙主殿三尊塑像是谁？（小心，这题有陷阱）</summary>
+    <div class="ans"><b>泰伯（中）、仲雍（右）、季札（左）</b>。不是"季简"——季简是仲雍之子、谱牒人物，不在殿上。季札即孔子盛赞的"延陵君子"。</div></details>
+
+  <details class="q"><summary><span class="qn">14</span>康熙、乾隆给苏州泰伯庙各留了哪四个字？</summary>
+    <div class="ans">康熙四十四年（1705）"<b>至德无名</b>"；乾隆十六年（1751）"<b>三让高踪</b>"。</div></details>
+
+  <details class="q"><summary><span class="qn">☆15</span>传说孔子在泰山望见苏州阊门外的东西是什么？王充怎么评价这个传说？</summary>
+    <div class="ans">望见"<b>白马系青草</b>"（颜渊看成一匹白练）。王充在《论衡·书虚》批"<b>殆虚言也</b>"——大概不是真话。</div></details>
+
+  <details class="q"><summary><span class="qn">☆16</span>接上题：用科学算一笔账——泰山到阊门约636公里，站在1470米的望吴圣迹坊理论上最远能看多远？</summary>
+    <div class="ans">d≈112.88×√h（公里）=112.88×√1.47≈<b>137公里</b>。远小于636公里——所以"望吴"是寓言，讲圣人的洞察力，不是视力。（公式推导与示意图见本站"科普插图 · 科学算一回"小节）</div></details>
+
+  <details class="q"><summary><span class="qn">☆17</span>阊门瓮城是谁修的？有什么"第一手"证据？</summary>
+    <div class="ans">元末<b>张士诚</b>据苏时增筑（同治《苏州府志》："至张士诚入据，增置月城"）。第一手证据是阊门出土的元代<b>《新建瓮城记铭碑》</b>——碑文"复造南北二关，重加备御"，苏州博物馆的瓮城遗址考古发掘也证实了这件事。</div></details>
+
+  <details class="q"><summary><span class="qn">18</span>"举案齐眉"的主角是哪对夫妻？他们寄居在谁家？"案"是什么东西？</summary>
+    <div class="ans"><b>梁鸿与孟光</b>，逃难到吴地后寄居在富室<b>皋伯通</b>家廊屋（庑下），皋桥即因其宅得名；"案"是<b>带脚的小食案</b>——孟光每餐把食案举到与眉齐平表示敬重。皋伯通看破："彼佣能使其妻敬之如此，非凡人也。"</div></details>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="big">一 座 门 · 半 部 苏 州 史</div>
+  <p>吴地时光机 · 阊门城市行走研学解说手册 · 2026-09 v2（自合并版拆分修订）</p>
+  <p>总目录：<a href="index.html">苏州城市漫游研学 · 总目录</a> ｜ 配套：<a href="changmen_mingren.html">阊门名人篇 · 教学大纲</a></p>
+  <p>信源体例：古籍注原典；网络资料注明来源；存疑处标"待复核"；内部资料标 DS-export。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var topbar=document.getElementById('topbar');
+  var sideTab=document.getElementById('sideTab');
+  var sidebar=document.getElementById('sidebar');
+  var sideMask=document.getElementById('sideMask');
+  var sideClose=document.getElementById('sideClose');
+  var sw=document.getElementById('topbarSwitch');
+
+  /* ---- 顶栏显隐偏好 ---- */
+  try{
+    var pref=localStorage.getItem('walk_toc_mode');
+    if(pref==='side'&&sw){sw.checked=false;topbar.style.display='none';}
+  }catch(e){}
+  if(sw){sw.addEventListener('change',function(){
+    topbar.style.display=sw.checked?'':'none';
+    try{localStorage.setItem('walk_toc_mode',sw.checked?'top':'side');}catch(e){}
+  });}
+
+  /* ---- 侧栏 ---- */
+  function openSide(){sidebar.classList.add('open');sideMask.classList.add('show');}
+  function closeSide(){sidebar.classList.remove('open');sideMask.classList.remove('show');}
+  sideTab.addEventListener('click',openSide);
+  sideClose.addEventListener('click',closeSide);
+  sideMask.addEventListener('click',closeSide);
+  sidebar.addEventListener('click',function(e){if(e.target.closest('a'))closeSide();});
+
+  /* ---- 下拉面板 ---- */
+  var drops=[
+    {btn:document.getElementById('db1'),panel:document.getElementById('dp1')}
+  ];
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d.panel&&d.panel!==except){d.panel.classList.remove('open');if(d.btn){d.btn.setAttribute('aria-expanded','false');}}
+    });
+  }
+  drops.forEach(function(d){
+    if(!d.btn||!d.panel)return;
+    document.body.appendChild(d.panel);   /* 挂到body下：顶栏的backdrop-filter/overflow不再影响面板定位基准，彻底修掉错位与"看不到" */
+    d.btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var willOpen=!d.panel.classList.contains('open');
+      closeDrops(willOpen?d.panel:null);
+      d.panel.classList.toggle('open',willOpen);
+      d.btn.setAttribute('aria-expanded',willOpen?'true':'false');
+      if(willOpen){
+        var r=d.btn.getBoundingClientRect();
+        d.panel.style.visibility='hidden';d.panel.classList.add('open');
+        var pw=d.panel.offsetWidth;
+        var left=r.left;
+        if(left+pw>window.innerWidth-10)left=window.innerWidth-pw-10;
+        d.panel.style.left=left+'px';
+        d.panel.style.top=(r.bottom+6)+'px';
+        d.panel.style.position='fixed';   /* fixed 逃出 nav.toc 的 overflow 裁剪——这就是下拉"打不开"的根因 */
+        d.panel.style.visibility='';
+      }
+    });
+    d.panel.addEventListener('click',function(e){
+      if(e.target.closest('a')){closeDrops(null);}
+      e.stopPropagation();
+    });
+  });
+  window.addEventListener('scroll',function(){
+    drops.forEach(function(d){
+      if(d.panel&&d.panel.classList.contains('open')){
+        var r=d.btn.getBoundingClientRect();
+        var pw2=d.panel.offsetWidth;
+        var left2=r.left;
+        if(left2+pw2>window.innerWidth-10)left2=window.innerWidth-pw2-10;
+        d.panel.style.left=left2+'px';
+        d.panel.style.top=(r.bottom+6)+'px';
+      }
+    });
+  },{passive:true});
+  document.addEventListener('click',function(){closeDrops(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrops(null);closeSide();}});
+
+  /* ---- 滚动高亮 ---- */
+  var sections=[];
+  document.querySelectorAll('[data-anchor]').forEach(function(s){sections.push(s);});
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav.toc > a'));
+  var dropLinks=Array.prototype.slice.call(document.querySelectorAll('.drop-panel a'));
+  var sideLinks=Array.prototype.slice.call(document.querySelectorAll('.side-nav a[href^="#"]'));
+  var btnFor={};
+  drops.forEach(function(d){
+    if(!d.btn||!d.panel)return;
+    d.panel.querySelectorAll('a').forEach(function(a){
+      var href=a.getAttribute('href');
+      if(href&&href.charAt(0)==='#'){btnFor[href.slice(1)]=d.btn;}
+    });
+  });
+  function setActive(id){
+    navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+    dropLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+    sideLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+    drops.forEach(function(d){if(d.btn)d.btn.classList.remove('active');});
+    if(btnFor[id])btnFor[id].classList.add('active');
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){setActive(en.target.id);}
+      });
+    },{rootMargin:'-70px 0px -65% 0px',threshold:0});
+    sections.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
