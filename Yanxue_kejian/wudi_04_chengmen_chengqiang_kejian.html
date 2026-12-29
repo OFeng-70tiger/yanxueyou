@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吴地时光机 · 第4课｜城门与城墙——苏州八门的前世今生</title>
+<style>
+:root{
+  --ink:#2a2620; --ink2:#5a5248; --paper:#f7f2e8; --card:#fffdf7;
+  --red:#8e2a22; --red2:#6e1e18; --gold:#a8813b; --gold2:#8a6630;
+  --line:#e2d7c2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  background:var(--paper); color:var(--ink); line-height:1.85; font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px 90px}
+
+/* ===== 课程头 ===== */
+.coursebar{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#fffdf7f2,#f7f2e8ee);
+  border-bottom:1px solid var(--line);padding:10px 22px;text-align:center;font-size:13.5px;letter-spacing:2px;color:var(--ink2)}
+.coursebar b{color:var(--red);font-weight:normal}
+
+/* ===== 封面 ===== */
+.cover{margin-top:46px;text-align:center;padding:52px 30px 40px;
+  background:linear-gradient(168deg,#fffdf7,#f5edda);border:1px solid var(--line);border-radius:6px;position:relative}
+.cover::before,.cover::after{content:"";position:absolute;width:44px;height:44px;
+  border:2px solid var(--gold);opacity:.55}
+.cover::before{top:12px;left:12px;border-right:none;border-bottom:none}
+.cover::after{bottom:12px;right:12px;border-left:none;border-top:none}
+.cover .kicker{font-size:14px;letter-spacing:6px;color:var(--gold2)}
+.cover h1{font-size:38px;line-height:1.4;margin:18px 0 6px;letter-spacing:3px;color:var(--red2);font-weight:normal}
+.cover h1 small{display:block;font-size:19px;color:var(--ink2);letter-spacing:5px;margin-top:10px}
+.cover .sub{margin-top:22px;font-size:15px;color:var(--ink2)}
+.cover .tags{margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.cover .tags span{border:1px solid var(--gold);color:var(--gold2);font-size:13px;
+  padding:3px 14px;border-radius:999px;letter-spacing:2px}
+
+/* ===== 导语 ===== */
+.preface{margin:34px 0;padding:26px 30px;border-left:3px solid var(--gold);background:var(--card);
+  font-size:18px;line-height:2.1;color:#3d382f}
+.preface p{margin-bottom:12px}
+.preface p:last-child{margin-bottom:0}
+
+/* ===== 导览 ===== */
+.toc{margin:36px 0}
+.toc h2,.act>h2{font-size:26px;font-weight:normal;letter-spacing:4px;color:var(--red2);
+  margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.toc .note{font-size:13.5px;color:var(--ink2);margin-bottom:18px}
+.toc ol{list-style:none;counter-reset:mu}
+.toc li{counter-increment:mu;padding:11px 4px 11px 58px;position:relative;border-bottom:1px dashed var(--line);font-size:16.5px}
+.toc li::before{content:counter(mu,cjk-ideographic);position:absolute;left:10px;top:10px;
+  width:34px;height:34px;line-height:32px;text-align:center;border:1px solid var(--gold);
+  border-radius:50%;color:var(--gold2);font-size:15px}
+.toc li b{font-weight:normal;color:var(--red2)}
+.toc li em{font-style:normal;color:var(--ink2);font-size:14.5px;display:block}
+
+/* ===== 目录跳转与侧边导航 ===== */
+.toc li{cursor:pointer}
+.toc a{color:inherit;text-decoration:none;display:block}
+.toc a:hover b{color:var(--gold2)}
+.act,.toc,.gate{scroll-margin-top:64px}
+.side{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:30;width:176px;
+  background:rgba(255,253,247,.97);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 6px 24px rgba(42,38,32,.14);padding:10px 4px;display:none}
+.side .st{font-size:12px;letter-spacing:3px;color:var(--gold2);text-align:center;padding:2px 0 8px;
+  border-bottom:1px dashed var(--line);margin-bottom:6px}
+.side a{display:block;padding:7px 12px;font-size:13.5px;color:var(--ink2);text-decoration:none;
+  letter-spacing:1px;border-left:2px solid transparent;line-height:1.5}
+.side a:hover{color:var(--red2);background:#f5edda}
+.side a.on{color:var(--red2);border-left-color:var(--gold);background:#f5edda}
+.fab{position:fixed;right:16px;bottom:26px;z-index:31;display:flex;flex-direction:column;gap:10px}
+.fab button{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);cursor:pointer;
+  background:rgba(255,253,247,.97);color:var(--red2);font-size:13px;letter-spacing:1px;
+  font-family:inherit;box-shadow:0 4px 16px rgba(42,38,32,.18)}
+.fab #fTop{display:none}
+.fab #fTop.show{display:block}
+@media(min-width:1280px){
+  .side{display:block}
+  .fab .fToc{display:none}
+}
+@media(max-width:1279.5px){
+  .side{display:block;opacity:0;pointer-events:none;transition:opacity .22s}
+  body.menu-open .side{opacity:1;pointer-events:auto}
+}
+
+/* ===== 幕 ===== */
+.act{margin-top:64px}
+.act .time{display:inline-block;font-size:13px;color:var(--gold2);letter-spacing:2px;margin-bottom:20px;
+  border:1px solid var(--gold);padding:2px 12px;border-radius:999px}
+.act h3{font-size:21.5px;font-weight:normal;color:var(--red2);letter-spacing:2px;margin:30px 0 12px}
+.act h3 .no{color:var(--gold);margin-right:8px;font-size:18px}
+.act p{margin:12px 0;text-align:justify}
+.q{font-size:20px;line-height:2;color:#3d382f;padding:6px 26px;border-left:3px solid var(--red);margin:20px 0}
+.q small{display:block;font-size:14px;color:var(--ink2);margin-top:6px}
+
+/* ===== 卡片 ===== */
+.card{margin:22px 0;padding:18px 24px;border-radius:6px;font-size:15.5px;line-height:1.9}
+.card .ct{font-size:13px;letter-spacing:3px;margin-bottom:8px;opacity:.85}
+.card.inter{background:#f2ede0;border:1px solid var(--line)}
+.card.inter .ct{color:var(--gold2)}
+.card.hook{background:#f9f4ec;border:1px dashed var(--gold);color:#4a4136}
+.card.hook .ct{color:var(--red)}
+.card.fact{background:#eef0ea;border:1px solid #cfd6c8;color:#3c453a}
+.card.fact .ct{color:#3E6B4E}
+.board{margin:26px 0;text-align:center;font-size:19px;letter-spacing:2px;color:var(--red2);
+  padding:20px 24px;background:linear-gradient(168deg,#fbf7ee,#f3ead6);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.board small{display:block;font-size:12.5px;color:var(--ink2);letter-spacing:4px;margin-bottom:8px}
+
+/* ===== 图片位 ===== */
+figure.img{margin:24px 0;border:1px solid var(--line);background:var(--card);border-radius:6px;overflow:hidden}
+figure.img img{display:block;width:100%;max-height:520px;object-fit:contain;background:#111008}
+figure.img .ph{display:none;padding:38px 20px;text-align:center;color:var(--ink2);font-size:14.5px;
+  background:repeating-linear-gradient(45deg,#f2ecdd,#f2ecdd 12px,#ede5d2 12px,#ede5d2 24px)}
+figure.img figcaption{padding:9px 16px;font-size:13.5px;color:var(--ink2);letter-spacing:1px;border-top:1px solid var(--line)}
+
+/* ===== 城门小节 ===== */
+.gate{margin:40px 0 14px;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.gate .ghead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:14px}
+.gate .gname{font-size:27px;letter-spacing:4px;color:var(--red2)}
+.gate .galias{font-size:14.5px;color:var(--gold2)}
+.gate .gpos{margin-left:auto;font-size:12.5px;color:var(--paper);background:var(--red);padding:3px 12px;border-radius:3px;letter-spacing:2px}
+.gjie{font-size:12.5px;color:#f7f0e0;padding:3px 11px;border-radius:999px;letter-spacing:2px}
+.gjie.sp{background:#3E6B4E}.gjie.su{background:#B8252A}.gjie.au{background:#A8813B}.gjie.wi{background:#2B4472}
+.gate p{margin:10px 0;text-align:justify}
+.gate .today{margin-top:12px;padding:10px 16px;background:#f2ede0;border-left:3px solid var(--gold);font-size:14.5px;color:#4a4136}
+
+/* ===== 表格 ===== */
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;background:var(--card)}
+th{background:var(--red);color:#f4e8cf;font-weight:normal;letter-spacing:2px;padding:9px 10px;font-size:14px}
+td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf6ec}
+
+/* ===== 尾注 ===== */
+.refs{margin-top:70px;padding:24px 28px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:14px;color:var(--ink2);line-height:2}
+.refs h4{font-size:16px;font-weight:normal;color:var(--red2);letter-spacing:3px;margin-bottom:10px}
+.refs li{margin-left:20px}
+.backtop{text-align:center;margin-top:44px}
+.backtop a{color:var(--gold2);font-size:14px;letter-spacing:2px;text-decoration:none;border:1px solid var(--gold);padding:8px 26px;border-radius:999px}
+
+@media screen and (max-width:640px){
+  body{font-size:16px}
+  .cover h1{font-size:29px}
+  .gate .gpos{margin-left:0}
+  .act h3{font-size:19.5px}
+  .q{padding:6px 16px;font-size:18.5px}
+}
+@media print{
+  .coursebar{position:static}
+  .side,.fab{display:none!important}
+  .act{page-break-before:always}
+  figure.img img{max-height:340px}
+}
+</style>
+</head>
+<body>
+<div class="coursebar">吴地时光机 · 2026 秋季班 · <b>第四课</b> · 单元一「城与河」 · 室内专题</div>
+
+<div class="wrap">
+
+<!-- ================= 封面 ================= -->
+<div class="cover">
+  <div class="kicker">吴 地 时 光 机 · 第 四 课</div>
+  <h1>城门与城墙<small>——苏州八门的前世今生</small></h1>
+  <div class="sub">室内专题课 · 建议 90 分钟（含互动） · 切入地：盘门</div>
+  <div class="tags"><span>城门</span><span>城墙</span><span>水陆双门</span><span>象天法地</span></div>
+</div>
+
+<!-- ================= 导语 ================= -->
+<div class="preface">
+  <p>苏州人有一句老话，叫「兜兜六城门」——逛遍了六座城门，就看尽了苏州城。</p>
+  <p>可是翻开史书，这座城先后出现过的城门，远不止六个：有八个、十个、十二个，甚至十五个名字。有的门立了两千五百年还在，有的门只活了几十年，有的门连遗址都找不到了，只剩一个地名。</p>
+  <p>这一课，我们把苏州的城门城墙从头到尾数一遍——每一座门的名字，都是一段被城砖记住的历史。</p>
+</div>
+
+<!-- ================= 导览 ================= -->
+<div class="toc">
+  <h2>导览 · 一圈城墙，半部苏州史</h2>
+  <div class="note">合计约 90′。第三幕与第四幕之间可安排 3–5 分钟休息；每幕均设互动卡，可按课堂节奏取舍。</div>
+  <ol>
+    <li><b>开场 · 兜兜六城门</b><em>一句老话开课，《红楼梦》为何从阊门写起。（约 6′）</em></li>
+    <li><b>第一幕 · 相土尝水，象天法地</b><em>伍子胥的城：亚字形、水陆双门、糯米之谜。（约 12′）</em></li>
+    <li><b>第二幕 · 八门巡礼</b><em>从立春的娄门出发，八门对八节，走完一年。（约 32′）</em></li>
+    <li><b>第三幕 · 城门数量之谜</b><em>从八门到十五门，「兜兜六城门」兜的是哪六门。（约 10′）</em></li>
+    <li><b>第四幕 · 城墙的变脸术</b><em>夯土到砖城，瓮城里的兵法。（约 10′）</em></li>
+    <li><b>第五幕 · 涅槃重生</b><em>拆掉的与留下的，城墙里的博物馆。（约 8′）</em></li>
+    <li><b>尾声 · 串门计划</b><em>环古城河串门走法，预告阊门户外课。（约 4′＋机动）</em></li>
+  </ol>
+</div>
+
+<!-- ================= 开场 ================= -->
+<div class="act" id="mu0">
+  <h2>开场 · 兜兜六城门</h2>
+  <div class="time">约 6 分钟</div>
+  <p>咱们苏州人逛自己的城，有句口头禅：「兜兜六城门。」住了一辈子的老苏州，未必说得出这六门是哪六门——先卖个关子，这一课的第三幕揭晓。</p>
+  <p>先说一件更奇怪的事。三百年前，曹雪芹写《红楼梦》，第一回，故事还没开始，他先让一块石头下凡，落在了哪里？——落在了苏州。</p>
+  <div class="q">「当日地陷东南，这东南一隅有处曰姑苏，有城曰阊门者，最是红尘中一二等富贵风流之地。」<small>——《红楼梦》第一回</small></div>
+  <p>一部写天下兴亡的大书，开篇第一句地名，给了苏州的一座<b>城门</b>。为什么？因为一座城门，就是一座城的门面：门里是日子，门外是世界。城门最热闹的地方，正是城最富贵的地方。</p>
+  <p>所以今天这堂课，我们就把苏州城当作一个人，去打量它穿了 2500 年的这件「外衣」——城墙，和这件外衣上的八颗「纽扣」——城门。</p>
+  <div class="card inter">
+    <div class="ct">课 堂 互 动</div>
+    您家住苏州哪一角？离哪座城门最近？——请两三位学员报地名，讲师把提到的城门名写上白板，第二幕绕城巡礼时逐一「归队」。
+  </div>
+</div>
+
+<!-- ================= 第一幕 ================= -->
+<div class="act" id="mu1">
+  <h2>第一幕 · 相土尝水，象天法地</h2>
+  <div class="time">约 12 分钟</div>
+  <h3><span class="no">壹</span>公元前 514 年，一件「外衣」开工</h3>
+  <p>上一课我们讲过《平江图》；第一课讲过伍子胥。公元前 514 年，伍子胥为吴国造都城，八个字定了总纲——<b>相土尝水，象天法地</b>：考察土质、尝测水文、观察天象、对照地理。</p>
+  <p>造出来的城什么规模？据《越绝书·吴地传》：大城周长四十七里二百一十步又二尺，城里还有一座周长十里的<b>子城</b>（小城，官署所在）。用今天的话说：外城一圈约相当于后来的护城河内圈，核心还套了个「城中之城」。</p>
+  <p>最了不起的是：从公元前 514 年到今天，两千五百多年，苏州城的<b>城址没有挪动过</b>，护城河的形状基本没变。世界上建城两千年还在原址、格局未变的古城，屈指可数——这是世界建城史上的奇迹，也是我们今天还能「兜六城门」的原因。</p>
+
+  <h3><span class="no">贰</span>亚字形的讲究，与「水陆双门」的创举</h3>
+  <p>诸位看惯了西安、北京的方方正正，苏州城墙偏偏是个<b>「亚」字形</b>——大致长方形，四角带内凹的弧。为什么？低洼水乡，河网决定了城墙要顺着水走；这也是研究吴国军事史的一件实物。</p>
+  <p>更大的创举在水上。唐代《吴地记》记载：</p>
+  <div class="q">「陆门八，以象天之八风；水门八，以象地之八卦。」<small>——《吴地记》</small></div>
+  <p>八座陆门配八座水门——<b>每座城门都是两个：走人的陆门 + 走船的水门</b>。城门还能行船，全国仅此一家。外国人到了盘门都说：这是冷兵器时代的「水上城门」，世界建城史上的孤本。苏州为什么敢这么做？因为兵来了要挡，货来了要进——苏州从建城第一天起，就是一座<b>要做生意</b>的城。</p>
+
+  <h3><span class="no">叁</span>糯米筑城之谜</h3>
+  <p>民间传说：伍子胥筑城，用的是糯米汁拌灰浆，固若金汤。真相如何？糯米（或糯米灰浆）确实是中国古代建筑胶凝材料的传统工艺，不少古城墙、古塔基都检出过糯米成分；但「伍子胥用糯米筑苏州城墙」缺乏文献与考古实证，更可能的技术路线是先<b>夯土</b>版筑。传说可以听，考据要分清——这正是我们吴地时光机的规矩。</p>
+  <div class="card hook">
+    <div class="ct">讲 者 抓 手</div>
+    「象天法地」四个字，下一幕马上兑现——八座城门的名字，本身就是一份「天上地下」的密码本。有学员若问子城在哪：今公园路、苏州日报社一带，第一课讲过的伍子胥石像所在胥门，进城直通子城。
+  </div>
+</div>
+
+<!-- ================= 第二幕 ================= -->
+<div class="act" id="mu2">
+  <h2>第二幕 · 八门巡礼：跟着节气走一年</h2>
+  <div class="time">约 32 分钟 · 本课主体</div>
+  <p>伍子胥「象天法地」，把八座门对上了<b>天之八风</b>——而八风，正是二十四节气里最重要的八个节点。所以这一幕我们换个走法：<b>从立春出发，跟着节气把八座门走完一年</b>。按节气走，恰好是顺时针绕城一圈。八座门，八段命运，也是一年光阴。每座门看三样东西：<b>名字怎么来的、故事是什么、今天还剩下什么</b>。</p>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">娄门</span><span class="galias">本号缪门 · 三重门</span><span class="gjie sp">立春 · 条风</span><span class="gpos">东 · 今娄门桥</span></div>
+    <p>巡礼从<b>立春</b>出发，第一站便是东北角的<b>娄门</b>——条风起，万物条生。《吴地记》载：娄门本号「缪门」，秦代这里属古缪县，汉代王莽时改娄县，门随县名改称娄门——一座城门的名字里，藏着一笔行政区划的账。</p>
+    <p>娄门是八门中的「铠甲担当」：陆门分外、中、内三重，水门也有三道，<b>三重陆门三重水门</b>，金汤之固。清末民初的娄门城楼翘角、舟船熙攘，是水城门里最上镜的一座。它还有个可爱的遗产——名噪一时的「娄门鸭」，如今已成传说。对了，它还有个显赫的邻居：拙政园，就在娄门内侧不远。</p>
+    <div class="today">今貌：城门城墙 1958 年前后拆除；2013 年城墙修缮二期重建娄门城楼及部分城墙，成娄门文化休闲街区。</div>
+  </div>
+  <figure class="img" data-img="21娄门-1863.jpg"><figcaption>娄门 · 1863</figcaption></figure>
+  <figure class="img" data-img="娄门瓮城平面图.png" data-base="file:///C:/Users/EDY/WorkBuddy/Claw/_kc4_wengcheng/"><figcaption>娄门瓮城平面图 · 门门带瓮之证</figcaption></figure>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">相门</span><span class="galias">古称匠门 · 干将门</span><span class="gjie sp">春分 · 明庶风</span><span class="gpos">东 · 干将东路</span></div>
+    <p><b>春分</b>，明庶风拂过东墙——明庶者，众庶尽生，正是匠门内外百工聚集的气象。<b>相门</b>，它原名「<b>匠门</b>」——门内外是各种手工工匠的聚居区。吴王阖闾命铸剑大师<b>干将</b>在此设炉铸剑，所以又叫「干将门」。宋代朱长文《吴郡图经续记》说：「将门者，今谓之匠，声之变也」——匠、干将、相门，三个名字原来是同一门：先因工匠得名，再因干将铸剑得名，最后一声讹传成了「相门」。</p>
+    <p>诸位请注意：今天横穿古城的东西干道「干将路」，名字正是从这座门来的——一条路，替一座门传了名。</p>
+    <div class="today">今貌：宋初曾被填塞，1934–35 年重新开辟，1958 年又拆；2012 年古城墙保护修缮工程竣工，相门段城墙重新亮相——这还会在第五幕登场，先按下不表。</div>
+  </div>
+  <figure class="img" data-img="18相门城墙30年代_.png"><figcaption>相门城墙 · 1930 年代</figcaption></figure>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">蛇门</span><span class="galias">镇越之门 · 最短命</span><span class="gjie su">立夏 · 清明风</span><span class="gpos">南 · 今竹辉桥一带</span></div>
+    <p><b>立夏</b>，清明风起于东南——巳位之蛇应时而醒，<b>蛇门</b>——八门里最有「心机」的一座。吴国位于十二辰的「辰」位，属龙；越国在「巳」位，属蛇。伍子胥在城门上悬一条木蛇，<b>蛇头朝向西北（城内方向）</b>，意思是：越国臣服于吴，朝拜吴国。城上还雕木蟠龙相对——一条政治口号，刻在了城门上。</p>
+    <p>历史的讽刺在于：阖闾用蛇门压越国，最后灭掉吴国的，恰恰是越。而蛇门也短命，是八门中最早废弃的一座。</p>
+    <div class="today">今貌：蛇门城门与城墙均无存，今桂花公园内立有「蛇门」标识景观；附近五河汇聚归一的格局，依稀当年。</div>
+  </div>
+  <figure class="img" data-img="13蛇门1901.jpg"><figcaption>蛇门 · 1901</figcaption></figure>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">盘门</span><span class="galias">古作蟠门 · 今日主角</span><span class="gjie su">夏至 · 景风</span><span class="gpos">南 · 今盘门景区</span></div>
+    <p><b>夏至</b>，景风正拂南墙——一年中阳气最盛时，我们来到本课的「切入地」<b>盘门</b>。它最早叫「蟠门」，门上刻木蟠龙，与蛇门一龙一蛇，一同镇越。后世「蟠」写成了「盘」，但盘门从未改名换姓，是苏州唯一一座两千五百年名字、位置都不变的城门。</p>
+    <p>先记住一句口诀：<b>「北观长城雄，南看盘门秀。」</b>盘门为什么「秀」？因为它是全国现存<b>唯一保存完整的水陆城门</b>：两道水关、三道陆门，外加一圈瓮城，水陆套城。元末重修，清初修门楼，题额「龙盘水陆」。</p>
+    <p>它的军事智慧，值得多讲两句：敌军远看只见高城楼，找不到正门——瓮城门故意开在侧面，与正门错开一线。敌军一旦冲进瓮城，主门关闭、千斤闸落下，前后闸门一关，人就困在四面城墙的「瓮」里，箭石滚木从头顶来——这就是成语「瓮中捉鳖」的实战版。</p>
+    <div class="today">今貌：完好保存至今，全国重点文物保护单位；水陆城门套城结构可登城全览，是本课建议的课后打卡第一站。</div>
+  </div>
+  <figure class="img" data-img="10盘门 1875.jpg"><figcaption>盘门 · 1875</figcaption></figure>
+  <figure class="img" data-img="盘门瓮城平面图.png" data-base="file:///C:/Users/EDY/WorkBuddy/Claw/_kc4_wengcheng/"><figcaption>盘门瓮城平面图 · 门门带瓮之证</figcaption></figure>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">胥门</span><span class="galias">姑胥门 · 无水门之谜</span><span class="gjie au">立秋 · 凉风</span><span class="gpos">西 · 万年桥南</span></div>
+    <p><b>立秋</b>，凉风从西南来——城西，回到第一课的老朋友<b>胥门</b>，今天补讲它的两桩公案。</p>
+    <p>其一：名字。《苏州府志》说「胥门，西门也，在阊门南，一曰姑胥门」——因遥对城西南的<b>姑胥山</b>（即姑苏山）得名，「姑苏」之名也由此而来。但传说伍子胥故宅在门附近，死后「抉目悬门」的故事也安在此门，苏州人便把这座门认给了伍子胥——地名考据与民间情感，温柔重叠（第一课讲过，此处温故）。</p>
+    <p>其二：谜。八门本都水陆成对，<b>胥门偏偏没有水门</b>——现存城门确实无水门。原因众说纷纭：一说春秋时此处水势汹涌不宜开门，一说后来河道变迁水门湮废。至今没有定论，是苏州城门留下的悬案之一。</p>
+    <div class="today">今貌：与盘门同为幸存的古城门，城门与部分城墙保存较完整；门外古胥门广场立伍子胥石像与「伍子胥筑城」大型浮雕——第一课我们就在这里上的开课眼。</div>
+  </div>
+  <figure class="img" data-img="5胥门1910.JPG"><figcaption>胥门 · 1910</figcaption></figure>
+  <figure class="img" data-img="胥门瓮城平面图.png" data-base="file:///C:/Users/EDY/WorkBuddy/Claw/_kc4_wengcheng/"><figcaption>胥门瓮城平面图 · 门门带瓮之证</figcaption></figure>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">阊门</span><span class="galias">破楚门 · 富贵风流之地</span><span class="gjie au">秋分 · 阊阖风</span><span class="gpos">西北 · 今阊门遗址</span></div>
+    <p><b>秋分</b>，阊阖风至——「阊者倡也，阖者藏也」，秋主收藏，这座门收着全城最富贵的烟火：《红楼梦》开篇的<b>阊门</b>。《吴越春秋》：「立阊门者，以象天门，通阊阖风也。」「阊阖」是传说中天门之名，「阊阖风」即西风。阊门正在西边，开了门，西风入城——而苏州的西面，是吴国的世仇楚国。吴军伐楚，由阊门出发；大胜归来，从阊门入城——所以阊门又叫<b>「破楚门」</b>：一座门，就是一句宣战书。</p>
+    <p>后来它由「武门」变「财门」：唐代「五龙聚汇闹阊门」，明清更成为全国闻名的商埠，「金阊门、银胥门」——金子打头的门。明末清初战火几度焚毁，商市屡毁屡兴。还有一段大历史：明初「洪武赶散」，据载数十万苏州军民被强制迁往苏北垦荒，他们记忆里的最后一眼故乡，就是阊门——今天每年仍有苏北人来阊门「寻根」。一门之内，装着苏州人的聚散离合。</p>
+    <div class="today">今貌：旧城门 1927 年拆除，1934 年仿金门式样改建成罗马式三门（中车行、两侧行人）；21 世纪在原址恢复城楼气象。第十一课「阊门·水陆城门探秘」户外课，我们再去细看。</div>
+  </div>
+  <figure class="img" data-img="1阊门 日据时期.png"><figcaption>阊门 · 日据时期</figcaption></figure>
+  <figure class="img" data-img="阊门瓮城平面图.png" data-base="file:///C:/Users/EDY/WorkBuddy/Claw/_kc4_wengcheng/"><figcaption>阊门瓮城平面图 · 门门带瓮之证</figcaption></figure>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">平门</span><span class="galias">亦称巫门 · 凯旋之门</span><span class="gjie wi">立冬 · 不周风</span><span class="gpos">北 · 火车站南广场对岸</span></div>
+    <p><b>立冬</b>，不周风起于西北——沿环城河北上，<b>平门</b>——《吴地记》：「子胥平齐大军从此门出，故号平门。」北伐凯旋，大军由此门入城，是座「得胜门」。它还有个别名「巫门」，一说是因城外东北有殷商贤臣巫咸（一说申公巫成）的坟；但《越绝书》里平门、巫门各有方位，也有学者认为本是两座门——这门学术官司，留个悬念。</p>
+    <div class="today">今貌：原城门 1958 年拆除；2012 年在火车站南广场中轴线对岸重建，一大两小三门洞、仿古城楼总高 20 余米——如今是外地旅客出站看见的「苏州第一眼」。</div>
+  </div>
+  <figure class="img" data-img="27平门1928.JPG"><figcaption>平门 · 1928</figcaption></figure>
+
+  <div class="gate">
+    <div class="ghead"><span class="gname">齐门</span><span class="galias">又名望齐门 · 望乡之门</span><span class="gjie wi">冬至 · 广莫风</span><span class="gpos">北 · 今齐门桥</span></div>
+    <p><b>冬至</b>，广莫风自北方来，阴极而思暖——正合讲一个最伤心的门：<b>齐门</b>。齐国国君齐景公慑于吴国声威，把女儿嫁给吴国太子波（《吴越春秋》记载；一说太子名终累）。齐国公主年幼离家，日夜号泣成病。阖闾便在北门上造起<b>九层飞阁</b>，改名「望齐门」，让公主登楼北望故乡。可楼再高，也望不见千里之外的齐国——公主终至香消玉殒，遗愿葬于常熟虞山之巅，「魂魄有知，庶几一望齐国」。今天虞山上的齐女墓，就是这段故事的结尾。《孟子》里「涕出而女于吴」六个字，说的正是这桩含泪的和亲。</p>
+    <p>齐门城内城外两道河、三道城门，水门上还建过两层城楼，苏州人俗称<b>鼓楼</b>。</p>
+    <div class="today">今貌：上世纪 50 年代初拆城楼，1978 年建水闸时拆水城门。齐门地名犹存，门已无迹。2011 年后修复了城楼遗址及部分城墙。</div>
+  </div>
+  <figure class="img" data-img="25齐门-清代.jpg"><figcaption>齐门 · 清代</figcaption></figure>
+  <figure class="img" data-img="齐门瓮城平面图.png" data-base="file:///C:/Users/EDY/WorkBuddy/Claw/_kc4_wengcheng/"><figcaption>齐门瓮城平面图 · 门门带瓮之证</figcaption></figure>
+
+  <div class="board">
+    <small>板 书 句 · 第 二 幕 收 束</small>
+    八座门，八种命运：有的门里住着思乡的公主，有的门上悬着政治的木蛇，<br>有的门送出大军又迎回凯旋，有的门装下了一城人的富贵与离散。
+  </div>
+</div>
+
+<!-- ================= 第三幕 ================= -->
+<div class="act" id="mu3">
+  <h2>第三幕 · 城门数量之谜：从八门到十五门</h2>
+  <div class="time">约 10 分钟</div>
+  <h3><span class="no">叁</span>八个？十二个？还是十四个？</h3>
+  <p>刚才我们数了八门。但翻开不同朝代的志书，苏州城门的数目对不上账——这门「糊涂账」恰恰是最有味道的部分。</p>
+  <p><b>最早是八个</b>：《越绝书》记阊、胥、巫、盘、蛇、匠、娄、齐八门。注意，这里面没有后来大名鼎鼎的葑门。</p>
+  <p><b>后来加了葑门</b>：《吴越春秋》讲了一则神话——越军攻吴，走到南门附近，望见伍子胥的头显灵，吓得不敢从正门进；子胥又托梦给范蠡、文种，指了东南的路。越军「穿东南隅以达」，从东南角破城——葑门，就是越军攻吴时在破城处开辟的。传说归传说，但「葑门不在八门之数、系后来增辟」，《越绝书》《吴地记》记载一致。</p>
+  <p><b>还有最神秘的赤门</b>：《吴地记》「匠门南三里有葑门、赤门」。赤门何时开、何时废，志书无载；文史学者施晓平考证其位置约在觅渡桥北，唐朝以前就已无存，名字或与赤阑将军坟、赤阑相王庙有关——一座只留下名字的门。</p>
+  <p><b>宋初塞二门</b>：宋初填塞蛇门、匠门（相门），只留六门。</p>
+  <p><b>民国添四门</b>：1921 年在阊胥两门之间（今景德桥东堍）开「新阊门」（又名新昌门）；1927 年重开平门；1931 年在新阊门北 60 米处开<b>金门</b>，新阊门随即废弃；1934–35 年重开相门；苏州沦陷后的 1938 年，又在古胥门之北、正对万年桥开「新胥门」。</p>
+  <table>
+    <tr><th style="width:34%">时期</th><th>城门</th></tr>
+    <tr><td>春秋（伍子胥建城）</td><td>阊 · 胥 · 盘 · 蛇 · 娄 · 匠（相） · 齐 · 平，共八门（水陆各八）</td></tr>
+    <tr><td>春秋晚期至汉</td><td>增辟 葑门、赤门（何时辟无考）</td></tr>
+    <tr><td>宋初</td><td>填塞蛇门、匠门 → 阊 · 胥 · 盘 · 葑 · 娄 · 齐，六门格局定型</td></tr>
+    <tr><td>民国</td><td>新阊门（1921）→ 重开平门（1927）→ 金门（1931）→ 重开相门（1934–35）→ 新胥门（1938）</td></tr>
+    <tr><td>1949 年解放时</td><td>阊 · 胥 · 盘 · 葑 · 相 · 娄 · 齐 · 平 · 金 · 新胥，共十门</td></tr>
+    <tr><td>今天</td><td>古城门存盘门、胥门、金门三座（修复重建另有阊门、相门、平门、娄门、齐门遗址段）</td></tr>
+    <tr><td>有名可考合计</td><td><b>14 座为上限</b>：八门 ＋ 葑门 · 赤门 ＋ 新阊门 · 金门 · 新胥门 ＋ 南门（「15 门」说系将巫门从平门析出单算，查无实据，本课不采）</td></tr>
+  </table>
+  <p>把有名可考的城门全部数上——包括只留下名字、未必真有门楼的——<b>最多 14 座</b>：八门之外，加越军破城所辟的葑门、最神秘的赤门，再算上民国增辟的新阊门、金门、新胥门，与解放后拆除城墙开辟的南门。<b>14 座是上限，再多的说法就查无实据了</b>——比如把巫门从平门里拆出来单算，便凑出了「15 门」，不足为据。数目可以讨论，门门有史才是重点。</p>
+  <div class="card inter">
+    <div class="ct">课 堂 互 动 · 揭 晓</div>
+    现在揭晓开场悬念：「兜兜六城门」兜的是——<b>阊门、胥门、盘门、葑门、娄门、齐门</b>。从元末重建到民国初年，苏州城门一直是这六座，老苏州逛了一辈子的「六城门」由此而来。您家离哪座门最近？再请学员对号入座，看看六门「承包」了多少人的乡愁。
+  </div>
+
+  <h3><span class="no">肆</span>瓮城，不是盘门的专利</h3>
+  <p>提到瓮城，大家第一反应都是盘门——但要说清楚：<b>「兜兜六城门」的每一座门，当年都有瓮城（月城）</b>。元末张士诚占据苏州，给六座城门全部添筑了月城；太平军攻占苏州后拆月城，清军收复后，又将葑、娄、齐、胥、阊五门的月城恢复——六门带瓮，是这六座门的标准配置。</p>
+  <p>证据就是一批传世的瓮城平面图（每图两门，此处裁开逐门展示）：娄门三重陆门套着一圈月城，齐门「城郭之间相距二三十米」、三道城门层层设防，清代《苏州府志》城市图上，六门个个带着「回」字外套。<b>盘门的珍贵，不在于它「有过」瓮城，而在于它是唯一把水陆城门加瓮城全套保存到今天的那一座。</b></p>
+  <figure class="img" data-img="葑门瓮城平面图.png" data-base="file:///C:/Users/EDY/WorkBuddy/Claw/_kc4_wengcheng/"><figcaption>葑门瓮城平面图 · 门门带瓮之证</figcaption></figure>
+  <div class="card fact"><div class="ct">图 注</div>瓮城平面图六张，至此配齐：阊、胥、盘、娄、齐五张已随各门展示，这是第六张——<b>葑门</b>。六城门门门带瓮，一图一证。蛇门宋初已塞、相门 1934 年方重开，故无古瓮城图传世。</div>
+
+  <div class="card fact">
+    <div class="ct">史 实 提 示</div>
+    城门总数：本课从<b>14 座上限</b>口径；「15 门」说将巫门从平门析出单算（《吴地记》明言平门「亦称巫门」），查无实据；施晓平《苏州城门城墙那些事》作 12 座口径（未计新胥门、南门），可备一说。平门重开时间：民国十五年（1926）与十七年（1928）两说并存，课件从《苏州市志》系统口径作 1927 年前后重辟、1928 年改建为并列两门洞；金门开于民国二十年（1931）。齐门太子之名从《吴越春秋》作「太子波」，《左传》系统记阖闾长子为「终累」，两说并注。
+  </div>
+  <figure class="img" data-img="4金门1930年代.jpg"><figcaption>金门 · 1930 年代 · 苏州唯一中西合璧城门</figcaption></figure>
+</div>
+
+<!-- ================= 第四幕 ================= -->
+<div class="act" id="mu4">
+  <h2>第四幕 · 城墙的变脸术：一块砖的两千年</h2>
+  <div class="time">约 10 分钟</div>
+  <h3><span class="no">肆</span>从夯土到砖城</h3>
+  <p>伍子胥那一代的城墙，是<b>夯土城</b>——两块夹板中间填土、层层夯实的「土墙」。真正的第一次大升级在五代：后梁龙德二年（公元 922 年），吴越王钱镠之子钱元璙重修苏州城墙，<b>改夯土为砖砌</b>，高二丈四尺、厚二丈五尺——这是苏州已知最早的砖城。一座商业之城的城墙，终于配得上它的体面。</p>
+  <p>此后城墙不断「添装备」：墙体上向外凸出<b>马面</b>（凸出的墩台，便于从侧面放箭，消除死角）；墙顶砌起齿形的<b>女墙</b>（雉堞）；元末张士诚据苏，给六座城门都添造了<b>月城</b>——第三幕说过，从此六门带瓮成为标配；太平军攻占苏州后拆月城，清军收复后又将葑、娄、齐、胥、阊五门月城恢复——城墙的每一次改造，都是一部军事史。</p>
+
+  <h3><span class="no">伍</span>城墙的腰围：24 公里 → 19 公里 → 25.9 公里 → 15 公里</h3>
+  <p>苏州城墙几毁几起，周长屡有变化，苏州城墙博物馆的展陈给出了一条清晰曲线：<b>东汉至元代一直保持在 24 公里左右；明代缩减为 19 公里；清代又扩至 25.9 公里；今天残存的古城墙约 15 公里。</b>一条城墙的「腰围史」，就是一部城市兴衰史。</p>
+  <div class="card hook">
+    <div class="ct">讲 者 抓 手</div>
+    「腰围」这个比喻可以现场展开：明初缩城，是战乱后人口凋敝、收缩防守；清代扩城，是康乾盛世的经济底气；今天只剩 15 公里，不是败落，而是现代化城市生长中留下的伤疤——留到第五幕细说。
+  </div>
+  <figure class="img" data-img="娄门1920.JPG" data-base="D:/◐苏州laozhaopian/24娄门/"><figcaption>娄门 · 1920 · 三重门与瓮城遗制</figcaption></figure>
+</div>
+
+<!-- ================= 第五幕 ================= -->
+<div class="act" id="mu5">
+  <h2>第五幕 · 涅槃重生：拆掉的与留下的</h2>
+  <div class="time">约 8 分钟</div>
+  <h3><span class="no">陆</span>城墙是怎么消失的</h3>
+  <p>苏州城墙的消亡，主要不在战火，而在「我们自己」。民国起为开通马路，陆续拆城开路；上世纪五十年代，全民拆城墙取砖取土，城砖修了路、砌了房、垒了猪圈；到七十年代末，除了盘门、胥门、金门等少数几处，环城城墙基本拆尽。<b>1949 年解放时苏州还有十座城门，此后陆续拆除，仅存盘、胥、金三门。</b></p>
+  <figure class="img" data-img="1958 城墙拆除现场.JPG" data-base="D:/◐苏州laozhaopian/"><figcaption>1958 年城墙拆除现场</figcaption></figure>
+  <p>家底盘点：今天 15 公里古城墙遗存中，保存较完整的砖石城墙仅约 <b>1250 米</b>，约占总长的 8%；有砖石保护的零散城墙约 618 米。也就是说，伍子胥的「外衣」，我们手里只剩两只袖子。</p>
+
+  <h3><span class="no">柒</span>从 1976 到 2012：城墙回来了多少</h3>
+  <p>1976 年以后，苏州开始抢救城墙。2011 年起分批实施古城墙保护修缮工程，先期完成<b>相门段、平门段、阊门北码头段</b>共约 1400 余米，再现古朴风貌；2013 年二期又修复娄门、齐门遗址段。修复讲究「原形制、原结构、原材料、原工艺」——不是造仿古建筑，是给残墙「接骨疗伤」。</p>
+  <p>相门段还藏着一个宝藏：<b>苏州城墙博物馆</b>，就设在相门段城墙南段的中空部位——博物馆藏在城墙肚子里，本身就是一个展品。镇馆三件：①<b>战国灰坑上叠压的夯土城墙标本</b>（伍子胥时代城墙的直接证据）；②<b>汉代水门门臼</b>（1980 年发掘相门水城门时发现）；③序厅里 19 幅历代苏州古城地图。展陈分「序厅、城纪千年、城门故事、城里城外、城头记忆、城墙复现」六个展厅，面积近 1400 平方米——这一课讲过的所有内容，在那里都能亲眼看到实物。</p>
+  <div class="board">
+    <small>板 书 句 · 第 五 幕 收 束</small>
+    城墙站了 2500 年，倒下只用了一代人；<br>我们这代人把它扶起来的每一米，都是还给下一代的答卷。
+  </div>
+  <figure class="img" data-img="20相门重建2012.jpg"><figcaption>相门 · 2012 重建 · 城墙博物馆即在其腹中</figcaption></figure>
+</div>
+
+<!-- ================= 尾声 ================= -->
+<div class="act" id="mu6">
+  <h2>尾声 · 串门计划</h2>
+  <div class="time">约 4 分钟 ＋ 机动</div>
+  <p>一课讲完八座门，说好的「串门计划」来了——环古城河，就是一条天然的「城门观光线」：</p>
+  <table>
+    <tr><th style="width:30%">走法</th><th>看点</th></tr>
+    <tr><td>水上巴士：相门码头 → 胥门</td><td>坐船看城墙，一路经过相门段新墙、蛇门遗址、盘门水关、胥门伍子胥像——把今天讲的门「串」成一条线</td></tr>
+    <tr><td>陆上第一站：盘门景区</td><td>登城全览两道水关＋三道陆门＋瓮城，把「瓮中捉鳖」踩在脚下</td></tr>
+    <tr><td>陆上第二站：苏州城墙博物馆（相门）</td><td>免费开放，地铁一号线相门站即到；看战国夯土、汉代水门门臼、19 幅古城地图</td></tr>
+    <tr><td>延伸作业 · 老照片寻访</td><td>拿今天课件里的老照片（20 世纪初至 80 年代），到原址拍一张「同角度新照片」——两相对照，一百年尽收眼底</td></tr>
+  </table>
+  <div class="card inter">
+    <div class="ct">预 告</div>
+    第十一课<b>「阊门 · 水陆城门探秘」</b>户外课——去亲手摸一摸瓮城砖，站在阊门城楼下，把《红楼梦》第一句和「洪武赶散」的最后一眼故乡，都实地走一遍。
+  </div>
+  <div class="card fact">
+    <div class="ct">课 后 小 测（三题）</div>
+    ① 苏州历史上先后出现过多少座城门（说出一种口径即可）？<br>
+    ② 全国现存唯一完整的水陆城门是哪一座？它的防御设计妙在哪里？<br>
+    ③ 「兜兜六城门」是哪六座门？
+  </div>
+</div>
+
+<!-- ================= 参考资料 ================= -->
+<div class="refs">
+  <h4>主要参考（讲师备课用）</h4>
+  <ul>
+    <li>施晓平《苏州城门城墙那些事》，古吴轩出版社，2015（十二篇：城墙2500年／阊门寻根／胥门春秋／盘门风云／蛇门迷踪／葑门漫步等；纸质书编号见藏书）</li>
+    <li>吴恩培主编《苏州城墙》，古吴轩出版社，2012（十一章：历史概说／文献记载／构画布局／考古综述／历史图录／现代变迁／当代保护修复等）</li>
+    <li>苏州市地方志编纂委员会办公室官网「苏州古城门」系列（齐门、葑门等逐门考释）</li>
+    <li>「方志苏州」《苏州古阖闾大城先后竟有过15座城门》（澎湃新闻转载；其 15 门系巫门单列所致，本课从 14 座上限口径）</li>
+    <li>施晓平「读苏」讲座实录，姑苏区政府网 2019.12（12 门口径、钱元璙砖城、赤门考证、「兜兜六城门」）</li>
+    <li>苏州城墙博物馆展陈资料（我苏网、搜狗百科词条核校：六展厅、战国夯土、汉代水门门臼、周长曲线）</li>
+    <li>照片素材库：D:\◐苏州老照片\（按门分夹：4阊门 / 11盘门＆瑞光塔 / 22胥门＋万年桥 / 23葑门 / 24娄门 / 25齐门 / 26平门 / 27蛇门 / 28相门，另有「1958 城墙拆除现场」等；桌面「老年大学相关资讯-吴地时光机\苏州城门老照片」为本课精选副本 29 张）</li>
+  <li>《吴越春秋》《越绝书》《吴地记》《吴郡图经续记》相关条目（转引自上述文献）</li>
+  </ul>
+  <p style="margin-top:10px">课件口径说明：城门总数主推施晓平 12 座口径，15 座说作扩展考据；有争议处（平门重开年份、齐门太子名、巫门是否独立一门）均两说并注，不作定论——真实考据，是吴地时光机的底线。</p>
+</div>
+
+<div class="backtop"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">回到封面</a></div>
+</div>
+
+<script>
+// 老照片注入：桌面「苏州城门老照片」文件夹（含中文与空格路径，用 encodeURI 转码；失败时显示占位框）
+var BASE = 'file:///C:/Users/EDY/Desktop/老年大学相关资讯-吴地时光机/苏州城门laozhaopian/';
+var DBASE = 'file:///D:/◐苏州laozhaopian/';
+document.querySelectorAll('figure.img').forEach(function(fig){
+  var name = fig.getAttribute('data-img'); if(!name) return;
+  var base = fig.getAttribute('data-base') ? encodeURI(fig.getAttribute('data-base')) : BASE;
+  var img = document.createElement('img');
+  img.alt = name;
+  img.src = base + encodeURI(name);
+  var ph = document.createElement('div');
+  ph.className = 'ph';
+  ph.innerHTML = '【老照片待插入】<br><b>' + name + '</b><br>位置：桌面 \\老年大学相关资讯-吴地时光机\\苏州城门老照片\\';
+  img.addEventListener('error', function(){ img.style.display='none'; ph.style.display='block'; });
+  img.addEventListener('load', function(){ fig.classList.add('ok'); });
+  fig.insertBefore(ph, fig.firstChild);
+  fig.insertBefore(img, fig.firstChild);
+});
+
+// ===== 目录跳转 + 侧边导航 + 返回顶部 =====
+(function(){
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.act'));
+  var labels = ['开场 · 兜兜六城门','第一幕 · 象天法地','第二幕 · 八门巡礼','第三幕 · 数量之谜',
+                '第四幕 · 变脸术','第五幕 · 涅槃重生','尾声 · 串门计划'];
+  // ① 导览列表各项变成锚点链接
+  document.querySelectorAll('.toc ol li').forEach(function(li, i){
+    var t = secs[i]; if(!t) return;
+    var a = document.createElement('a'); a.href = '#' + t.id;
+    while(li.firstChild) a.appendChild(li.firstChild);
+    li.appendChild(a);
+  });
+  // ② 侧边目录
+  var side = document.createElement('nav'); side.className = 'side';
+  side.innerHTML = '<div class="st">目 录</div>';
+  secs.forEach(function(s, i){
+    var a = document.createElement('a'); a.href = '#' + s.id;
+    a.textContent = labels[i] || s.id;
+    side.appendChild(a);
+  });
+  document.body.appendChild(side);
+  // ③ 悬浮按钮：目录（窄屏弹出侧栏）+ 顶部
+  var fab = document.createElement('div'); fab.className = 'fab';
+  var fToc = document.createElement('button'); fToc.className = 'fToc'; fToc.textContent = '目录';
+  var fTop = document.createElement('button'); fTop.id = 'fTop'; fTop.textContent = '顶部';
+  fab.appendChild(fToc); fab.appendChild(fTop);
+  document.body.appendChild(fab);
+  fToc.addEventListener('click', function(){ document.body.classList.toggle('menu-open'); });
+  side.addEventListener('click', function(e){ if(e.target.tagName === 'A') document.body.classList.remove('menu-open'); });
+  fTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  // ④ 滚动监听：高亮当前幕 + 下翻后显示"顶部"
+  var links = Array.prototype.slice.call(side.querySelectorAll('a'));
+  function spy(){
+    fTop.classList.toggle('show', window.scrollY > 600);
+    var cur = 0;
+    secs.forEach(function(s, i){ if(s.getBoundingClientRect().top <= 120) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', spy, {passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>

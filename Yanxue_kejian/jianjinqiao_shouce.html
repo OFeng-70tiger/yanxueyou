@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从臬台衙门到水巷新街 · 江苏按察使署—剪金桥巷研学｜解说手册 · 讲师备课版｜吴地时光机</title>
+<style>
+:root{
+  --paper:#fbf7ef; --card:#ffffff; --ink:#33302a; --ink-soft:#6e675c;
+  --red:#a4423a; --red-deep:#7d2f28; --gold:#b58a2c; --gold-bg:#faf3e0;
+  --teal:#3d7a78; --teal-bg:#eef6f5; --blue:#3a6ea5; --blue-bg:#edf3fa;
+  --line:#e5dcc9;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:16px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 56px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 100px}
+p{margin:8px 0;color:var(--ink-soft)}
+b,strong{color:var(--ink)}
+.hl{color:var(--red);font-weight:700}
+
+/* ===== 封面 ===== */
+.cover{padding:64px 8px 30px;text-align:center}
+.cover .kicker{display:inline-block;font-family:var(--serif);letter-spacing:.5em;text-indent:.5em;color:var(--gold);
+  border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:4px 18px;font-size:.9rem;margin-bottom:22px}
+.cover h1{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,6vw,2.8rem);letter-spacing:.12em;margin-bottom:10px}
+.cover .sub{font-family:var(--serif);color:var(--ink-soft);font-size:clamp(1rem,3vw,1.2rem);letter-spacing:.25em;margin-bottom:18px}
+.cover .desc{max-width:660px;margin:0 auto;font-size:.95rem}
+.cover .seal{margin-top:26px;display:inline-block;font-family:var(--serif);color:#fff;background:var(--red);
+  border-radius:10px;padding:10px 26px;font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;
+  box-shadow:0 4px 0 var(--red-deep)}
+.sister-link{display:inline-block;margin-top:16px;font-size:.88rem;color:var(--blue);text-decoration:none;
+  border:1px dashed var(--blue);border-radius:30px;padding:4px 16px}
+.sister-link:hover{background:var(--blue-bg)}
+
+/* ===== 信息卡 ===== */
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 8px}
+.meta .m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.meta .m b{display:block;font-size:.8rem;color:var(--gold);letter-spacing:.15em;margin-bottom:4px}
+.meta .m span{font-size:.95rem;color:var(--ink)}
+
+/* ===== 顶栏导航（含下拉） ===== */
+.toc-wrap{position:sticky;top:0;z-index:50;background:rgba(251,247,239,.97);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:20px -20px 0;padding:10px 20px 12px}
+.toc-wrap nav.toc{display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a,nav.toc .drop-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  text-decoration:none;color:var(--ink-soft);font-size:.86rem;font-weight:700;line-height:1.5;
+  background:var(--card);border:1px solid var(--line);border-radius:30px;padding:5px 14px;white-space:nowrap;
+  transition:background .2s,color .2s;font-family:var(--sans);cursor:pointer;appearance:none;-webkit-appearance:none}
+nav.toc a:active{transform:scale(.96)}
+nav.toc a.active,nav.toc .drop-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.drop-wrap{flex:none;position:static}
+.drop-btn .caret{display:inline-block;font-size:.68em;transform:translateY(-1px);margin-left:3px;transition:transform .2s}
+.drop-wrap.open .drop-btn .caret{transform:translateY(-1px) rotate(180deg)}
+.drop-panel{display:none;position:fixed;z-index:80;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px rgba(51,48,42,.16);
+  padding:8px;flex-direction:column;min-width:230px}
+.drop-panel.open{display:flex}
+.drop-panel .d-head{font-family:var(--serif);font-size:.8rem;color:var(--gold);letter-spacing:.3em;
+  padding:2px 10px 6px;border-bottom:1px dashed var(--line);margin-bottom:4px;text-align:center}
+.drop-panel a{display:block;text-decoration:none;color:var(--ink-soft);font-size:.9rem;font-weight:700;
+  padding:8px 12px;border-radius:9px;white-space:nowrap}
+.drop-panel a:hover{background:var(--gold-bg);color:var(--ink)}
+.drop-panel a.active{background:#fdf1ef;color:var(--red)}
+.drop-panel a small{font-weight:400;color:var(--ink-soft)}
+
+/* ===== 侧边栏目录 ===== */
+.side-tab{position:fixed;right:0;top:52%;transform:translateY(-50%);z-index:90;border:none;cursor:pointer;
+  background:var(--red);color:#fff;font-family:var(--serif);font-size:.92rem;letter-spacing:.3em;
+  writing-mode:vertical-rl;padding:18px 9px;border-radius:12px 0 0 12px;opacity:.92;
+  box-shadow:-3px 4px 12px rgba(0,0,0,.18)}
+.side-tab:hover{opacity:1}
+.sidebar{position:fixed;top:0;right:0;height:100dvh;width:min(320px,84vw);background:var(--card);z-index:100;
+  border-left:1px solid var(--line);box-shadow:-10px 0 34px rgba(0,0,0,.14);transform:translateX(105%);
+  transition:transform .28s ease;padding:16px 0 24px;overflow-y:auto}
+.sidebar.open{transform:translateX(0)}
+.side-mask{position:fixed;inset:0;background:rgba(51,48,42,.35);z-index:95;opacity:0;pointer-events:none;transition:opacity .28s}
+.side-mask.show{opacity:1;pointer-events:auto}
+.side-head{display:flex;align-items:center;gap:10px;padding:6px 16px 12px 20px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.side-head .side-title{font-family:var(--serif);font-weight:900;letter-spacing:.25em;font-size:1rem;flex:1}
+.side-head .mode-switch{font-size:.76rem;color:var(--ink-soft);display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.side-close{flex:none;border:none;background:none;color:var(--ink-soft);font-size:1.5rem;line-height:1;cursor:pointer;padding:2px 6px}
+.side-close:hover{color:var(--red)}
+.side-nav{display:flex;flex-direction:column}
+.side-nav .group{font-size:.74rem;color:var(--gold);letter-spacing:.2em;padding:8px 20px 2px}
+.side-nav a{padding:8px 20px 8px 30px;color:var(--ink-soft);text-decoration:none;font-size:.92rem;font-weight:700;
+  border-left:3px solid transparent;transition:background .15s,color .15s}
+.side-nav a:hover{background:var(--gold-bg);color:var(--ink)}
+.side-nav a.active{color:var(--red);border-left-color:var(--red);background:var(--gold-bg)}
+.side-nav .divider{margin:6px 20px;border-top:1px dashed var(--line)}
+
+/* ===== 章节与点位卡 ===== */
+.part{margin-top:70px}
+.part-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px double var(--gold);padding-bottom:10px;margin-bottom:6px}
+.part-head .no{font-family:var(--serif);font-size:1rem;color:var(--gold);letter-spacing:.2em;white-space:nowrap}
+.part-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.3rem,4.5vw,1.7rem);letter-spacing:.08em}
+.part-sub{color:var(--ink-soft);font-size:.95rem;margin:8px 0 0}
+
+.spot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;margin-top:28px;position:relative}
+.spot .s-tag{display:inline-block;font-family:var(--serif);color:#fff;font-size:.82rem;letter-spacing:.15em;
+  border-radius:8px;padding:3px 12px;margin-bottom:8px}
+.spot h3{font-family:var(--serif);font-size:1.3rem;font-weight:900;letter-spacing:.05em}
+.spot .en{font-size:.78rem;color:var(--ink-soft);letter-spacing:.15em;margin-bottom:6px}
+.spot h4{font-family:var(--serif);font-size:1.02rem;font-weight:900;color:var(--red);letter-spacing:.1em;
+  margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.spot h4::before{content:"§";color:var(--gold);font-size:.9rem}
+
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--gold-bg);font-weight:700;color:var(--ink);white-space:nowrap}
+td{color:var(--ink-soft)}
+td b{color:var(--ink)}
+table.tl td:first-child{white-space:nowrap;color:var(--ink);font-weight:700}
+tr.grp td{background:#fbf1ef;color:var(--red-deep);font-weight:700;letter-spacing:.02em;font-size:.9rem}
+
+.quote{font-family:var(--serif);background:var(--gold-bg);border-left:4px solid var(--gold);
+  border-radius:0 12px 12px 0;padding:12px 18px;margin:12px 0;color:var(--ink);font-size:1.02rem;line-height:2}
+.quote small{display:block;color:var(--ink-soft);font-size:.82rem;margin-top:4px}
+
+.story{background:var(--blue-bg);border-radius:14px;padding:14px 18px;margin:10px 0}
+.story b.t{color:var(--blue)}
+.story p{margin:6px 0}
+
+.tip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 12px 12px 0;
+  padding:10px 16px;margin:10px 0;font-size:.92rem;color:var(--ink-soft)}
+.tip b{color:var(--red)}
+
+.egg{background:#fdf6e8;border:1px dashed var(--gold);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:.92rem}
+.egg b.t{color:var(--gold);font-family:var(--serif);letter-spacing:.1em}
+
+/* ===== 讲师口语稿 / 争议卡 ===== */
+.say{background:#f7f4ec;border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;margin:12px 0;
+  font-family:var(--serif);color:var(--ink);font-size:1rem;line-height:2}
+.say .role{display:block;font-family:var(--sans);font-size:.76rem;color:var(--gold);letter-spacing:.2em;margin-bottom:8px}
+.say b{color:var(--red)}
+.say p{color:var(--ink);margin:6px 0}
+.debate{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.debate .d{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.debate .d b{display:block;color:var(--teal);font-size:.9rem;margin-bottom:4px}
+.debate .d p{font-size:.88rem;margin:0}
+.debate .d.primary{border-color:var(--teal);background:var(--teal-bg)}
+
+/* ===== 名人关联 ===== */
+.person-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.person-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.88rem;font-weight:700;
+  border-radius:30px;padding:6px 16px;border:1px solid var(--teal);color:var(--teal);background:var(--teal-bg);
+  transition:transform .15s,box-shadow .15s}
+.person-link:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(61,122,120,.25)}
+.person-link small{font-weight:400;color:var(--ink-soft)}
+.person-link.primary{border-color:var(--red);color:var(--red);background:#fdf1ef}
+.relation-note{font-size:.9rem;color:var(--ink-soft);margin:6px 0 0}
+.relation-note b{color:var(--teal)}
+
+/* ===== 动线图 ===== */
+.route-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 12px;margin-top:20px;text-align:center}
+.route-flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:6px;margin:10px 0}
+.rf-b{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:.92rem;border-radius:10px;padding:8px 14px;min-width:96px;text-align:center;flex:0 1 auto}
+.rf-b small{font-family:var(--sans);font-weight:400;font-size:.72rem;opacity:.85;margin-top:2px}
+.rf-b.main{background:var(--red);color:#fff}
+.rf-b.outline{background:var(--card);color:var(--red);border:2px solid var(--red)}
+.rf-b.gold{background:var(--gold);color:#fff}
+.rf-a{align-self:center;color:var(--ink-soft);font-weight:700}
+
+.route-box svg{max-width:none;min-width:900px}
+.route-box .rb-title{font-family:var(--serif);font-weight:900;letter-spacing:.15em;color:var(--ink);margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:.85rem;color:var(--ink-soft);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+
+/* ===== 信源 ===== */
+.src{font-size:.78rem;color:#9a9080;margin:6px 0 0;line-height:1.7;padding-top:4px;border-top:1px dashed var(--line)}
+.src b{color:var(--gold);font-weight:700;letter-spacing:.08em}
+.src code{font-family:var(--sans);font-size:.76rem;background:var(--gold-bg);border-radius:4px;padding:0 4px}
+
+/* ===== 心法与题库 ===== */
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:24px}
+.layer{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.layer .ln{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-family:var(--serif);font-weight:900}
+.layer:nth-child(odd) .ln{background:var(--teal)}
+.layer p{margin:0}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:8px 0}
+.q summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:.95rem}
+.q summary .qn{color:var(--gold);font-family:var(--serif);margin-right:6px}
+.q .ans{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink-soft);font-size:.9rem}
+.q .ans b{color:var(--red)}
+
+footer{margin-top:80px;text-align:center;color:var(--ink-soft);font-size:.85rem;border-top:1px solid var(--line);padding-top:24px}
+footer .big{font-family:var(--serif);font-size:1.15rem;font-weight:900;letter-spacing:.25em;color:var(--ink);margin-bottom:6px}
+
+@media print{.toc-wrap,.side-tab,.sidebar,.side-mask,.drop-panel{display:none}body{background:none}}
+@media(max-width:640px){
+  .spot{padding:20px 16px}
+  th,td{padding:6px 7px;font-size:.86rem}
+}
+[data-anchor]{scroll-margin-top:70px}
+</style>
+<style>
+/* ===== 系列模板增补 ===== */
+/* 表格首列不拆字（「这/处」竖排问题）：首列按内容定宽、不换行 */
+table td:first-child{white-space:nowrap;width:1%}
+table td:first-child b{color:var(--ink)}
+@media(max-width:640px){table td:first-child{white-space:normal;width:auto}}
+/* 长卡片：正文加粗必须行内（母本 .debate .d b 为块级标题，会把正文 <b> 撑成独立一行） */
+.debate .d p b,.debate .d p strong,.debate .d li b{display:inline;font-size:inherit;color:var(--ink);margin:0;font-weight:700}
+.debate .d p{margin:0 0 6px;line-height:1.85}
+.debate .d p:last-child{margin-bottom:0}
+/* 长卡片折叠 */
+.debate .d.foldable{position:relative}
+.debate .d .d-body{overflow:hidden}
+.debate .d.foldable.clamped .d-body{max-height:256px}
+.debate .d.foldable.clamped::after{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:64px;
+  background:linear-gradient(rgba(255,253,248,0),var(--card) 78%);border-radius:0 0 12px 12px;pointer-events:none}
+.debate .d .fold-btn{display:none;margin:6px auto 0;font-size:.78rem;font-weight:700;color:var(--red);
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 14px;cursor:pointer;
+  position:relative;z-index:1;letter-spacing:.05em}
+.debate .d .fold-btn:hover{border-color:var(--red)}
+.debate .d.foldable.clamped .fold-btn{display:block}
+/* 一层多段的纵向堆叠（题库/心法用） */
+.layer > .l-body{flex:1 1 0;min-width:0}
+.l-body p{margin:5px 0}
+/* 打卡点徽标 */
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;letter-spacing:.06em;
+  border-radius:30px;padding:4px 14px;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold)}
+.badge b{color:var(--red-deep)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!--BODY-->
+<!-- 手机窄屏：主标题与标语各占一行，其余标题均衡折行、消除孤字（2026-11-08） -->
+<style>
+@media(max-width:640px){
+  .cover .kicker{font-size:clamp(.72rem,3.2vw,.84rem);letter-spacing:.12em;text-indent:.12em;padding:4px 10px;text-wrap:balance}
+  .cover h1{font-size:clamp(1.3rem,6.6vw,1.85rem);letter-spacing:.03em;white-space:nowrap}
+  .cover .sub{font-size:clamp(.76rem,3.1vw,.95rem);letter-spacing:.06em;text-wrap:balance}
+  .cover .sub[style]{font-size:clamp(.74rem,3vw,.9rem)!important;letter-spacing:.08em!important;margin-top:2px!important}
+  .cover .seal{font-size:clamp(.8rem,3.6vw,1rem);letter-spacing:.12em;text-indent:.12em;padding:9px 12px;white-space:nowrap}
+  .part-head h2{font-size:clamp(1.15rem,4.6vw,1.5rem);letter-spacing:.02em;text-wrap:balance}
+  .spot h3{font-size:1.12rem;letter-spacing:0;text-wrap:balance}
+  .spot h4{font-size:.96rem;letter-spacing:.04em;text-wrap:balance}
+  .spot .en,figcaption,.pf-row figcaption,.meta .m span,.quote,.cover .desc,footer .big{text-wrap:balance}
+  .meta .m span{display:block}
+  /* 两组左右并列图：窄屏取消 270px 最小宽，交给 flex-wrap 自动折行 */
+  .fig div[style*="min-width:270px"]{min-width:0!important}
+  /* 表头与首列原本 nowrap，会把整张表撑到 328px；窄屏一律允许换行 */
+  th,table td:first-child{white-space:normal}
+  table,th,td,.wrap,.part,.spot,.cover{overflow-wrap:anywhere}
+  /* 站⑤桥名沿革三列表：时间／名称收窄，事件描述给足宽度（模板 table.tl 首列 nowrap 优先级更高，需单独压住） */
+  table.tl.tl-qiao{table-layout:fixed}
+  table.tl.tl-qiao th,table.tl.tl-qiao td{white-space:normal;overflow-wrap:anywhere;padding:6px 5px}
+  table.tl.tl-qiao :nth-child(1){width:24%}
+  table.tl.tl-qiao :nth-child(2){width:22%}
+  table.tl.tl-qiao :nth-child(3){width:54%}
+}
+</style>
+
+<!-- ================= 封面 ================= -->
+<header class="cover">
+  <div class="kicker">吴地时光机 · 苏州文史研学 · 官署水巷篇</div>
+  <h1>从臬台衙门到水巷新街</h1>
+  <div class="sub">江苏按察使署 · 剪金桥巷 · 学士街 · 苏作牙雕</div>
+  <div class="sub" style="font-size:.9rem;letter-spacing:.2em;margin-top:-6px">研 学 手 册 ｜ 讲 师 备 课 版</div>
+  <p class="desc">苏州人天天走道前街，很少有人知道：这条街上曾经是全省的「公检法」。往西拐进一条 504 米的小巷，巷子对面是当年的县文庙与状元桥；再往北，是一间用一万年前的猛犸牙接着雕的牙雕馆。本册把六站讲点逐条拆开：<b>林则徐 40 分钟专题</b>、<b>两个文化打卡点</b>（木雕《姑苏繁华图》· 砖雕《平江图》）、<b>刻一块方牌的 45 分钟</b>，另附<b>本线名人录</b>（林则徐 / 王鏊 / 洪钧）与<a href="#src">信源待核清单</a>。体例与《山塘街》《北寺塔》各册一致：逐站讲解词 + 现场看点 + 讲师口语稿 + 考据纠错 + 信源标注。</p>
+  <a class="sister-link" href="index.html">⟵ 研学总目录（全系列入口）</a>
+  <a class="sister-link" href="jianjinqiao_ziliao.html" style="margin-left:8px">⟶ 配套：本线图片资料库（课后发群回顾）</a>
+  <div class="seal">一 城 两 图 · 一 刻 千 年</div>
+</header>
+
+<div class="meta">
+  <div class="m"><b>手册定位</b><span>一条动线 · 六站逐点解说（讲师备课）</span></div>
+  <div class="m"><b>标准时长</b><span><b>3 小时</b>（含 45 分钟刻方牌手作）</span></div>
+  <div class="m"><b>讲解主线</b><span>省城的官署 · 水巷的生活 · 手上的功夫</span></div>
+  <div class="m"><b>两个打卡点</b><span>木雕《姑苏繁华图》· 砖雕《平江图》</span></div>
+</div>
+
+<!-- ================= 顶栏导航 ================= -->
+<div class="toc-wrap" id="topbar">
+  <nav class="toc">
+    <a href="#overview">总览</a>
+    <a href="#plan">行前·时间表</a>
+    <a href="#route">动线图</a>
+    <div class="drop-wrap" id="dw1">
+      <button class="drop-btn" id="db1" aria-haspopup="true" aria-expanded="false">六站<span class="caret">▾</span></button>
+    </div>
+    <a href="#spots">两个打卡点</a>
+    <a href="#people">名人录</a>
+    <a href="#src">信源待核</a>
+    <a href="#quiz">讲师自测</a>
+  </nav>
+  <div class="drop-panel" id="dp1">
+    <div class="d-head">本 线 五 站</div>
+    <a href="#s1">① 江苏按察使署旧址</a>
+    <a href="#s2">② 畅园 · 一池山水</a>
+    <a href="#s3">③ 剪金桥巷 · 平江图</a>
+    <a href="#s4">④ 学士街 · 街名的由来</a>
+    <a href="#s5">⑤ 状元桥前 · 苏州第二文脉</a>
+    <a href="#s6">⑥ 祥韵牙雕 · 刻方牌</a>
+  </div>
+</div>
+
+<!-- ================= 侧边栏目录 ================= -->
+<button class="side-tab" id="sideTab" aria-label="打开目录">目 录</button>
+<div class="side-mask" id="sideMask"></div>
+<aside class="sidebar" id="sidebar" aria-label="侧边栏目录">
+  <div class="side-head">
+    <span class="side-title">本线目录</span>
+    <label class="mode-switch"><input type="checkbox" id="topbarSwitch" checked>顶部导航</label>
+    <button class="side-close" id="sideClose" aria-label="关闭目录">×</button>
+  </div>
+  <nav class="side-nav">
+    <a href="#overview">总览 · 定位与总纲</a>
+    <a href="#plan">行前 · 3 小时时间表</a>
+    <a href="#route">动线图</a>
+    <div class="divider"></div>
+    <div class="group">本 线 五 站</div>
+    <a href="#s1">① 江苏按察使署旧址</a>
+    <a href="#s2">② 畅园 · 一池山水</a>
+    <a href="#s3">③ 剪金桥巷 · 平江图</a>
+    <a href="#s4">④ 学士街 · 街名的由来</a>
+    <a href="#s5">⑤ 状元桥前 · 苏州第二文脉</a>
+    <a href="#s6">⑥ 祥韵牙雕 · 刻方牌</a>
+    <div class="divider"></div>
+    <a href="#spots">两个打卡点 · 拍摄与传播</a>
+    <a href="#people">本线名人录（林则徐 / 王鏊 / 洪钧）</a>
+    <a href="#src">信源与待核清单</a>
+    <a href="#quiz">讲师自测题库</a>
+    <div class="divider"></div>
+    <a href="index.html" style="color:var(--red)">⟶ 苏州研学游 · 总目录 ↗</a>
+  </nav>
+</aside>
+
+<!-- ================= 总览 ================= -->
+<section class="part" id="overview" data-anchor>
+  <div class="part-head"><span class="no">总览</span><h2>定位与总纲</h2></div>
+  <div class="quote">一条巷子，看苏州的三层身份：<b>省城的官署、水巷的生活、苏作的匠心</b>。<small>—— 本线不靠园林，靠「身份」立线</small></div>
+
+  <div class="method">
+    <div class="layer"><div class="ln">壹</div><p><b>这是一条「官署线」，不是园林线。</b>苏州被讲得最多的身份是「园林之城」「水乡」，但它还做过<b>清代的江苏省城</b>——巡抚（抚台）、布政使（藩台）、按察使（臬台）三大宪同城办公。这条街上一平方公里内，公检法、财政厅、省政府全齐了。<b>今天一个游客走道前街，几乎不知道脚下是全省的司法中心。</b></p></div>
+    <div class="layer"><div class="ln">贰</div><p><b>本系列主角是林则徐。</b>他在苏州不是路过，是两任近七年：1823 年任江苏按察使（就在本线起点这栋楼里办公），1832—1836 年任江苏巡抚。<b>苏州的禁烟实践在前，虎门的销烟在后</b>——讲清这个顺序，这条线的分量立刻不一样。详见<a href="#people">名人录</a>。</p></div>
+    <div class="layer"><div class="ln">叁</div><p><b>两座图，一头一尾，都在前两小时内。</b><b>进门先看木雕《姑苏繁华图》</b>——清 1759 年画的城，就挂在起点衙门的通道长廊里，告诉你<b>苏州的日子有多热闹</b>；<b>出巷口再看砖雕《平江图》</b>——南宋 1229 年刻的城，就在剪金桥巷北入口的路边，告诉你<b>苏州的位置八百年没动过</b>。两处相距不到 600 米，全程都在上午走完，一个讲「城多旺」，一个讲「城没动」。</p></div>
+    <div class="layer"><div class="ln">肆</div><p><b>从「看」到「刻」的收口。</b>这条线上你看的每一样东西都是刻出来的：木雕的画、砖雕的图、牙雕的件。最后 45 分钟你亲手在<b>牛骨方牌</b>上刻一个字——<b>把半天的「看」变成半天的「做」</b>，这是本条线与纯 walk 团的差别。</p></div>
+    <div class="layer"><div class="ln">伍</div><p><b>时间纪律：3 小时是底线。</b>两块硬骨头不能动：<b>林则徐 40 分钟</b>、<b>刻方牌 45 分钟</b>。其余站都是可伸缩的。对外发通知就写「约 3 小时」，现场哪怕 3 小时 10 分收队，谁也不会看表。</p></div>
+  </div>
+
+  <div class="say"><span class="role">讲师开场 · 口语稿（集合点可照读）</span>
+  <p>「各位，今天我们不看园林。<b>苏州这个城市有两个身份</b>——一个是大家都知道的：小桥流水、园林、评弹。还有一个，很多人不知道：<b>它做过整个江苏省的省会</b>。我们脚下这条道前街，清代就是全省的『公检法』一条街——管刑狱的按察使、管钱粮的布政使、管全省的巡抚，全在这一平方公里里上班。」</p>
+  <p>「今天上午三个小时，我们走三件事：<b>第一，看一个衙门</b>——林则徐在这栋楼里当过『省高院院长』；<b>第二，看两张图</b>——一张八百年前的城图，一张两百多年前的画；<b>第三，你自己动手刻一样东西</b>，带回家。<b>别的团看苏州，我们这一团，是把苏州过一遍手。</b>」</p></div>
+
+  <p><b>每站讲解节奏：</b>先问「你看到了什么」，再讲「它背后是谁」，最后落「它留下了什么」——与《文庙》《北寺塔》各册同一节奏。</p>
+</section>
+
+<!-- ================= 行前与时间表 ================= -->
+<section class="part" id="plan" data-anchor>
+  <div class="part-head"><span class="no">行前</span><h2>线路概况 · 3 小时时间表</h2></div>
+  <p class="part-sub">这一节是<span class="hl">发通知与现场控时的依据</span>。对外只报三个数字：<b>3 小时、六站、含 45 分钟手作</b>。</p>
+
+  <table>
+    <tr><th>项</th><th>内容</th></tr>
+    <tr><td><b>起点</b></td><td>道前街 170 号 · 江苏按察使署旧址（今苏州林则徐纪念馆）</td></tr>
+    <tr><td><b>终点</b></td><td>干将西路 227 号 · 苏州祥韵牙雕艺术馆（地铁 1 号线养育巷站 1 号口）</td></tr>
+    <tr><td><b>步行距离</b></td><td>约 1 公里（含巷内折返），<b>全程平路</b>，无台阶长坡</td></tr>
+    <tr><td><b>标准时长</b></td><td><b>3 小时（定版，对外即按 3 小时发）</b>；手作拖到 60 分钟约 3 小时 15 分</td></tr>
+    <tr><td><b>集合时间</b></td><td>上午 9:00（按察使署 9:00 开门）</td></tr>
+    <tr><td><b>门票</b></td><td>按察使署<b>免费、无需预约</b>；祥韵牙雕需提前联系馆方（讲解＋手作一并预约）</td></tr>
+    <tr><td><b>适龄</b></td><td>成人、亲子（<b>低龄儿童使用电动刻刀须馆方确认能否参与</b>，见<a href="#s6">站⑥</a>）</td></tr>
+  </table>
+
+  <h4>动线（自东向西、再由南向北）</h4>
+  <p>按察使署 → 畅园 → 剪金桥巷 → 学士街 → 干将西路 → 乘马坡桥 → 祥韵牙雕艺术馆</p>
+
+  <h4>时间分配（3 小时 · 标准版）</h4>
+  <table class="tl">
+    <tr><th>时间</th><th>站点</th><th>分钟</th><th>内含</th></tr>
+    <tr><td>9:00–10:00</td><td><b>① 江苏按察使署旧址</b></td><td>60</td><td>林则徐讲解 <b>40</b> ＋ 打卡点 A 木雕 <b>10</b> ＋ 庭院玉兰 <b>10</b></td></tr>
+    <tr><td>—</td><td><b>② 畅园</b>（庙堂巷 22 号 · 预约入内）</td><td>—</td><td>一池居中、曲桥与绕池长廊；出园左转向西即进剪金桥巷（时长待定）</td></tr>
+    <tr><td>10:00–10:35</td><td><b>③ 剪金桥巷</b></td><td>35</td><td>巷史 20 ＋ 打卡点 B 平江图 <b>8</b> ＋ 洪钧祖居 2 ＋ 街坊 5</td></tr>
+    <tr><td>10:35–10:50</td><td>④ 学士街 · 街名的由来（行进式）</td><td>15</td><td>街名由来 ＋ 王鏊 ＋ 藩臬呼应一句</td></tr>
+    <tr><td>10:50–11:00</td><td>⑤ 状元桥前 · 苏州第二文脉</td><td>10</td><td>两条文脉 ＋ 干将路改造 ＋ 桥名四变</td></tr>
+    <tr><td>11:00–12:00</td><td><b>⑥ 祥韵牙雕艺术馆</b></td><td>60</td><td>讲解 <b>15</b> ＋ 刻方牌手作 <b>45</b></td></tr>
+  </table>
+
+  <h4>超时预案（3 小时是底线，不是上限）</h4>
+  <table>
+    <tr><th>情形</th><th>处理</th></tr>
+    <tr><td>前两站拖堂 10 分钟</td><td>学士街段改纯行进（15 → 5），把时间追回来</td></tr>
+    <tr><td>林则徐讲解超 50 分钟</td><td>砍庭院玉兰（10 → 3），只留「金玉满堂」一句带过</td></tr>
+    <tr><td>手作做到 60 分钟</td><td>整线约 3 小时 15 分；收尾话术压到 1 分钟，不补讲</td></tr>
+    <tr><td>全程再挤不出时间</td><td><b>宁可砍状元桥与街坊老宅指认，也不砍林则徐与手作</b>——这两块是本线卖点</td></tr>
+  </table>
+
+  <div class="tip"><b>发通知口径：</b>文案写「约 3 小时，含 45 分钟刻方牌手作」。<b>让学员心里有 3 小时的预期</b>，现场哪怕 3 小时 10 分收队，也不会有人看表。别写「2.5 小时左右」——写短了必挨骂。</div>
+
+  <h4>行前必须联系的两件事</h4>
+  <table>
+    <tr><th>对象</th><th>确认什么</th></tr>
+    <tr><td>按察使署（林则徐纪念馆）</td><td>①能否约到馆方讲解员做 40 分钟专场；②若自行主讲，展陈动线是否与讲解节奏一致</td></tr>
+    <tr><td>祥韵牙雕艺术馆</td><td>①讲解 15 分钟能否安排；②手作人数上限；③<b>牛骨牌</b>尺寸与每人份数、<b>电动刻刀</b>（含备用）数量、指导人手、材料费；④低龄团能否参与</td></tr>
+  </table>
+</section>
+
+<!-- ================= 动线图 ================= -->
+<section class="part" id="route" data-anchor>
+  <div class="part-head"><span class="no">动线</span><h2>动线一览</h2></div>
+  <div class="route-box">
+    <div class="rb-title">从 臬 台 衙 门 到 水 巷 新 街 · 六 站</div>
+    <div class="route-flow">
+      <span class="rf-b main">壹 · 按察使署<small>林则徐 40′ + 木雕 10′</small></span><span class="rf-a">→</span>
+      <span class="rf-b outline">贰 · 畅园<small>预约入内 · 曲桥长廊</small></span><span class="rf-a">→</span>
+      <span class="rf-b outline">叁 · 剪金桥巷<small>平江图 8′ · 35′</small></span><span class="rf-a">→</span>
+      <span class="rf-b outline">肆 · 学士街<small>街名由来 · 15′</small></span><span class="rf-a">→</span>
+      <span class="rf-b outline">伍 · 状元桥前<small>第二文脉 · 10′</small></span><span class="rf-a">→</span>
+      <span class="rf-b gold">陆 · 牙雕馆<small>讲解 15′ + 刻方牌 45′</small></span>
+    </div>
+    <div class="legend"><span><i style="background:#a4423a"></i>主课站（林则徐）</span><span><i style="background:#b58a2c"></i>手作收官</span></div>
+  </div>
+  <p><b>现场走法：</b>按察使署正门进 → 展陈（林则徐 40 分钟）→ 通道西侧长廊（<b>木雕《姑苏繁华图》</b>）→ 中庭（二乔玉兰 · 金玉满堂）→ 出后门直达畅园（预约入内）→ 出园左转向西 → 剪金桥巷南口进 → 巷内慢行 → 西支家巷口（<b>洪钧祖居</b>指认）→ 巷北口（<b>砖雕《平江图》</b>）→ 出巷至干将西路 → 学士街段（街名由来、王府旧第 → 布政使署旧址）→ 乘马坡桥 → 牙雕馆。</p>
+  <div class="tip"><b>两个容易走错的点：</b>①按察使署<b>西门是否常开</b>要现场确认，若只开正门，需原路返回，多走 3 分钟；②剪金桥巷北口出来是干将西路<b>主干道</b>，一队人过街要走人行横道，别在巷口散开。</div>
+</section>
+
+<!-- ================= 六站 ================= -->
+<section class="part" id="line" data-anchor>
+  <div class="part-head"><span class="no">六站</span><h2>逐站讲点 · 六站</h2></div>
+  <p class="part-sub">每站含：<b>讲师口语稿</b>（可照读）→ <b>现场看点</b>（可展开）→ <b>纠错与待核</b> → <b>信源</b>。带 <span class="hl">★</span> 的为两个文化打卡点。</p>
+
+  <!-- S1 -->
+  <article class="spot" id="s1" data-anchor>
+    <span class="s-tag" style="background:var(--red)">本线 · 壹 · 60 分钟</span>
+    <h3>江苏按察使署旧址（今苏州林则徐纪念馆）</h3>
+    <div class="en">提刑按察使司 · 臬台衙门 × 林则徐 1823 × 七君子事件 × 三百年玉兰</div>
+    <!-- 图位 P01 · 已填：IMG_20261106_152400.jpg -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P01.jpg" alt="江苏按察使署旧址大门，左侧为江苏省文物保护单位石碑" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：江苏按察使署旧址大门（今苏州林则徐纪念馆），左侧为「江苏省文物保护单位」石碑</div>
+    </div>
+
+    <div class="say"><span class="role">讲师开场 · 口语稿（站在大门外）</span>
+      <p>「大家抬头看这块牌子。<b>这栋楼，清代是江苏省的『高等法院』</b>——名字叫<b>提刑按察使司</b>，俗称<b>臬台衙门</b>。全省的刑狱、官员考核，都从这里发落。」</p>
+      <p>「更巧的是：<b>林则徐在这儿上过班</b>。道光三年，1823 年，他三十九岁，到苏州当江苏按察使，办公的地方就是这栋楼。<b>他后来去虎门烧烟，是十六年以后的事</b>——而虎门那件事的起点，就在苏州。这个我们进去慢慢讲。」</p></div>
+
+    <h4>这是什么衙门</h4>
+    <table>
+      <tr><th>项</th><th>细节</th></tr>
+      <tr><td><b>官名</b></td><td><b>提刑按察使司</b>，主官按察使，俗称<b>臬台</b>；主管全省刑狱、官吏考核。与巡抚（抚台）、布政使（藩台）并称<b>「三大宪」</b></td></tr>
+      <tr><td><b>建筑前身</b></td><td><b>明代兵备道署</b>（始建一说为明成化八年，1472）</td></tr>
+      <tr><td><b>成为臬台</b></td><td><b>清雍正八年（1730）江苏按察使自江宁迁苏州</b>，以此署为衙门——苏州由此补齐「省城三巨头」</td></tr>
+      <tr><td><b>毁与建</b></td><td>咸丰十年（1860）毁于战火，<b>同治六年（1867）重建</b></td></tr>
+      <tr><td><b>民国</b></td><td><b>江苏高等法院</b>所在。1936—1937 年<b>「七君子事件」</b>在此羁押、审判；抗战胜利后曾在此公审陈璧君；解放初苏州市人民政府曾设于此</td></tr>
+      <tr><td><b>今天</b></td><td>2006 年江苏省文物保护单位；2023 年修缮后免费开放；<b>2026 年 10 月 26 日林则徐纪念馆焕新开放</b>，展陈面积 518 ㎡ → <b>1117 ㎡</b>，主题「基石与丰碑——林则徐的思想演进与近代中国觉醒」</td></tr>
+    </table>
+
+    <h4>林则徐专题 · 40 分钟（本条线主课）</h4>
+    <p>分四段走，每段 8–10 分钟，跟着展陈动线挪。<b>这一段是本线的分量所在，别压缩。</b></p>
+
+    <div class="story"><b class="t">第一段 · 入苏：两任近七年（10 分钟）</b>
+      <p><b>道光三年（1823）任江苏按察使</b>（1823—1824），时年 39 岁；<b>1832—1836 任江苏巡抚</b>，前后在苏近七年。</p>
+      <p>按察使任上做的事：整顿吏治、疏浚河道、赈灾救荒，并<b>开展禁烟</b>——馆方展陈口径是「<b>点燃中国第一把销烟之火</b>」。</p>
+      <p>讲师口径：<b>先有江苏的禁烟实践，后有 1839 年的广东虎门。</b>讲清这个顺序，学员才明白苏州不是他的「过路站」，而是他的「试验田」。</p></div>
+
+    <div class="story"><b class="t">第二段 · 从苏州到虎门（10 分钟）</b>
+      <p>时间线：<b>1823 苏州</b>查拿烟贩、设局收缴 → <b>1838 湖广</b>禁烟 → <b>1839 虎门</b>销烟。一条线串下来，<b>起点在苏州</b>。</p>
+      <p>讲师必背：虎门销烟用的是<b>海水浸泡＋生石灰</b>，不是火烧；「烧烟」是民间俗称。<b>这个细节说对了，专业度立刻不一样。</b></p></div>
+
+    <div class="story"><b class="t">第三段 · 水利与赈灾：一个「技术型官员」（10 分钟）</b>
+      <p>江苏任上主持疏浚白茆河、娄江等水道；办赈以<b>「以工代赈」</b>为主——灾年开工，既救人又修河。</p>
+      <p>回扣苏州的城市性格：<b>水是命脉，治水就是治民。</b>这一句可以和站④的「河街并行」、站③的「学士河」呼应。</p></div>
+
+    <div class="story"><b class="t">第四段 · 展陈看点（10 分钟）</b>
+      <p>全国<b>第十家</b>林则徐纪念馆；馆中央陈列苏绣艺术家、国家级非遗传承人<b>姚建萍</b>创作的<b>苏绣《林则徐》</b>（馆方称全球首幅苏绣林则徐）。</p>
+      <p>抓一个细节讲：<b>用苏绣绣林则徐</b>——苏州人用自己的手艺，给一位外省官员立像，这是苏州人表达敬意的最高方式。可与站⑥牙雕「以技传人」呼应：<b>这条线从头到尾，苏州人都在用手艺记事。</b></p></div>
+
+    <h4>★ 打卡点 A · 1:1 黄杨木雕《姑苏繁华图》（10 分钟）</h4>
+    <div class="badge-row"><span class="badge"><b>A</b> 文化打卡点 · 必拍</span><span class="badge">长廊西侧 · 上午光线最好</span></div>
+    <!-- 图位 P02 · 已填：VID_20261106_152532.mp4 @ 9.0s 截帧 -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P02.jpg" alt="按察使署通道西侧长廊陈列的黄杨木雕《姑苏繁华图》" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：按察使署通道西侧长廊陈列的黄杨木雕《姑苏繁华图》</div>
+    </div>
+    <p>通道西侧长廊陈列 <b>1:1 黄杨木雕《姑苏繁华图》</b>。<b>作品上就刻着「冯文土」三个字</b>——这是现场实物署名，不是传闻；未经本人授权，不可能把名字刻上作品。作者为浙江东阳木雕名家<b>冯文土</b>（首批国家级非遗东阳木雕代表性传承人、中国工艺美术大师、亚太手工艺大师，1944 年生，以「半圆雕」「树皮胞雕」等技法著称）。</p>
+    <div class="quote">「《姑苏繁华图》里画的那个『江苏按察使司』，<b>就是脚下这块地</b>。」<small>—— 画里画外，同一个衙门</small></div>
+    <p><b>讲法三句，别铺开：</b></p>
+    <ul>
+      <li>这幅画十二米多长，画的是 1759 年苏州从胥门到虎丘，一万两千多人、四千多家店铺；</li>
+      <li>木雕按 1:1 复制，意味着<b>这一整排木头，就是那一整卷绢</b>；</li>
+      <li>你现在站的这个院子，在画上找得到——<b>你在画里，画也在你脚下</b>。</li>
+    </ul>
+    <div class="tip"><b>拍摄指引：</b>长廊光线偏暗，<b>靠窗一侧用斜侧光</b>拍木雕层次最清楚；要拍「人与长卷同框」，退到廊尽头用广角，人站画面边缘三分之一处，别站中间挡画心。</div>
+    <div class="egg"><b class="t">作者已定稿 · 可以点名讲</b>：<b>「冯文土」三字刻在木雕作品上</b>，属现场实物题识（一手物证）；网上查不到公开报道，不影响现场署名成立。<b>仍待核的只剩「1:1」这个比例表述</b>——现场看说明牌或问馆方；没确认就只说「长廊里有一卷木雕的《姑苏繁华图》」，不讲比例。</div>
+
+    <h4>庭院树木 · 官署里的讲究（10 分钟）</h4>
+    <!-- 图位 P03 · 已填：IMG_20260317_121806.jpg -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P03.jpg" alt="江苏按察使署旧址中庭的二乔玉兰" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：江苏按察使署旧址中庭的二乔玉兰</div>
+    </div>
+    <table>
+      <tr><th>看点</th><th>细节</th></tr>
+      <tr><td><b>金玉满堂</b></td><td>中庭<b>东侧二乔玉兰、西侧桂花</b>对植——金桂为「金」，玉兰为「玉」。春看「绿肥红瘦」，秋看「金玉满堂」</td></tr>
+      <tr><td><b>二乔玉兰</b></td><td>挂牌编号 <b>沧553</b>；植于清康熙年间，<b>树龄 320 余年</b>，树高 <b>11.4 米</b>、地围 <b>260 厘米</b>、冠幅 <b>10.7 米</b>；保护等级二级，养护单位苏州名城保护集团；有「<b>姑苏第一玉兰</b>」之称，是古城区唯一的玉兰古树</td></tr>
+      <tr><td><b>桂花与紫藤</b></td><td>桂花挂牌多株，最大一株编号 <b>沧559</b>、树龄 <b>271 年</b>；西侧紫藤约 <b>141 年</b></td></tr>
+    </table>
+    <p><b>讲法：</b>衙署「重门复道」的围合，冬季挡西北风、夏季阴凉，加上青砖下的排水，才让这棵树活了三个世纪——<b>苏州的树，是建筑养出来的。</b></p>
+
+    <div class="say"><span class="role">讲师提问（收这一段时问）</span>
+      <p>「一个管刑狱的衙门，<b>为什么院子里要种桂花和玉兰？</b>」——引出金玉满堂、官署吉祥话。</p>
+      <p>「林则徐在苏州，<b>只是路过吗？</b>」——引出两任、近七年。</p></div>
+
+    <p class="src"><b>信源</b>：苏州名城保护集团（纪念馆焕新、1117㎡、「基石与丰碑」主题、姚建萍苏绣）；苏州市方志办与地方媒体（雍正八年迁苏、咸丰十年毁、同治六年重建、江苏高等法院与七君子事件）；苏州市园林和绿化管理局古树名木挂牌＋现代快报（沧553、320 余年、11.4m／260cm／10.7m）；木雕作者＝<b>作品实物刻名「冯文土」</b>（现场一手物证，已定稿）；「1:1」比例仍为口述待核。</p>
+  </article>
+
+  <!-- S3 -->
+  <!-- S2 · 畅园（11-10 新增；原剪金桥巷顺延为站③） -->
+  <article class="spot" id="s2" data-anchor>
+    <span class="s-tag" style="background:var(--teal)">本线 · 贰 · 预约入内</span>
+    <h3>畅园 · 一池居中，步移景异</h3>
+    <div class="en">庙堂巷 22 号 × 清代小园 × 曲桥长廊 × 苏州园林名录</div>
+    <div class="fig" style="display:flex;gap:12px;margin:18px 0;justify-content:center;flex-wrap:wrap">
+      <figure style="flex:1 1 300px;min-width:0;margin:0;text-align:center">
+        <img src="changyuanimage/01.jpg" alt="畅园五折曲桥" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+        <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：畅园 · 曲桥横跨池上，白墙花窗与厅堂长廊绕池而设</div>
+      </figure>
+      <figure style="flex:1 1 300px;min-width:0;margin:0;text-align:center">
+        <img src="changyuanimage/02.jpg" alt="畅园池水倒影" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+        <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：畅园 · 池水映出长廊花窗、亭子与树影</div>
+      </figure>
+    </div>
+    <div class="say"><span class="role">讲师口语稿（入园前）</span>
+      <p>「刚才我们看的是清代全省的刑狱衙门，从后门出来一步，就进了另一座清代的院子——一个管案子，一个管山水。」</p>
+      <p>「园子只有两亩多地，可站在这里不用挪脚，池、桥、廊、厅、石全在眼里。<b>小园不靠大，靠层次</b>。」</p></div>
+    <h4>基本盘</h4>
+    <p>畅园在古城西侧 32 号街坊<b>庙堂巷 22 号</b>，始建于清代，园林约 <b>2.2 亩</b>，是江南小型私家园林的代表。一方水池居中，厅堂、曲桥与绕池长廊环抱，绕池一周步移景异。1988 年修复，列入《苏州园林名录》。</p>
+    <div class="egg"><b class="t">两条可直接引的评价</b>：童寯《江南园林志》「城中尚有小园，以畅园、壶园为最」；刘敦桢称它「园景丰富而多层次」。畅园还被 <b>1:1 复刻进北京中国园林博物馆</b>，是江南小园走向全国的范本。</div>
+    <div class="tip"><b>讲师防错 · 文保年份不写</b>：园林局官网与他源对畅园文保认定年份记载不一致，对外一律不写年份，只说「列入《苏州园林名录》」。参观由我方提前预约安排，公众开放规则不适用于本团，现场不要拿它质疑能否入园。</div>
+    <div class="tip"><b>现场结合点</b>：按察使署旧址后门出 → 直达畅园 → 出园左转向西 → 剪金桥巷南口。本块只讲园子本体，不铺开讲 32 号街坊四条巷名（那是站③的内容）。</div>
+    <div class="src">信源：苏州市园林和绿化管理局《苏州园林名录》019 畅园；童寯《江南园林志》；刘敦桢《苏州古典园林》相关评价。✅ 园址、清始建、约 2.2 亩、一池居中、曲桥长廊、1988 修复、1:1 复刻；◐ 文保认定年份两源冲突，不写。</div>
+  </article>
+
+  <article class="spot" id="s3" data-anchor>
+    <span class="s-tag" style="background:var(--teal)">本线 · 叁 · 35 分钟</span>
+    <h3>剪金桥巷 · 504 米与一张八百年前的图</h3>
+    <div class="en">滨水文旅剪金坊 × 吴王剪金传说 × ★砖雕《平江图》× 洪钧祖居 × 古城细胞解剖</div>
+    <!-- 图位 P04 · 已填：IMG_20260512_095437.jpg -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P04.jpg" alt="剪金桥巷旁的学士河水巷与游船码头" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：剪金桥巷旁的学士河（第一直河）水巷与游船码头</div>
+    </div>
+
+    <div class="say"><span class="role">讲师口语稿（巷南口进巷前）</span>
+      <p>「这条巷子叫剪金桥巷，<b>全长 504 米</b>，从我们刚走过的道前街，一直通到北面的干将西路。<b>名字里有一座桥，桥已经不在了</b>——但奇怪的是，八百年前的一张地图上，还标着它的名字。」</p>
+      <p>「走到北口我带你们看那张图。<b>那是一件能让苏州人骄傲的东西</b>。」</p></div>
+
+    <h4>基本盘</h4>
+    <table>
+      <tr><th>项</th><th>内容</th></tr>
+      <tr><td><b>起止</b></td><td>南起<b>道前街</b>，北至<b>干将西路</b>，全长 <b>504 米</b>，是 32 号街坊西侧的主巷</td></tr>
+      <tr><td><b>改造</b></td><td>2022 年启动提升改造，<b>2025 年 12 月 11 日正式开街</b>，定名「<b>滨水文旅剪金坊</b>」；苏州名城保护集团联合沧浪街道推进</td></tr>
+      <tr><td><b>昇平里</b></td><td>38 号原<b>昇平中心小学</b>，改造成「昇平里」，做年轻力业态</td></tr>
+      <tr><td><b>巷中有桥</b></td><td>跨学士河有<b>乘骝桥</b>（石平桥）——巷中有桥，是「水陆并行」的最小样本</td></tr>
+    </table>
+
+    <h4>眼前这条河 · 三横四直里的「第一直河」（8 分钟 · 水边讲）</h4>
+    <p>剪金桥巷西侧这条河，就是苏州古城「三横四直」里的<b>第一直河</b>，今名<b>学士河</b>。<b>宋《平江图》上它的位置已很突出</b>，是古城最早开凿的河道之一。公元前 514 年伍子胥筑阖闾大城，「相土尝水、象天法地」，在城内设计纵横交错的河流、立水陆城门各八座——这套「<b>水陆并行、河街相邻</b>」的双棋盘格局，正是从这里来的。</p>
+    <table>
+      <tr><th>项</th><th>内容</th></tr>
+      <tr><td><b>起止</b></td><td>南起<b>盘门水关桥</b>（接环城河），北至<b>皋桥</b>接中市河；全长约 <b>3.32 公里</b>，平均宽约 <b>6.68 米</b>，水域面积约 22.16 万平方米，跨桥 <b>18 座</b></td></tr>
+      <tr><td><b>流经</b></td><td>沧浪、金阊两个街道。北段吴趋坊与汤家巷夹河；中段<b>学士街与施林巷、剪金桥巷夹河</b>，到歌薰桥附近会第三横河；南段百花洲与吉庆街、西大街，直至盘门水关入环城河</td></tr>
+      <tr><td><b>权威定名</b></td><td>清<b>嘉庆二年（1797）</b>，江苏巡抚<b>费淳</b>主持全城河道大疏浚后绘刻《<b>苏郡城河三横四直图</b>》碑（今存苏州城隍庙工字殿）。碑文：「第一直河，<b>自皋桥起，南行经升平桥、歌熏桥直至盘门城桥会流，折东归入内城壕</b>。」碑阳《重浚苏州城河记》、图上方《苏郡城河三横四直图说》1200 余字，详述起止分合并订正方志之误——央视网称其为「<b>官方对三横四直河的权威解释，后世皆以此为准</b>」</td></tr>
+    </table>
+    <div class="say"><span class="role">讲师口语稿（站在水边／游船码头）</span>
+      <p>「别小看这条不起眼的小河。苏州人把城里的骨干水道叫『<b>三横四直</b>』，<b>眼前这条就是四直里的第一条</b>——第一直河，今天叫学士河。它从盘门水关一路流到皋桥，<b>三公里多，八百年没挪过位置</b>，宋《平江图》上就画着。」</p>
+      <p>「那剪金桥呢？<b>它不在这条干河上</b>。八百年前，从第一直河分出过许多小支河，剪金桥就架在其中一条支河上。后来<b>干河还在，支河一条条淤没了</b>——桥下的水先没，桥成了旱桥，最后连桥也拆了，只剩巷名。等会儿走到那个三叉路口，我们就是去找<b>那条已经不见的支河</b>。」</p>
+      <p>「所以站在码头边，眼前这水是<b>八百年前那张图上就有的水</b>；而巷子的名字，记着<b>一条已经不见的水</b>。一存一亡，都在这一百步里。」</p></div>
+    <div class="egg"><b class="t">考据加分 · 一条支河的消失史</b>：宋《平江图》上第一直河有大量派生支河，桥名包括<b>剪金桥</b>、胡家桥、成家桥、刘家桥、小莲湖桥、华家桥、钱驸马桥、徐家桥等。明末《苏州府城内水道图》所记干流变化不大；至清乾隆《姑苏城图》，皋桥至桃花桥段已湮塞，派生支河除成家桥所跨河残存一小段外几乎全消失（乾隆十一年至六十年，城内河道约 50 年未疏浚）。嘉庆二年图碑时，第一直河仅剩一条派生支河；<b>至 2000 年派生河道全部不存，而盘门水关至皋桥的干流至今仍在</b>。这正是站③「河先没、桥后没」的地理依据：<b>没的是支河，不是眼前这条干河</b>。</div>
+    <div class="egg"><b class="t">⚠️ 讲师防错 · 两个口径别混讲</b>：①<b>历史口径＝「三横四直」</b>，出自清嘉庆二年《苏郡城河三横四直图》碑；<b>现代水务口径＝「三直三横」</b>——苏州市政府《苏州市城市中心区排水（雨水）防涝综合规划》（2016）列古城内河道总长 <b>34.72 公里</b>，骨干河道「三直」＝<b>学士河</b>、临顿河-齐门河、平江河，「三横」＝桃花坞河-东西北街河、<b>干将河</b>、府前河。讲清代碑刻用「三横四直」，讲今天水务用「三直三横」，<b>别说成「自古就是三横四直、一点没变」</b>。②部分区级稿件写作「三横三直」，属异说，不采用。③四直里「<b>第四直河</b>」才是平江路那条，别与「第一直河」混淆。④嘉庆元年＝1796（疏浚起）、嘉庆二年＝1797（图碑立），两个年份别写串。</div>
+    <div class="tip"><b>现场指认：</b>码头边先让学员看清河的走向与「河街相邻」——一岸学士街、一岸剪金桥巷；再回望巷内，说明「图上那条支河」已从地面上消失。<b>照片里这座钢拱桥是今桥，不是剪金桥</b>，别指错。</div>
+
+    <h4>巷名传说（讲作「老苏州的说法」，不作信史）</h4>
+    <p>相传吴王夫差与西施乘画舫出游，靠岸时西施欲梳妆而无胭脂，夫差剪下一段金簪，命宫女换胭脂。此后小桥得名<b>剪金桥</b>，巷随桥名。</p>
+    <div class="egg"><b class="t">考据加分 · 讲给懂行的听</b>：此说<b>不见于苏州历代旧志</b>，但被《苏州市吴文化地名保护名录》（市区卷）、《苏州地名传说》收录，可讲。而<b>剪金桥本身是真的</b>——最早见于唐《吴地记后集》「续添桥梁」；《沧浪区志》记：「宋前古桥……20 年代填河时湮废」。<b>巷存桥亡</b>，这四个字就是讲点。</div>
+    <div class="quote">「这条巷子因一座桥得名。桥没了，巷还叫这个名字——<b>地名是苏州最耐磨的一层建筑</b>。」</div>
+
+    <h4>当年的桥在哪儿 · 现场指认</h4>
+    <div class="say"><span class="role">讲师口语稿（走到西支家巷口的那个三叉路口）</span>
+      <p>「巷名是打桥上来的——老苏州说，吴王剪下一段金簪给西施换胭脂，那座小桥就叫了<b>剪金桥</b>，巷子跟着桥叫。<b>传说归传说，桥是真的</b>：唐《吴地记后集》里就记着；《沧浪区志》记它到 1920 年代填河时才最终湮废——<b>巷存桥亡</b>。」</p>
+      <p>「那桥原来在哪儿？<b>就在我们脚下这个三叉路口</b>——剪金桥巷和西支家巷相交的地方。<b>当年桥下是有河的</b>，跨第一直河东侧的支河：《平江图》把「剪金桥」三个字标在<b>西支家巷西口</b>，桥底下那道河线也画得清清楚楚。可到了<b>清乾隆年间一直到清末的老地图上，桥还在，河没了</b>——只剩一座<b>旱桥</b>。再往后连桥也拆了，只剩这个路口和这个巷名。」</p>
+      <p>「所以这条巷子藏着两层消失：<b>河先没，桥后没</b>。等会儿走到桥头那块复刻的《平江图》前，我们好好找一找——<b>找桥名，也找桥底下那条河</b>。」</p>
+      <p>「<b>桥没有，路口在，名字在。</b>这就是苏州地名最耐磨的地方。」</p></div>
+    <div class="egg"><b class="t">考据加分 · 一条地图证据链</b>：南宋《平江图》（1229）＝<b>桥名＋桥下河线俱全</b>；清乾隆年间至清末的苏州老地图＝<b>只剩一座旱桥，桥下无河</b>；1920 年代＝<b>桥亦湮废</b>，只剩巷名。<b>河的消失明显早于桥的消失</b>，这是本线最硬的一处「图与地」对照。<b>辨析（别把两次「填河」说成同一件事）</b>：《沧浪区志》「20 年代填河时湮废」说的是桥体最终废去；清代地图上的旱桥说明桥下之水此前已失。两处所指是否同一条水道、旱桥何时改成地面，<b>截图已到、仍待方志原文再核，现场不下断语</b>。<b>清末图实证（1900 年晚清苏州地图局部，讲师提供截图，见下图）</b>：「翦金橋」三字与巷口实心桥位标识<b>仍在</b>，却<b>未见跨河桥符号与桥下支河河线</b>；同图西侧的<b>学士河（第一直河）</b>仍画作带状水道，并标「歌薰橋」及跨河桥符号——<b>干河在、支河不在</b>，正是「河先没、桥后没」的图面依据。图上巷名作<b>「西支家巷」「東支家巷」</b>，字形为「支」（非「枝」），此前口述字形据此定。</div>
+    <div class="tip"><b>指认要点：</b>站定后先让学员看岔口的形状，再指向西支家巷巷口——老地图上的桥位标识正落在这里。<b>现场核</b>：三叉路口的准确岔向、与原河道走向的对应，以 1900 年老地图截图与实地路形比对为准。</div>
+
+    <!-- 老地图图位 · 已填：1900 年（清光绪二十六年）晚清苏州地图局部（讲师提供截图） -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/jianjinqiao_laoditu.jpg" alt="1900 年晚清苏州地图局部，标有翦金桥巷、翦金桥、西支家巷、东支家巷、臬署与道前街" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：1900 年（清光绪二十六年）晚清苏州地图局部（讲师提供截图）。图上标有翦金橋巷、翦金橋、西支家巷、東支家巷、臬署与道前街；「翦金橋」三字标在翦金橋巷与西支家巷相交的巷口，桥位以实心标识表示，桥下已无支河河线。</div>
+    </div>
+
+    <h4>★ 打卡点 B · 砖雕复刻《平江图》（8 分钟 · 出巷北口顺路）</h4>
+    <div class="badge-row"><span class="badge"><b>B</b> 文化打卡点 · 本条线独家讲法</span><span class="badge">剪金桥巷北入口 · 上午顺光</span></div>
+    <!-- 图位 P05 · 已填：IMG_20260512_095444.jpg -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P05.jpg" alt="剪金桥巷北入口的砖雕复刻《平江图》" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：剪金桥巷北入口的砖雕复刻《平江图》</div>
+    </div>
+    <table>
+      <tr><th>项</th><th>内容</th></tr>
+      <tr><td><b>这处</b></td><td>32 号街坊改造时设置于<b>剪金桥巷北入口</b>（年份以现场说明牌为准），<b>砖雕复刻</b>版（讲师 2026-11-07 现场实物所见，材质据此订正），完整呈现南宋苏州的桥梁分布格局；<b>与碑刻博物馆藏的石刻正本材质不同，别混说</b></td></tr>
+      <tr><td><b>正本</b></td><td>南宋<b>绍定二年（1229）</b>，郡守<b>李寿朋</b>主持绘刻；碑高约 <b>2.84 米、宽 1.46 米</b></td></tr>
+      <tr><td><b>地位</b></td><td><b>中国现存最古老的石刻城市平面图</b>，也是世界上罕见的巨幅古代城市图</td></tr>
+      <tr><td><b>原碑</b></td><td>藏<b>苏州碑刻博物馆（文庙）</b>；1961 年随「苏州文庙内宋代石刻」列为<b>第一批全国重点文物保护单位</b>；2023 年 7 月列入国家文物局《第一批古代名碑名刻文物名录》</td></tr>
+    </table>
+
+    <div class="say"><span class="role">现场讲法 · 三步（这是全网少有人讲的对照）</span>
+      <p><b>第一步 · 找名字，再找河。</b>「大家往图北半部偏西看，<b>先找三个字：剪金桥</b>，就在西支家巷西口、跨第一直河东侧那条支河上。找到了别急着走——<b>再低头找桥底下那道河线</b>：八百年前这张图上，桥是实实在在架在河上的。刚才在巷里说过，清乾隆到清末的老地图上，这儿只剩一座<b>旱桥</b>，桥下早没水了；<b>河是后来才不见的</b>。所以今天在图前要找两样：<b>桥名，和桥下的河</b>。」</p>
+      <p><b>第二步 · 抬头。</b>「现在抬头，看看你脚下这条巷子。<b>图和地，八百年对得上。</b>」</p>
+      <p><b>第三步 · 收一句。</b>「苏州 2500 年城址没变过，<b>这张图就是证据</b>；而你脚下这条巷子，是证据里的一条线。」</p></div>
+
+    <div class="egg"><b class="t">画法讲点（讲透这一层，学员会「哦」一声）</b>：《平江图》用的是<b>平面与立面结合</b>的画法——城墙、河道是<b>平面</b>铺开的，山丘、塔、城门楼却<b>立起来</b>了。所以它看着不像地图，更像一张「从天上斜看下去的画」。<b>这也是中国古地图的传统画法，和西方地图完全不同。</b></div>
+    <div class="tip"><b>拍摄指引：</b>碑在巷北入口，<b>上午顺光</b>，手机拍即可；拍全景要退到干将西路一侧，<b>人站碑侧三分之一处</b>，别挡图心。让学员拍「手指着剪金桥三个字」的画面，是最好的传播素材。</div>
+    <div class="tip"><b>现场核：</b>碑的实际尺寸与复刻说明牌落款，以及位置是否因街区微调而变动。</div>
+
+    <h4>洪钧祖居（西支家巷口 · 2 分钟 · 只指认不进去）</h4>
+    <p>从剪金桥巷西侧巷口进去几十米就是<b>西支家巷</b>，其内有<b>洪钧祖居</b>：现存西一路五进，门厅面阔三间、穿斗式梁架、桁间牌科斗六升；门厅仿明式，大厅梁架雕刻精细。<b>2018 年公房管理处修缮，目前不对外开放。</b></p>
+    <div class="quote">「这里是洪钧<b>考上状元之前</b>住的地方。<b>他在这儿住了近三十年。</b>」</div>
+    <div class="debate">
+      <div class="d primary"><b>洪钧祖居（西支家巷）</b><p><b>本线脚边。</b>祖上传下的老宅，出仕前读书应试之所，住了近 30 年。现存，<b>不开放</b>，巷口指认。</p></div>
+      <div class="d"><b>洪钧故居 · 桂荫堂（悬桥巷 27／29 号）</b><p><b>约 2 公里外，不在本线。</b>光绪十七年（1891）出使回国后<b>新建</b>，占地 3000 余㎡，苏州市文保。<b>别讲混。</b></p></div>
+    </div>
+    <p><b>两处宅子怎么讲（本线最省力的一个人物对照）：</b>同一个人，两处宅子——<b>一处是他还没考中的时候住的，一处是他出使四国回来以后盖的，中间隔着三十年。</b>三十年前他在西支家巷的灯下读书；三十年后，他从俄国、德国、奥地利、荷兰绕了地球一圈回来，在悬桥巷盖了三千平方米的桂荫堂。</p>
+    <p><b>顺带一句（学员爱听，讲人即可别展开）：</b>洪钧的妾室<b>赛金花</b>随他出使欧洲，是晚清社交场上最有名的中国女性之一。<b>野史太多，讲多了就跑偏。</b></p>
+
+    <h4>老巷改造「新」在哪、「旧」留了什么（10 分钟）</h4>
+    <ul>
+      <li>明清这里是<b>官署集中地</b>；今天 32 号街坊聚焦「<b>文化＋金融</b>」，注册金融单位 30 余家。</li>
+      <li>做法：<b>古城细胞解剖工程</b>——街坊划为 <b>71 个</b>保护更新单元、<b>282 个</b>实施院落，<b>一户一档</b>给老宅建信息档案；架空线入地、雨污分流、电力增容。</li>
+      <li><b>关键一句：原住民没有搬走。</b>改造后居民告别「拎马桶、挤公厕」，巷子敞亮，烟火气还在。</li>
+      <li>2024 年，32 号街坊保护更新项目入选《习近平文化思想实践案例选编（2024 年）》。</li>
+    </ul>
+
+    <h4>32 号街坊老宅谱（行进中指认，不必逐户进）</h4>
+    <table>
+      <tr><th>老宅</th><th>一句话</th></tr>
+      <tr><td><b>洪钧祖居（西支家巷）</b></td><td>同治七年状元、晚清外交家，出使俄德奥荷四国；出仕前在此住近 30 年，现不开放</td></tr>
+      <tr><td>曹沧洲祠</td><td>瓣莲巷 4 号；宋名「版寮巷」、清谐音雅化为「瓣莲巷」。吴门名医，今引入雷允上做中医文化馆</td></tr>
+      <tr><td>畅园</td><td>小型古典园林，今为精品园林酒店</td></tr>
+      <tr><td>天官坊</td><td>王鏊在吏部任职，吏部雅称「天官」；明代立坊表之，巷以坊名</td></tr>
+      <tr><td>西支家巷沈宅 / 吴宅</td><td>明清宅第，活化利用中</td></tr>
+      <tr><td>庙堂巷 47、49 号</td><td>旧有东岳二圣庙，巷以庙名；成片老宅，修缮样本</td></tr>
+      <tr><td>富郎中巷</td><td>北宋刑部郎中富严居此，「郎中」是官不是医生；南宋改「好礼坊」，《平江图》上标着</td></tr>
+      <tr><td>舒适旧居</td><td>电影表演艺术家舒适旧居</td></tr>
+      <tr><td>忠仁祠 / 德寿坊 / 范宅 / 清微园</td><td>祠堂、坊门与宅园，各有红色故事与修缮故事</td></tr>
+    </table>
+
+    <h4>四条巷名的来路（考据段 · 讲给爱较真的学员）</h4>
+    <div class="egg"><b class="t">① 天官坊 · 一个官衔，一条巷名</b>：王鏊实职是<b>吏部右侍郎、吏部左侍郎</b>，后入阁为<b>户部尚书、文渊阁大学士</b>（《明史》本传、故宫博物院、苏州图书馆）。<b>「天官」不是他真正的官名</b>——《周礼》六官以<b>天官冢宰</b>居首，唐武则天光宅元年（684）改吏部为天官，后世遂以「天官」雅称吏部；明代读书人好用拟古称，把六部官员恭维为天官、地官。<b>天官坊＝为在吏部任职的王鏊所立的牌坊，巷以坊名</b>；乾隆《苏州府志》「吴县明坊」栏注「三并为王鏊立」。⚠️ <b>讲师防错</b>：部分地方资料写「明吏部尚书王鏊」，与《明史》本传不合；现场只说「<b>王鏊在吏部任职，吏部雅称天官</b>」，别把「吏部尚书」这个头衔安到他头上。顺带一句：学士街另有一说挂的是他的<b>大学士</b>衔（谐音说见站③），天官坊挂的是<b>吏部</b>衔——<b>一人两名，两条地名</b>。</div>
+    <div class="egg"><b class="t">② 庙堂巷 · 「庙堂」不是朝廷，是真有一座庙</b>：乾隆《苏州府志》首注「<b>有东岳二圣庙，故名</b>」；民国《吴县志》卷三十三记该庙为「东岳二圣行祠」，<b>祀唐忠臣张巡、许远</b>（安史之乱死守睢阳）。旧俗三月廿八东岳大帝诞辰，巷里进庙祭祀、香火极盛，范广宪诗「当年巷祭庙堂开，只今香火都零落」。卢熊《苏州府志》已作庙堂巷——<b>名字听着像庙堂之高，来处却是巷里一座庙</b>。</div>
+    <div class="egg"><b class="t">③ 瓣莲巷 · 一次谐音雅化（与「药市 → 学士」同类）</b>：宋名<b>版寮巷</b>（卢熊《苏州府志》作板寮巷），「版寮」指以夹板为墙的小屋；清代依吴语谐音雅化为<b>瓣莲巷</b>，民国《吴县志》注「乾隆《吴县志》作瓣莲巷」。范广宪诗「板寮怀旧难成市，赚得谐声误瓣莲」说的就是这件事。<b>巷名听着像复瓣莲花，其实跟花没关系</b>；4 号曹沧洲祠，本线顺路指认。</div>
+    <div class="egg"><b class="t">④ 富郎中巷 · 「郎中」是官，不是医生</b>：断句要作「<b>富郎中／巷</b>」。北宋<b>富严</b>（大中祥符四年 1011 进士）以<b>刑部郎中</b>守乡郡，致仕后「未尝一造官府，以耆德称」，里人于其所居立<b>德寿坊</b>（范成大《吴郡志》卷二十六）；南宋取《论语》「富而好礼」改<b>好礼坊</b>，卢熊《苏州府志》：「好礼坊，富郎中巷，旧德寿坊，以表刑部郎中富严所居，嘉泰初重立，改今名」。<b>《平江图》上标的正是「好礼坊」</b>——等会儿在北口砖雕上可以顺手找一找。妙处在后头：民国此巷多开业医生寓居（顾允若、宋爱人、陆子安等），吴语「郎中」即医生，民间遂把巷名解作「多医生之巷」，<b>虽属穿凿，却无巧不成书</b>。</div>
+    <div class="tip"><b>四条巷名连起来是一堂地名课</b>：一个官衔的雅称（天官坊）、一座真庙（庙堂巷）、一次谐音雅化（瓣莲巷）、一个官衔被后代误读（富郎中巷）。<b>走在 32 号街坊里，脚下每一步都是一层来历</b>；其中「好礼坊」还能在《平江图》上找到，与本线打卡点 B 正好接上。</div>
+
+    <div class="say"><span class="role">讲师提问</span>
+      <p>「这条巷子改完了，<b>你觉得哪些是新的，哪些还是老的？</b>」</p>
+      <p>「官署、文庙、民居挤在一平方公里里，<b>说明苏州古城什么特点？</b>」——引出功能高度叠加、寸土寸金。</p></div>
+
+    <p class="src"><b>信源</b>：姑苏区政府网站（转《新华日报》）／名城苏州集团（504 米、2022 启动、2025-12-11 开街、昇平里）；<b>江苏省地方志办公室</b>（陈其弟《以古桥之名，证吴都之史》——《平江图》标注剪金桥、唐《吴地记后集》、《沧浪区志》湮废）；苏州市方志办（剪金桥巷北入口砖雕复刻《平江图》，设置年份现场核）；苏州碑刻博物馆、国家文物局名录（绍定二年、2.84×1.46m、第一批国保、名碑名刻名录）；苏州名城集团（看苏州）／姑苏区政府（洪钧祖居西支家巷、五进、近 30 年、2018 修缮）；园区管委会转载与苏州发布（71 单元／282 院落／一户一档／30 余家金融单位）；<b>苏州市政府</b>《苏州市城市中心区排水（雨水）防涝综合规划》（2016，古城河道 34.72km／三直三横）；<b>苏州吴文化地名研究所</b>《你知道苏州的「三横四直」吗？》（嘉庆元年至二年费淳疏浚内城河 57km、《苏郡城河三横四直图》碑文「第一直河」原文、碑存城隍庙）；<b>央视网</b>《图上绘苏州（下）》（嘉庆二年 1797、官方权威解释、当时城内桥梁减少近 200 座）；澎湃新闻（碑高 1.6m／宽 0.8m、盛林基《苏郡城河三横四直图说》1200 余字）；<b>姑苏区</b>《姑苏区学士河：第一直河，绿水姑苏》（2021-12-24：前 514 年伍子胥筑城、3.32km／6.68m／22.16 万㎡／18 座桥）；《现代苏州》杂志（苏州新闻出版集团）《河街相望，第一直河的千年之约》（宋《平江图》支河桥名、明末《苏州府城内水道图》、清乾隆《姑苏城图》、2000 年支河全不存、中段剪金桥巷夹河）。<b>1900 年晚清苏州地图局部</b>（讲师提供截图：翦金橋巷巷口桥名与实心桥位标识、西支家巷／東支家巷、臬署、道前街、学士河与歌薰橋）；◐ <b>仍需现场核</b>：剪金桥所跨支河的准确名称与走向，以 1900 年图与方志原文再核。</p>
+  </article>
+
+  <!-- S4 -->
+  <article class="spot" id="s4" data-anchor>
+    <span class="s-tag" style="background:var(--red)">本线 · 肆 · 15 分钟</span>
+    <h3>学士街 · 街名的由来与一位大学士</h3>
+    <div class="en">药市街 → 学士街 × 王鏊 × 河街并行 × 藩臬呼应一句</div>
+    <!-- 图位 P06 · 已填：学士街.jpg -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P06.jpg" alt="学士街空中航拍，可见第一直河与两岸河街并行的格局" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：学士街空中航拍，可见第一直河（学士河）与剪金桥巷一带的河街并行格局</div>
+    </div>
+
+    <div class="say"><span class="role">讲师口语稿（出西门拐上道前街时说）</span>
+      <p>「刚才我们看的是『管人的』衙门。现在往西走两百米，看『管钱的』——<b>布政使司，俗称藩台衙门</b>，全省的民政、财赋、人事都归它。有意思的是，<b>这个衙门的地址，原来是一位大学士的家</b>。」</p>
+      <p>「这位大学士叫<b>王鏊</b>，苏州东山人，明代正德年间的文渊阁大学士。唐伯虎说他『<b>海内文章第一，山中宰相无双</b>』。<b>这条街为什么叫学士街？就是因为他的府第在这儿。</b>」</p></div>
+
+    <h4>街名由来</h4>
+    <ul>
+      <li>宋代名<b>药市街</b>（药材商肆聚集）。</li>
+      <li>明正德年间，<b>王鏊</b>（文渊阁大学士、武英殿大学士，洞庭东山人，成化十一年会元、殿试探花）府第在此；其子王延喆仿东山景物筑<b>怡老园</b>娱亲。街名由「药市」谐音转为「<b>学士</b>」。</li>
+      <li>唐寅评王鏊：「<b>海内文章第一，山中宰相无双</b>」。横巷<b>天官坊</b>亦因王鏊官职得名。</li>
+    </ul>
+
+    <h4>江苏布政使司（顺带联想 · 衙门已不存）</h4>
+    <ul>
+      <li>清<b>顺治十八年（1661）</b>王宅改建，<b>康熙元年（1662）</b>成<b>江苏布政使署</b>。</li>
+      <li>布政使俗称<b>藩台</b>，管一省民政、财赋、人事。江苏特殊：<b>一省两藩台</b>——江苏布政使驻苏州（辖苏州、松江、常州、镇江、太仓五府州），江宁布政使驻江宁。</li>
+      <li>左宗棠幼子<b>左孝同</b>曾任江苏布政使，衙署即在学士街。</li>
+    </ul>
+
+    <h4>苏州为什么是「省会」（本条线的总纲）</h4>
+    <div class="story"><b class="t">三大宪 · 双省会</b>
+      <p><b>抚台</b>：清乾隆二十五年（1760）设江苏巡抚，常驻苏州，衙门在<b>书院巷 20 号</b>（今江苏巡抚衙门旧址，同治五年 1866 重建，现存大门、仪门、后堂、后楼；历任巡抚 215 人，海瑞、汤斌、林则徐、梁章钜、陶澍等）。</p>
+      <p><b>藩台</b>：布政使司，学士街。<b>臬台</b>：按察使司，道前街。<b>三大宪汇集一城。</b></p>
+      <p>而两江总督驻江宁（南京），江苏巡抚驻苏州——所以清代江苏是「<b>双省会</b>」格局。<b>讲师口径：苏州是巡抚部院的治所。</b>末任巡抚程德全 1911 年 11 月 5 日在此宣布江苏独立。</p></div>
+
+    <div class="say"><span class="role">王鏊只讲三句（不上单元，别展开）</span>
+      <p>「这条街因一位大学士改名；<b>他的宅子后来变成了全省的『财政厅』</b>；要看他的真宅子，得去东山陆巷的惠和堂。」</p>
+      <p>为什么只讲三句：<b>学士街的王鏊府第已经没有实物了</b>——宅子改建成了布政使署，原宅不存。按本系列的降级原则，<b>没实物可指的人，不讲成故事</b>，只作街名由来的注脚。详见<a href="#people">名人录</a>。</p></div>
+
+    <h4>现场可指</h4>
+    <ul>
+      <li><b>学士河（第一直河）与街道并行</b>——「河街相邻」的活标本，站桥上看一眼就懂。</li>
+      <li>沿街清中期砖木民居十余处；今日是餐饮夜市街。</li>
+    </ul>
+
+    <p class="src"><b>信源</b>：苏州市方志办《说古道今》（药市街→学士街、王鏊府第、天官坊）；志书与地方资料（1661 改建／1662 成署、一省两藩台、左孝同）；巡抚衙门为维基引《苏州起义》等，<b>建议补省保名录</b>；学士街长度有 497 米／729 米两说，<b>现场以路牌为准</b>。</p>
+  </article>
+
+  <!-- S5 -->
+  <article class="spot" id="s5" data-anchor>
+    <span class="s-tag" style="background:var(--teal)">本线 · 伍 · 10 分钟</span>
+    <h3>状元桥前这条路 · 苏州城内第二文脉</h3>
+    <div class="en">两条文脉之路 × 卧龙街／人民路 × 通和坊·吴县学前 → 新学前 × 1992—1994 干将路改造 × 桥名四变</div>
+
+    <h4>两条文脉之路（本段先讲格局，别急着讲桥）</h4>
+    <div class="say"><span class="role">讲师口语稿 · 站在桥头，先抬手指路</span>
+      <p>「别急着看桥，先看脚下这条路。<b>苏州城里有两条文脉之路。</b>一条是南北向的<b>人民路</b>，从前叫<b>卧龙街</b>——范仲淹捐宅办的那所<b>府学文庙</b>就在这条街上，今天还在，人民路 613 号。另一条就是我们眼前这条<b>东西向的干将路</b>：改造以前，脚下这一段叫<b>吴县学前</b>、也叫<b>通和坊</b>，因为吴县的县学文庙就在这儿；往东到靠相门那头，有一段巧了叫<b>新学前</b>，因为长洲、元和两县合用的县学文庙在那儿。」</p>
+      <p>「<b>一条南北、一条东西；一条府学、两座县学。</b>所以这一段不只是「状元桥」，它是苏州城里的<b>第二文脉</b>。」</p></div>
+
+    <table>
+      <tr><th>文脉</th><th>路 · 学宫</th><th>今天</th></tr>
+      <tr><td><b>第一文脉</b><br>（南北向）</td><td><b>人民路</b>，旧称<b>卧龙街</b>。<b>苏州府学文庙</b>——景祐二年（1035）范仲淹割南园之地创建，左庙右学，庙学合一</td><td>今<b>苏州文庙</b>（人民路 613 号），四大宋碑在此；本线站①已讲</td></tr>
+      <tr><td><b>第二文脉</b><br>（东西向）</td><td><b>干将路</b>，1994 年建成通车。西段<b>吴县县学文庙</b>（通和坊／吴县学前）＋ 东段<b>长洲元和县学文庙</b>（新学前，明嘉靖二十年 1541 由旧学前迁来）</td><td>吴县学<b>已无遗迹</b>；长元县学<b>大成殿尚存</b>，在干将东路平江实验学校内，1998 年列为苏州市文保</td></tr>
+    </table>
+
+    <h4>眼前这条路：改造前叫「吴县学前／通和坊」</h4>
+    <!-- 图位 P07 · 已填：IMG_7056.JPG + IMG_7048.JPG；2026-11-07 按讲师要求裁成竖版 3:4、两牌楼等高、左「政通」右「人和」 -->
+    <div class="fig" style="margin:18px 0">
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1 1 0;min-width:270px;text-align:center">
+          <img src="images/P07a.jpg" alt="通和坊重建牌楼「政通」一面" style="width:100%;border:1px solid #e4ddcc;border-radius:10px;display:block">
+          <div style="margin-top:7px;font-size:14px;color:#8f2b22;font-weight:700">政通</div>
+        </div>
+        <div style="flex:1 1 0;min-width:270px;text-align:center">
+          <img src="images/P07b.jpg" alt="通和坊重建牌楼「人和」一面" style="width:100%;border:1px solid #e4ddcc;border-radius:10px;display:block">
+          <div style="margin-top:7px;font-size:14px;color:#8f2b22;font-weight:700">人和</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:14px;color:#8a8274;line-height:1.7;text-align:center">图：今干将西路通和坊重建牌楼，左「政通」、右「人和」，各取一字合为坊名「通和」</div>
+    </div>
+    <ul>
+      <li><b>工程口径（官方）</b>：干将路综合改造 <b>1992 年 10 月动工</b>，<b>1994 年 9 月 28 日建成通车</b>；全长约 <b>7.03 公里</b>，古城段做「<b>两路夹一河</b>」，联结园区与新区。苏州市住建局《苏州城建大事记》称其为「<b>建国以来苏州最大的城市建设工程</b>」，获建设部全国市政工程「金杯奖」。</li>
+      <li><b>改造前的老街坊</b>：干将西路古城段自西向东由<b>铁瓶巷 → 镇抚司前 → 通和坊</b>等旧街巷连成；<b>通和坊（太平桥至昇平桥）正是古城内最西一段</b>，也就是我们脚下这段，旧时俗称<b>吴县学前</b>——因吴县县学文庙在此，今已无存。</li>
+      <li><b>东段那处「新学前」</b>：干将路古城内东段原有一段叫<b>新学前</b>，因明嘉靖二十年（1541）长洲县学由旧学前迁来新建而得名；清雍正初年分设元和县，县学不另建、附于长洲县学，榜题「<b>长洲元和县学</b>」，简称<b>长元县学</b>，大成殿留存至今。</li>
+      <li>苏州地名网把这次改造称为「<b>苏州古城内历史地名消亡最大的一次城市改造</b>」——路是 1994 年才通的，留下的地名却全是学堂的名字。</li>
+    </ul>
+    <div class="egg"><b class="t">这一段最值钱的一句</b>：<b>一条 1994 年才通车的新路，西头叫「吴县学前」，东头叫「新学前」。</b>两座县学文庙早就不在路边了，名字却把这条东西干道钉成了一条文脉。讲完这句再看状元桥，格局就不一样了。</div>
+
+    <div class="say"><span class="role">讲师口语稿（出巷过街时）</span>
+      <p>「前面这座桥，<b>名字换过四次</b>。第一次叫青龙桥，第二次叫青云桥，第三次叫<b>状元桥</b>——为什么？因为桥北原来是<b>吴县的文庙</b>，考生进场就从这桥上过，讨个口彩。第四次是<b>1992 年动工、1994 年通车那次干将路大改造</b>，施工中的 1993 年桥重建，改名叫<b>乘马坡桥</b>。」</p>
+      <p>「<b>一座桥的四次改名，是这条第二文脉留下的一个门牌。</b>」</p></div>
+
+    <h4>桥的正史（据苏州市地方志办公室《苏州老桥记》）</h4>
+    <table class="tl tl-qiao">
+      <tr><th>时间</th><th>名</th><th>事</th></tr>
+      <tr><td>明初</td><td><b>青龙桥</b></td><td>始建</td></tr>
+      <tr><td>弘治年间</td><td><b>青云桥</b></td><td>知县<b>邝璠</b>移桥于县学学门西，改名</td></tr>
+      <tr><td>万历三十四年（1606）</td><td><b>状元桥</b></td><td>吴县知县<b>曾如君</b>再移桥至文庙庙门东侧，改称</td></tr>
+      <tr><td>清雍正年间／嘉庆元年（1796）</td><td>重建</td><td>条石三块板梁单孔平桥，长 5 米、宽 1.6 米</td></tr>
+      <tr><td><b>1993 年</b></td><td><b>乘马坡桥</b></td><td>改建干将路时重建，以正对<b>乘马坡巷</b>改今名；单孔钢筋混凝土拱桥，长 8 米、宽 12 米、跨径 6 米，花岗石桥栏</td></tr>
+    </table>
+    <p><b>名字逻辑：</b>青龙 → 青云 → 状元，一路都是盼科举高中榜首。</p>
+    <!-- 图位 P08 / P09 · 已填：状元桥.jpg + IMG_7041.JPG（左右并列古今对照） -->
+    <div class="fig" style="margin:18px 0">
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1 1 0;min-width:270px;text-align:center">
+          <img src="images/P08.jpg" alt="干将路综合改造前的状元桥旧影" style="width:100%;border:1px solid #e4ddcc;border-radius:10px;display:block">
+          <div style="margin-top:7px;font-size:14px;color:#8f2b22;font-weight:700">改造前 · 状元桥</div>
+        </div>
+        <div style="flex:1 1 0;min-width:270px;text-align:center">
+          <img src="images/P09.jpg" alt="1993 年重建后今名乘马坡桥的桥体现状" style="width:100%;border:1px solid #e4ddcc;border-radius:10px;display:block">
+          <div style="margin-top:7px;font-size:14px;color:#8f2b22;font-weight:700">改造后 · 今乘马坡桥</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:14px;color:#8a8274;line-height:1.7;text-align:center">图：左为干将路综合改造前的状元桥旧影；右为 1993 年重建后、今名乘马坡桥的桥体现状</div>
+    </div>
+    <div class="tip"><b>年份别混说：</b>《苏州老桥记》记的是「<b>1993 年</b>改建干将路时该桥重建」——1993 是施工期中的那一年；<b>干将路综合改造工程本身</b>则是 1992 年 10 月动工、1994 年 9 月 28 日通车。讲工程说「92 动工、94 通车」，讲桥说「93 年重建」，两句不冲突，别把工程讲成「1993 年修的路」。</div>
+
+    <h4>桥背后的吴县文庙</h4>
+    <ul>
+      <li>吴县文庙（县学）旧址在今<b>通和新村、古吴路、乘马坡直巷、水潭巷</b>之间，前门通和坊、后门古吴路；<b>今已无遗迹</b>。</li>
+      <li>明<b>宣德七年（1432）</b>，巡抚<b>周忱</b>与苏州知府<b>况钟</b>主持移建至昇平桥东一带（志书口径，<b>建议再核《吴县志》</b>）。</li>
+      <li>所以这座桥当年是<b>县学门前的「状元桥」</b>——考生进场从桥上过，讨的就是这个口彩。</li>
+    </ul>
+
+    <h4>顺带一人：吴荫培</h4>
+    <p><b>乘马坡巷 11 号</b>为其宅第。光绪十六年（1890）<b>一甲三名探花</b>，官至贵州镇远知府；清末自费赴日考察，归国上疏办女子师范、幼稚园；后总纂《吴县志》。</p>
+
+    <div class="tip"><b>口径提醒（重要）：</b>方志原文只写「1993 年改建干将路时该桥重建，并以正对乘马坡直巷而改现名」，<b>没有「东移」二字</b>。现场可以说「干将路拓宽时桥位随路调整，今天正对人才市场」，<b>但不要说成「方志记载东移」</b>。</div>
+    <div class="egg"><b class="t">过场玩笑（收这一段用）</b>：桥南是<b>人才市场</b>，桥北是<b>牙雕馆</b>——「状元」与「人才」，一个古代口彩、一个当代现实。<b>中午十一点，我们从『考状元』走到『找工作』。</b></div>
+
+    <p class="src"><b>信源</b>：苏州市地方志办公室《苏州老桥记》（四次改名、尺寸、1993 重建）；苏大吴文化网站与地方文史文章（吴县文庙位置、宣德七年移建——<b>建议核《吴县志》</b>）；<b>苏州市住建局《苏州城建大事记》</b>（1994-09-28 通车、建国以来苏州最大城市建设工程、建设部金杯奖）、<b>苏州市政协第 179 号提案答复</b>（7.03 公里、两路夹一河）、<b>苏州市地方志办《影像苏州》</b>（1992 动工、1994 竣工）；<b>苏州吴文化地名研究所／苏州地名网《吴文化地名·干将路》</b>（1982 合称、1992-10 拓宽、铁瓶巷／镇抚司前／通和坊、新学前＝长洲县学 1541 迁建、「历史地名消亡最大的一次城市改造」）；<b>苏州市教育局官微《回望·苏州古代教育的发展》</b>（三学宫、雍正二年分元和县改称长元县学）与<b>苏州市平江实验学校／姑苏教育官微</b>（大成殿在干将东路、1998 市文保）；吴荫培见《吴县志》与地方文史。<b>「吴县学前」为用户口述旧称，建议现场核老地图与路牌。</b></p>
+  </article>
+
+  <!-- S6 -->
+  <article class="spot" id="s6" data-anchor>
+    <span class="s-tag" style="background:var(--gold)">本线 · 陆 · 60 分钟</span>
+    <h3>苏州祥韵牙雕艺术馆 · 刻一块自己的方牌</h3>
+    <div class="en">清代吴宅 × 苏作牙雕 × 展陈：猛犸牙的转身 × 手作：牛骨牌 · 电动刻刀</div>
+    <!-- 图位 P10 · 已填：IMG_20261106_142603.jpg -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P10.jpg" alt="苏州祥韵牙雕艺术馆大门" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：苏州祥韵牙雕艺术馆大门</div>
+    </div>
+
+    <div class="say"><span class="role">讲师口语稿（进馆前）</span>
+      <p>「最后一站，看一门手艺。<b>先说一件事：象牙，现在不能雕了。</b>2017 年年底，国家禁止象牙买卖，苏州唯一一家有「两证」的象牙加工、销售单位，<b>把自己的车间关了，改成了一间免费开放的艺术馆</b>。」</p>
+      <p>「那手艺怎么办？他们换了材料——<b>用一万年前就灭绝的猛犸象牙，接着雕</b>。所以今天你们看到的每一件东西，背后是一个问题：<b>一门手艺的原料被禁了，这门手艺该不该结束？</b>」</p></div>
+
+    <h4>场馆</h4>
+    <table>
+      <tr><th>项</th><th>内容</th></tr>
+      <tr><td><b>位置</b></td><td>干将西路 <b>227 号</b>；馆址原为<b>清代建筑「吴宅」</b>（控制保护建筑）</td></tr>
+      <tr><td><b>创办人</b></td><td><b>丁晓芳</b>（苏州牙雕非遗技艺代表性传承人）</td></tr>
+      <tr><td><b>身份</b></td><td><b>江苏省非物质文化遗产保护单位</b>、苏州市科普教育基地、苏州市未成年人社会实践体验基地；<b>苏州地区目前唯一一家</b>牙雕技艺类非遗传承单位</td></tr>
+      <tr><td><b>家底</b></td><td>馆藏牙雕精品数千件，以猛犸象牙雕刻为主；各级工艺美术大师 <b>15 名</b>、各级代表性非遗传承人 <b>5 名</b></td></tr>
+    </table>
+
+    <h4>讲解段（15 分钟）</h4>
+    <div class="quote" style="font-size:.98rem">苏州牙雕历史悠久，唐宋时期初具规模，并形成一定风格。牙雕工艺与其他雕刻工艺不断融合渗透，并吸收了其他工艺中的造型图案、技法，再加上许多其他门类的雕刻家们也直接参与牙雕工艺，为苏州牙雕工艺的新发展提供了不可忽视的因素。<br><br>
+    苏州牙雕独树一帜，总体风格典雅醇厚，艺人善用「隐起」手法，细节处理精致，给人「精细雅洁」的适静之感，文韵优胜。苏作牙雕刀法有浅浮雕、阴刻、圆雕、高浮雕等。运刀简洁，追求意境，具有很高的审美格调。和苏州其它艺种一样，苏州牙雕吸收了吴门画派精华，布局与皴法具工笔效果，注意留白，在雅致之风中透出「古雅、野逸、秀丽」之意，实为难能可贵。<small>—— 馆方文稿，可直接作讲稿底本</small></div>
+
+    <div class="story"><b class="t">一次转身（2017）</b>
+      <p>苏州祥韵牙雕，是苏派牙雕代表性品牌，省级非遗保护单位，也曾是苏州大市范围内唯一一家经国家林业局、国家工商行政管理局批准的<b>《象牙指定加工场所》《象牙制品指定销售场所》两证齐全</b>的专业单位，是苏州里程碑式的第一家。</p>
+      <p><b>二〇一七年年底</b>，为执行国务院文件精神，不再制作销售象牙制品，成立了<b>祥韵牙雕艺术馆</b>，馆内珍藏牙雕艺术品向广大市民<b>免费开放</b>。为使牙雕这门传统技艺得以传承，现在祥韵用<b>猛犸象牙</b>来创作，继续坚守牙雕事业。</p></div>
+
+    <h4>三个讲点</h4>
+    <ul>
+      <li><b>材料伦理：</b>为什么是猛犸象牙——灭绝于约一万年前，属化石、可合法流通，<b>不涉及猎杀活象</b>。这是「手艺活下去」与「生态保护」的交汇点。</li>
+      <li><b>苏作之「雅」：</b>牙雕不是炫技，是「运刀简洁、注意留白」；与吴门画派同一套审美。可与站①的木雕长卷对照：<b>一个是十二米的宏大叙事，一个是方寸之间的精雅</b>——同一天看两种「苏州的刀」。</li>
+      <li><b>「隐起」：</b>浅浮雕的一种，靠起位高低做出层次，<b>光一斜，画面就活了</b>——让学员侧着光看，一看就懂。</li>
+    </ul>
+
+    <h4>手作体验 · 45 分钟：刻一块属于自己的牛骨方牌</h4>
+
+    <div class="tip"><b>一句话说清楚 · 别讲混：</b>展柜里那些作品用的是<b>猛犸象牙</b>；今天学员手上刻的是<b>牛骨牌</b>——<b>不是猛犸牙牌，更不是象牙</b>。工具也不是传统手工刻刀，而是<b>电动刻刀</b>（像牙医用的那种小电钻）。<b>展陈材料 ≠ 手作材料</b>，讲的时候分开说。</div>
+
+    <table>
+      <tr><th>项</th><th>安排</th></tr>
+      <tr><td><b>做什么</b></td><td><b>在牛骨方牌上刻字，也可以刻自己喜欢的图案</b>——一个字、一个名字、一句吉语，或一朵玉兰、一座桥、一座塔</td></tr>
+      <tr><td><b>时长</b></td><td>45 分钟为基础；兴致高可延到 60 分钟（整线约 3 小时 15 分）</td></tr>
+      <tr><td><b>场地</b></td><td>馆内手作区（需与馆方一并预约，确认可容纳人数）</td></tr>
+      <tr><td><b>材料</b></td><td><b>牛骨牌</b>——不是猛犸象牙牙牌，也不是象牙。尺寸、每人份数待馆方确认</td></tr>
+      <tr><td><b>工具</b></td><td><b>电动刻刀</b>（笔状、机头带转速，类似牙科电钻），<b>不是传统手工刻刀</b></td></tr>
+      <tr><td><b>为什么用电动</b></td><td>手工刻刀难掌握，<b>用力不当既容易伤手也容易废件</b>；牛骨这类硬料，<b>没受过专业训练的一般人根本刻不动</b>。改用电动刻刀，靠机头转速走线、手上不用使劲，零基础也能在 45 分钟里出成品</td></tr>
+      <tr><td><b>带教</b></td><td>争取由馆内传承人或大师先<b>示范 5 分钟起手</b>：怎么握、怎么走线、怎么控制轻重，再让学员上手</td></tr>
+      <tr><td><b>带回家</b></td><td>每人带走自己刻的牛骨方牌（配袋装，便于携带）</td></tr>
+      <tr><td><b>安全</b></td><td>电动刻刀由馆方统一发放、开机前统一讲操作；<b>提醒学员手上不要使劲压</b>（用力不当最容易伤手／废件），按人数配指导人手；<b>低龄团能否参与由馆方定</b></td></tr>
+    </table>
+
+    <!-- 图位 P11 · 已填：image_1794038313011.jpg -->
+    <div class="fig" style="margin:18px 0;text-align:center">
+      <img src="images/P11.jpg" alt="祥韵牙雕艺术馆非遗工艺体验课现场" style="width:100%;max-width:1000px;border:1px solid #e4ddcc;border-radius:10px">
+      <div style="margin-top:8px;font-size:14px;color:#8a8274;line-height:1.7">图：祥韵牙雕艺术馆非遗工艺体验课现场</div>
+    </div>
+
+    <div class="say"><span class="role">为什么要刻字 · 这一段是本线的收口，务必讲到</span>
+      <p>「各位，你们回想一下，<b>今天看的每一样东西，都是刻出来的</b>：巷口那块砖雕《平江图》——刻的；衙门长廊那卷木雕《姑苏繁华图》——刻的；这个馆里这些牙雕——还是刻的。」</p>
+      <p>「<b>苏州是一座刻出来的城。</b>四大宋碑在文庙，碑刻博物馆就在隔壁街上。苏州人习惯把最重要的事刻在硬东西上——因为<b>纸会烂、绢会朽，刻下去的东西能活一千年</b>。」</p>
+      <p>「所以现在换你刻。<b>刻一个字，刻你自己想留住的东西。</b>八百年前那位郡守李寿朋，把整座城刻在石头上；你今天把一句话刻在方牌上——<b>大小不同，是同一件事。</b>」</p></div>
+
+    <div class="egg"><b class="t">动手时的三句闲话（边刻边说，不打断手上活）</b><br>
+    ① 手别急：<b>先轻轻走一道、看一眼、再补一刀</b>——电动刻刀不用使劲，稳住手比用力要紧；苏作讲「运刀简洁」，不是不下刀，是不下废刀。<br>
+    ② 刻坏一处怎么办：<b>留在那儿</b>。老匠人管这叫「手工的记号」，流水线做出来的东西才没有错。<br>
+    ③ 刻完翻过来看背面：正面是你想留的，<b>背面是你练废的</b>——两面都是你。</div>
+
+    <h4>收尾话术</h4>
+    <div class="say"><span class="role">散团前 1 分钟</span>
+      <p>「今天上午，我们从<b>管人的衙门</b>，走到<b>管物的手艺</b>。一个管全省的刑罚，一个管一块石头上的纹路——看起来差得远，其实是同一件事：<b>苏州这座城，向来是把规矩和讲究，都做进日常里。</b>」</p>
+      <p>「<b>这块方牌不值钱，值钱的是你手上那四十五分钟。</b>」</p></div>
+
+    <p class="src"><b>信源</b>：苏州市旅游咨询中心、成长苏州（干将西路 227 号、清代吴宅、丁晓芳、省级非遗保护单位、15 位大师／5 位传承人）；馆方文稿（苏作牙雕风格、2017 年转身、两证）；国办文件（2016 年 12 月发布、2017 年 12 月 31 日前停止）——<b>停业时点以「2017 年年底」为口径，现场可问馆方准确表述</b>；手作项目、<b>牛骨牌材质与电动刻刀</b>为<b>用户口径（11-06 定项目、11-07 定材质与工具）</b>；牌尺寸、每人份数与低龄团安排待馆方确认。</p>
+  </article>
+</section>
+
+<!-- ================= 两个打卡点 ================= -->
+<section class="part" id="spots" data-anchor>
+  <div class="part-head"><span class="no">打卡</span><h2>两个文化打卡点 · 拍摄与传播</h2></div>
+  <p class="part-sub">这两处是本线的<span class="hl">传播抓手</span>：一木一石、一大一小，一个在起点衙门里、一个在出巷口的路边，正好一头一尾。招生文案、朋友圈、小红书都用这两张图。</p>
+
+  <div class="quote">「一城两图」——<b>进门先看木</b>，看清 1759 年苏州有多热闹；<b>出巷再看石</b>，看清 1229 年苏州在哪里。两处相隔不到 600 米，一个上午走完。<small>—— 繁华图告诉你「城多旺」，平江图告诉你「城没动」</small></div>
+
+  <table>
+    <tr><th>项</th><th>A · 木雕《姑苏繁华图》</th><th>B · 砖雕《平江图》</th></tr>
+    <tr><td><b>位置</b></td><td>按察使署内通道西侧长廊（<b>第一站</b>）</td><td>剪金桥巷北入口（<b>出巷口</b>，近干将西路）</td></tr>
+    <tr><td><b>年代</b></td><td>清 1759 年画，木雕为当代 1:1 复制</td><td>南宋 1229 年刻，今为砖雕复刻</td></tr>
+    <tr><td><b>体量</b></td><td>十二米余长卷</td><td>碑高 2.84 米、宽 1.46 米（正本）</td></tr>
+    <tr><td><b>最佳时段</b></td><td>上午室内，靠窗斜侧光，木纹层次出得来</td><td>上午室外顺光，碑面字口清楚</td></tr>
+    <tr><td><b>机位</b></td><td>退到廊尽头广角，人站边缘三分之一</td><td>退到干将西路一侧，人站碑侧</td></tr>
+    <tr><td><b>必拍动作</b></td><td>手指点画里的「江苏按察使司」</td><td>手指点图上的「剪金桥」三个字</td></tr>
+    <tr><td><b>一句话文案</b></td><td>「画里的衙门，就是我脚下这块地。」</td><td>「八百年前的地图上，就有我脚下这条巷子。」</td></tr>
+  </table>
+
+  <div class="tip"><b>传播建议：</b>两张图<b>拍同一只手</b>——进门拍「指画」，出巷拍「指图」，发朋友圈时两张并排，一句「同一只手，一张指清代的画，一张指南宋的图」，两处相隔不到 600 米。<b>这种对照比九宫格风景照有力得多。</b></div>
+
+  <div class="egg"><b class="t">给学员的「找一找」任务（行进中不占时间，边走边说）</b><br>
+  ① 木雕上找<b>衙门</b>：全卷唯一能与今天原址对上的省级官署；<br>
+  ② 砖雕上找<b>剪金桥</b>＋<b>桥下那条河</b>：图北半部偏西，西支家巷西口，桥名与河线两样都要找到；<br>
+  ③ 两张图上找<b>同一座塔</b>：北寺塔（报恩寺塔）在两张图上都标着，两次都画得比别的塔高——<b>苏州的天际线，八百年没换过主角</b>。</div>
+</section>
+
+<!-- ================= 名人录 ================= -->
+<section class="part" id="people" data-anchor>
+  <div class="part-head"><span class="no">名人录</span><h2>本线名人录 · 林则徐 / 王鏊 / 洪钧</h2></div>
+  <p class="part-sub">遴选口径：<b>第一梯队＝对外招牌</b>（招生文案、开场报人名）；<b>第二梯队＝对内增厚</b>（讲解加深、学员追问兜底）。<br>降级原则：<b>不论名气多大，凡「留下的东西已看不到」者，一律降入第二梯队，不作单元、不上对外名单。</b></p>
+
+  <div class="quote">本系列主角：<b>林则徐</b>。<small>—— 一条线一个招牌，招牌越少越响</small></div>
+
+  <h4>第一梯队 · 本线招牌</h4>
+  <table>
+    <tr><th>项</th><th>林则徐（1785—1850）</th></tr>
+    <tr><td><b>本线身份</b></td><td>江苏按察使（1823—1824）、江苏巡抚（1832—1836），前后在苏近七年</td></tr>
+    <tr><td><b>现场有物可指</b></td><td><b>江苏按察使署旧址本身</b>（省保）＋ 苏州林则徐纪念馆展陈（1117 ㎡）＋ 苏绣《林则徐》（姚建萍作）</td></tr>
+    <tr><td><b>一句话招牌</b></td><td><b>中国近代第一人，在苏州当过「省高院院长」。</b></td></tr>
+    <tr><td><b>为什么是他</b></td><td>①<b>绕不开</b>：就在本线起点，整座建筑就是他的办公地；②<b>叫得响</b>：虎门销烟，无人不知；③<b>记得住</b>：一个人名就撑得起一条线</td></tr>
+    <tr><td><b>讲点主线</b></td><td>苏州查禁烟贩 → 湖广禁烟 → 1839 虎门。<b>苏州是这条线的起点，不是他的过路站。</b></td></tr>
+    <tr><td><b>讲师必背</b></td><td>虎门销烟是<b>海水浸泡＋生石灰</b>，不是火烧；「烧烟」是俗称</td></tr>
+    <tr><td><b>易错提醒</b></td><td>别把「江苏巡抚」与「江苏按察使」混着说；巡抚衙门在<b>书院巷</b>，本线只到按察使署</td></tr>
+    <tr><td><b>对外文案可用</b></td><td>「跟着林则徐上班的地方，走一条苏州的官署街」／「林则徐在苏州的七年」</td></tr>
+  </table>
+
+  <h4>★ 林则徐详解 · 讲师备课底稿（本线核心名人）</h4>
+  <p class="part-sub">本块只供讲师备课，<b>不进学员材料、不进合作方版</b>。按「档案速览 → 核心故事 → 现场结合点 → 互动问答 → 储备冷知识 → 信源待核」六段编；标记沿用全册：✅ 硬证｜◐ 存异说／待复核｜○ 民间传说或纪念性称谓｜⚠️ 现场核。<b>凡 ◐ ○ 项，对外一律讲成「有一种说法」或干脆不讲。</b></p>
+
+  <h4>① 档案速览 · 一生年表（✅ 官方年表可核）</h4>
+  <table>
+    <tr><th>年</th><th>事</th><th>与本线的关系</th></tr>
+    <tr><td>1785</td><td>8 月 30 日生于福建侯官（今福州）左营司巷，家境清贫；父林宾日以教读为生</td><td>出身</td></tr>
+    <tr><td>1804／1811</td><td>20 岁中举；27 岁第三次会试，殿试二甲第四名、赐进士出身，入翰林院庶常馆</td><td>科举正途，无背景</td></tr>
+    <tr><td>1820—1822</td><td>江南道监察御史 → 浙江杭嘉湖道 → 署浙江盐运使 → 江南淮海道</td><td>治水、盐政的底子</td></tr>
+    <tr><td><b>1823</b></td><td><b>正月升江苏按察使</b>，驻苏州，时年 39 岁，就在本线起点这栋楼办公</td><td><b>本线第一现场</b></td></tr>
+    <tr><td>1824—1830</td><td>以按察使署布政使；八月母丧丁忧；服阕后历陕西按察使、江宁布政使、湖北布政使、河南布政使</td><td>两度丁忧，故「两任近七年」不是连续七年</td></tr>
+    <tr><td>1831／1832</td><td>1831 年七月调<b>江宁布政使</b>，赴任途中在河南刘家口购麦三万石赈灾，提出「倡捐、煮赈、资送、留养、收孩」等<b>十二项救荒措施</b>，旋改东河河道总督；<b>1832 年二月十八日调江苏巡抚、六月初八抵苏州</b>接任，至 <b>1836 年十月十一日</b>离任，共 <b>4 年 4 个月</b></td><td><b>本线第二现场在书院巷，不在本线</b>；两任之间的 1831 年他也在江苏（江宁）办赈</td></tr>
+    <tr><td>1833—1836</td><td>单衔上奏缓征灾赋；疏浚白茆河、刘河、徒阳运河，加筑宝山海塘；1835、1836 两度署两江总督，推行淮北票盐</td><td>与陶澍共事的四年</td></tr>
+    <tr><td>1837／1838</td><td>正月升湖广总督；1838 支持黄爵滋严禁主张，上《筹议严禁鸦片章程折》六条；九月起连续八次召见；<b>十一月受命钦差大臣</b>赴广东，节制广东水师</td><td>禁烟从地方经验升为国策</td></tr>
+    <tr><td><b>1839</b></td><td>正月抵广州；6 月 3 日—25 日虎门销烟，23 天销化 <b>2,376,254 斤</b>（约 1188 吨），收缴 19187 箱又 2119 袋；组织译西文书报，辑《四洲志》《华事夷言》</td><td>招牌事件；<b>「海水浸化」不是火烧</b></td></tr>
+    <tr><td>1840／1841</td><td>鸦片战争爆发；九月革职；1841 三月以四品卿衔赴浙江协办海防，五月被革去卿衔、遣戍伊犁；赴戍途中经京口（镇江）晤魏源，托以《四洲志》；旋因黄河祥符决口奉旨「效力赎罪」治河</td><td>《海国图志》的起点</td></tr>
+    <tr><td><b>1842—1845</b></td><td>1842 年 12 月 10 日抵伊犁惠远城（西行 122 天）；1844 捐资承修阿齐乌苏渠龙口；1845 奉旨勘垦南疆、东疆，10 月谕令回京以四五品京堂候补</td><td><b>新疆三年，详解见 ③</b></td></tr>
+    <tr><td>1845—1849</td><td>署陕甘总督 → 陕西巡抚 → 云贵总督，处理汉回纠纷、整顿云南矿政；1849 因病卸任归籍</td><td>最后一段封疆</td></tr>
+    <tr><td><b>1850</b></td><td>1 月 3 日（道光二十九年十一月廿一）长沙湘江舟中晤左宗棠；10 月奉旨赴广西，<b>11 月 22 日病逝于广东普宁</b>行馆，终年 66 岁；赠太子太傅，谥<b>文忠</b></td><td><b>湘江夜话，详解见 ④</b></td></tr>
+  </table>
+  <p class="src"><b>信源</b>：福州市林则徐纪念馆《林则徐大事年表》《林则徐生平简介》；福州市人民政府「林则徐」词条；苏州市地方志办公室《说古道今｜江苏巡抚林则徐》；鸦片战争博物馆《林则徐在虎门的 186 天》；方志南京《林则徐与南京》（1831 赈灾十二策、1832 到任情形）；苏州碑刻博物馆《博物知旅｜寻林则徐》（1832 六月—1836 十月十一日、4 年 4 个月）。<br><b>年表补充（三处可讲的小细节）</b>：1831 年江北赈灾时灾民传「<b>林公来，我生矣！</b>」；1832 年六月初八到苏州接任那天，「<b>列肆香烟相属，男妇观者填衢，欣欣然喜色相告曰：林公来矣！</b>」——两句都是百姓口吻，讲「他为什么在苏州有人望」比夸政绩好用。<b>⚠️ 讲师防错</b>：1823 与 1832 之间他两度丁忧、辗转数省，「在苏近七年」是<b>两任合计</b>，不能讲成连续驻苏七年。</p>
+
+  <h4>② 核心故事 · 从苏州到虎门（禁烟不是 1839 年才开始的）</h4>
+  <div class="story"><b class="t">第一段 · 1823 按察使任上：断案＋查烟，同一件事</b>
+    <p>初到苏州，江苏「积案如山」。他「寝食以之，昼夜勿辍」，四个月内把积压大案审结十之八九，民间称「<b>林青天</b>」；在臬署门前题联「<b>求通民情，愿闻己过</b>」。整顿时密访缉拿「<b>包揽妓船，开设烟馆，要结胥役，把持地方</b>」的棍徒——<b>注意：他把「开烟馆」与「把持地方」列在同一份整治清单里</b>，说明从一开始，禁烟在他眼里就是治安与吏治问题，不是单独的道德问题。</p>
+    <p>微服私访<b>南浩街</b>（南濠）后发现烟馆生意兴隆，他在奏折里写下那句最有画面感的观察：「<b>苏州之南濠……凡二三十年以前，某货约有万金交易者，今只剩得半之数。问其一半售于何货物，则一言以蔽之：鸦片而已矣。</b>」——<b>他不是先算白银外流，是先看见一条商业街的生意被鸦片吃掉了一半</b>。这是本线讲「他为什么早在虎门之前就发现危害」的最佳材料。</p>
+    <p>随后查捕烟贩、关闭烟馆、严惩勾结胥吏的地痞污吏、没收烟具、把守城门码头切断来路；<b>收缴的烟土集中到阊门外铁铃关前焚毁</b>。苏州市方志办与馆方把这一把火称为「<b>中国第一把销烟之火</b>」。当时用的是「<b>烟土拌桐油焚毁法</b>」，燃烧后的烟膏会渗进土里，仍可刨土复熬——<b>这个技术缺陷，正是十六年后虎门改法的伏笔</b>。</p></div>
+
+  <div class="story"><b class="t">第二段 · 1832—1836 巡抚任上：禁、戒两手，还要救荒</b>
+    <p><b>禁的一手</b>：把查禁吸食、贩卖、开馆写进章程，治官也治民。他给道光帝的奏折里有一句很硬的话：「开馆应拟绞罪，律例早有明条，而历年未闻绞过一人，办过一案，几使例同虚设，其为包庇可知。」</p>
+    <p><b>戒的一手</b>：1832 年十二月，延请青浦何氏医学世家<b>何其伟（字书田）</b>赴苏，恳请拟制戒烟方，成《<b>救迷良方</b>》（又称《戒烟断瘾方》），收十余方（◐ 苏州碑刻博物馆作 10 种，方数两说）；在苏州城内推广时还关照每个戒烟所<b>饭前给药</b>；经试用，以「<b>忌酸丸</b>」「<b>补正丸</b>」效果最好，「四物饮」「瓜汁饮」取材最便、利于穷苦烟民。林则徐有联赠何书田：「<b>读史有怀经世略，捡方常著活人书</b>」。后来他在原方基础上加味成 18 味，世称「<b>林十八方</b>」／林文忠公戒烟方；1838 年《筹议严禁鸦片章程折》把药方附进奏折、请颁行各省，广东任上又设戒烟局、延驻局医师、贫者免费配药。<b>一句话记住：他不止「禁」，还管「怎么戒」——这是中国禁毒史上最早把法律禁令与医疗救助配套的一次实践。</b></p>
+    <p><b>救荒与治水</b>：1833 年江南大水，苏松四府一州最重。他与两江总督陶澍会奏缓征两年遭道光帝申斥，仍<b>单衔上《江苏阴雨连绵田稻歉收情形片》</b>——<b>为什么要单衔</b>：按例请灾缓征须农历九月底前，他十一月察灾后已过期，而漕政全权属总督，为不连累陶澍才一个人署名破格上奏；道光帝密令陶澍追究，陶澍一面私下放风让他应变、一面复奏开脱并明确支持（人民网《督抚同心》），力陈「<b>多宽一分追呼，即多培一分元气</b>」，终获允准，疏稿一时「传钞，远迩为之纸贵」。办赈时致信苏州名士潘曾沂促其开仓、派诸生查户散赈以绕开胥吏克扣，并创「<b>担粥法</b>」挑粥担到人多处给食，自己「日食粥一盂」；1832 年又从陶澍手中接过<b>丰备义仓</b>规划，1835 年（道光十五年）在抚署北面建成，取「<b>以丰岁之有余，备荒年之不足</b>」之义，旧址今平江路石家角 4 号。水利上疏浚白茆河、刘河、徒阳运河，定议宝山海塘；还在巡抚署后园开试验田、雇老农试种双季稻，用结果说服百姓。</p></div>
+
+  <div class="story"><b class="t">第三段 · 1838—1839 湖广到虎门：把地方办法变成国家方案</b>
+    <p>1838 年鸿胪寺卿黄爵滋奏请重治吸食，道光帝交各省督抚议。林则徐力主严禁，提出<b>六条禁烟方案</b>并先在湖广实施，八月上奏留下那句名言：「<b>若犹泄泄视之，是使数十年后，中原几无可以御敌之兵，且无可以充饷之银。</b>」九月进京，连续八次召见；十一月受命钦差大臣。</p>
+    <p>1839 年正月抵广州，会同两广总督邓廷桢等令烟贩限期交烟；6 月 3 日至 25 日在虎门海滩<b>挖池、盐卤浸化、投生石灰、退潮入海</b>，23 天销化 2,376,254 斤。<b>改法的原因讲透，学员才会「哦」一声</b>：200 多万斤若照苏州那样拌桐油焚烧，烟膏渗土可复熬，且毒烟弥漫全城；所以改用池浸，务求「不留涓滴」。</p>
+    <p>同年组织翻译西方书报，辑《四洲志》《华事夷言》《滑达尔各国律例》，史学界称他「<b>开眼看世界的第一人</b>」。</p></div>
+
+  <div class="story"><b class="t">第四段 · 1840—1842 革职西行：一句诗，一次托付</b>
+    <p>1840 年九月革职；1841 年五月革去四品卿衔、遣戍伊犁。赴戍途中写下《荷戈纪程》与《赴戍登程口占示家人》：「<b>苟利国家生死以，岂因祸福避趋之。</b>」途经<b>京口（镇江）</b>与魏源相见，把《四洲志》手稿及在粤译得的外国资料交给他，嘱编一部让国人了解世界的书——魏源据此成《海国图志》，先 50 卷（1842／1843），后增 60 卷、100 卷，「<b>师夷长技以制夷</b>」即出此书。魏源当晚有《江口晤林少穆制府》诗「万感苍茫日，相逢一语无……」。</p>
+    <p>另有一层人脉：1839 年林则徐南下禁烟时，<b>龚自珍</b>作《送钦差大臣侯官林公序》，提醒英国可能动武、建议备器防海；<b>黄爵滋</b>是严禁派的奏议发起者；<b>邓廷桢</b>是广州禁烟的同僚。这几位与林则徐、魏源同属「经世致用」一圈人。<b>◐ 龚序具体建议条数各家归纳不一（有九条、若干条两说），现场只讲「写了赠序、提醒防备武力」，不报数字。</b></p></div>
+
+  <div class="tip"><b>⚠️ 讲师防错 · 三处最容易讲错</b>：①「中国第一把销烟之火」是<b>苏州市方志办与馆方的表述</b>，说的是<b>林则徐本人禁烟实践的起点</b>，不要讲成「中国历史上第一次销毁鸦片」——道光十八年（1838）陶澍在两江也大规模收缴销毁过烟土十五万余两。稳妥讲法：<b>「他的禁烟、销烟，早在 1823 年苏州任上就开始了，比虎门早十六年。」</b>②虎门是<b>海水浸化＋生石灰</b>，苏州那次才是<b>拌桐油焚烧</b>，两次方法不同，别串。③江苏巡抚衙门在<b>书院巷</b>，本线只到<b>道前街 170 号按察使署</b>；两任官职、两处衙门，别混着说。</div>
+
+  <h4>③ 新疆专题 · 风土／民生／政治治理／军事守备（1842—1845）</h4>
+  <div class="tip"><b>⚠️ 讲师防错（本块第一句话就必须说对）</b>：林则徐在新疆<b>不是「为官」，是遣戍的罪臣</b>。伊犁州政府的表述很直白：「<b>他没有任何头衔，也没有上奏之权</b>」，所有事项都由伊犁将军布彦泰转奏。但他被礼遇并委以实务——进伊犁地界前 100 多公里的四台，布彦泰与参赞庆昌已派人来迎；抵惠远后安排他「<b>掌粮饷处事</b>」，还准他借阅每月一期的邸抄了解国事。所以现场讲法是：<b>「一个没有官衔的人，干了三年最实的活」</b>，不要讲成「林则徐调任新疆做官」。</div>
+
+  <h4>③-1 因地制宜的民生举措（本块的主干，按时间排）</h4>
+  <table>
+    <tr><th>时间</th><th>事</th><th>讲点</th></tr>
+    <tr><td>1842</td><td>12 月 10 日（道光二十二年十一月初九）抵伊犁惠远城，西行 122 天；途中成《荷戈纪程》</td><td>年近六旬、多病，仍一路记地理民情</td></tr>
+    <tr><td>1843</td><td>协助布彦泰在三棵树、红柳湾、阿勒卜斯垦田 <b>19 万亩</b>，安置民户 1000 余户</td><td>国库因战后赔款空虚，屯田是为驻军粮饷</td></tr>
+    <tr><td><b>1844</b></td><td>主动<b>捐资认修</b>惠远城东阿齐乌苏废地大渠最艰险的「<b>龙口</b>」段：自备斧资、督率民夫，用工 <b>10 万余</b>、历时 <b>4 个多月</b>，北岸凿石坎、南岸建坝钉桩抛石，筑成「长六里有奇、宽三丈至三丈七八尺、深五六尺至丈余」的渠首</td><td><b>把江苏治水的经验搬到天山脚下</b>；大渠全长 200 多公里，清代新疆最长灌渠，后称皇渠／湟渠，今人民渠</td></tr>
+    <tr><td>1844—1845</td><td>渠成后阿齐乌苏一带得灌溉、大量安置民户；民间感念，称这条渠为「<b>林公渠</b>」</td><td>○ <b>民间纪念性称谓，不是正式命名</b>；灌溉面积各来源有 10 万亩／10 余万亩／20 余万亩三说，<b>◐ 只讲「十万亩以上」</b></td></tr>
+    <tr><td><b>1845-01-24</b></td><td>离惠远城，会同喀喇沙尔办事大臣<b>全庆</b>西行，先后勘库车、乌什、阿克苏、和阗、叶尔羌、喀什噶尔、喀喇沙尔七城，经英吉沙<b>遍历南疆八城</b></td><td>《清史稿》：「凡历两年，<b>得田六十余万亩</b>」；他自称「西域遍行三万里」</td></tr>
+    <tr><td>1845-09</td><td>吐鲁番所属托克逊<b>伊拉里克</b>勘地 11 万亩；订《经久章程》，<b>大力推广坎儿井</b></td><td>日记原文见下；天山网记此后吐鲁番、鄯善、托克逊新挖坎儿井 300 多道，「遂变赤地为沃壤」</td></tr>
+    <tr><td>1845-10</td><td>哈密以东<b>塔尔纳沁</b>勘地 7000 余亩；接受军民控状，迫使哈密回王<b>伯锡尔</b>退出所霸田地万余亩，收为国有、招民耕种</td><td><b>一个无官衔的人替百姓把田要回来</b>，是本块最有故事张力的一段</td></tr>
+    <tr><td>1845-10/12</td><td>10 月 28 日谕令回京、加恩以四五品京堂候补；12 月 4 日结束勘垦，自哈密入关；离疆诗句「<b>格登山色伊江水，回首依依勒马看</b>」</td><td>收尾回扣「他把新疆当成了自己没做完的事」</td></tr>
+  </table>
+  <div class="story"><b class="t">原话最值钱 · 坎儿井那一页日记</b>
+    <p>1845 年 2 月 25 日第一次过吐鲁番，《乙巳日记》写：「<b>见沿途多土坑，询其名，曰『卡井』，能引水横流者，由南而北，渐引渐高，水从土中穿穴而行，诚不可思议之事。此处田土膏腴，岁产木棉无算，皆卡井水利为之也。</b>」——<b>他不摆钦差架子，看见土坑先问当地人叫什么，再弄明白原理，然后推广</b>。这就是「因地制宜」四个字最具体的样子。民间把坎儿井称「<b>林公井</b>」；他还见吐鲁番产棉质好，推广内地纺车与织布技术，后有「<b>林公车</b>」「<b>林公林</b>」之说。<b>○ 以上三个「林公」都是百姓感念的称呼，不是官府定名，讲时要带「当地人把它叫作……」。</b></p></div>
+  <div class="tip"><b>方法提炼（讲给学员的一句话）</b>：勘地必<b>勘水与勘地并举</b>；垦地<b>合理分给各族农民</b>、减轻赋税；提出「<b>改屯兵为操防</b>」，让屯田的兵腾出来专责武备；在叶尔羌要求「坝工倍须坚固，挑工更要宽深」，在喀什噶尔指出「水性浑浊，日久不免停淤」须岁修。<b>不是照搬江南，是先看水、看土、看人，再定办法</b>——与站④「河街并行」、站③「第一直河」呼应：这条线从头到尾都在讲「水决定一座城怎么活」。</div>
+  <p class="src"><b>信源</b>：伊犁哈萨克自治州人民政府《格登山色伊江水——纪念林则徐遣戍新疆 180 周年》（引《清史稿》；勘地亩数、伯锡尔案、回京谕令）；福州市林则徐纪念馆《遣戍伊犁倾情筹边》（布彦泰迎候、掌粮饷处、龙口工程尺寸、林公渠／井／车、纺车）；天山网《重走林公路》（1843 垦田 19 万亩、渠长 200 多公里、坎儿井 300 多道、日记原文）；中国新疆网《林则徐勘地兴水造福新疆》（西行 122 天、《经久章程》、叶尔羌／喀什噶尔渠工）；福州市人民政府「林则徐」词条（行程三万里）；◐ 伊拉里克「用旧毡铺垫沙石渠底防渗漏」见转述文章，待核原日记。</p>
+
+  <h4>③-2 风土人情 · 《回疆竹枝词》里的清代南疆</h4>
+  <p>勘垦之余，他把一路所见写成《<b>回疆竹枝词</b>》，用大量<b>维吾尔语音译</b>入诗，记生产生活、饮食、集市、民居、历法、婚丧与民生疾苦；《<b>荷戈纪程</b>》《<b>乙巳日记</b>》则是逐日地理与人文记录。这三份是一手的「清代新疆现场笔记」，也是本专题最值得讲的一手材料。</p>
+  <table>
+    <tr><th>所记</th><th>竹枝词原句／日记摘句</th><th>讲法</th></tr>
+    <tr><td>馕</td><td>「桑椹才肥杏又黄，甜瓜沙枣亦糇粮。村村绝少炊烟起，<b>冷饼盈怀唤作馕</b>」</td><td>不只是风物，写的是穷苦人家的日常；他在奏折里也报「沿途未见炊烟，仅以冷饼两三枚便度一日」</td></tr>
+    <tr><td>抓饭</td><td>「豚彘由来不入筵，割牲须见血毛鲜。<b>稻粱蔬果成抓饭</b>，和入羊脂味总膻」</td><td>记饮食禁忌与主食，纯陈述、不评价</td></tr>
+    <tr><td>巴扎</td><td>「亢牛娄鬼四星期，<b>城市喧阗八栅时</b>」；日记「凡回子有贸易处，皆谓之巴咱尔，亦作八栅，其七日一期者，如关内之墟集」</td><td>「八栅」即今「巴扎」，七日一集；顺带可见他以内地墟集作比的理解方式</td></tr>
+    <tr><td>兰干</td><td>「荒程迢递阻沙滩……却赖回官安<b>亮噶</b>，华人错唤作阑干」</td><td>「兰干」即驿站、腰店子；今天南疆许多地名还留着这个词，接得上站③的「地名学」</td></tr>
+    <tr><td>民居</td><td>「<b>厦屋虽成片瓦无</b>，两头榱角总平铺。天窗开处名通溜，穴洞偏工作壁橱」</td><td>平顶夯土房、厚墙、天窗、壁龛——<b>干旱少雨的气候怎么决定房子长相</b></td></tr>
+    <tr><td>涝坝</td><td>「村落齐开百子塘，泉清树密好寻凉」；日记记喀什噶尔百子堂「树密泉清，乃回人乘凉处」</td><td>村村有蓄水池，与坎儿井同属一套水的生活</td></tr>
+    <tr><td>农作</td><td>「不解耘锄不粪田，一经撒种便由天。幸多旷土凭人择，<b>歇两年来种一年</b>」</td><td>轮歇耕作；他勘垦时坚持「勘水与勘地并举」，正是看见这些实情</td></tr>
+    <tr><td>婚俗</td><td>「宗亲多半结丝萝，数尺红丝发后拖。<b>新帕盖头扶马上</b>，巴郎今夕捉央哥」</td><td>诗中自注「巴郎」「央哥」等音译，是清代汉语记录维吾尔语词的实例</td></tr>
+  </table>
+  <div class="egg"><b class="t">版本考据（讲师知悉即可，不必讲）</b>：《回疆竹枝词》<b>光绪福州本宅刊《云左山房诗钞》卷七收 24 首</b>；2002 年海峡文艺出版社《林则徐全集》第六册据邱远猷藏钞本<b>收 30 首</b>，多出 6 首，且旧 24 首中 10 首字句有异（苏州图书馆收录《西域研究》周轩《林则徐〈回疆竹枝词三十首〉新解》）。所以「三十首」与「二十四首」都对，<b>看的是哪个版本</b>；现场只说「一组竹枝词」，不报首数。</div>
+  <p class="src"><b>信源</b>：伊犁州政府（日记、信札、《回疆竹枝词》记维吾尔族生产生活、饮食禁忌、婚丧嫁娶与音译词）；苏州图书馆收录《西域研究》周轩《〈回疆竹枝词三十首〉新解》上、下（原句、自注、版本异文、民生奏折）；中国民族文化资源网《林则徐〈回疆竹枝词〉中的维吾尔族宗教习俗》；天山网《重走林公路》（《荷戈纪程》《乙巳日记》四次过吐鲁番的日期）。<b>讲宗教与习俗一律用「林则徐记录了……」的纯陈述句，不作评价、不引申。</b></p>
+
+  <h4>③-3 政治治理 · 他踏进的是一套什么制度</h4>
+  <table>
+    <tr><th>层</th><th>制度</th><th>与本专题的关系</th></tr>
+    <tr><td>总纲</td><td><b>军府制</b>：乾隆二十七年（1762）设「总统伊犁等处将军」（伊犁将军），驻<b>惠远城</b>，统辖天山南北军政；下设都统、参赞大臣、办事大臣、领队大臣分驻各城</td><td>林则徐的上司布彦泰就是伊犁将军；一切勘垦奏报都经他转奏</td></tr>
+    <tr><td>南疆</td><td><b>伯克制</b>：沿用当地官名（阿奇木伯克、伊什罕伯克、明伯克、玉子伯克等），但<b>废除世袭</b>，纳入流官体系</td><td>竹枝词里「阿奇木」「明伯克」都是实职称呼；伯锡尔案、伯克追比钱文都出在这套制度下</td></tr>
+    <tr><td>哈密等</td><td><b>扎萨克制</b>：哈密、吐鲁番维吾尔上层及蒙古、哈萨克诸部封王赐爵</td><td>哈密回王伯锡尔即此制下的郡王，故能霸占田地、索取地租</td></tr>
+    <tr><td>东路</td><td><b>郡县制</b>：乌鲁木齐、巴里坤、古城等内地移民聚居区按州县治理</td><td>与南疆「因俗而治」并存，一疆三制</td></tr>
+    <tr><td>后续</td><td>1884 年新疆<b>建省</b>，省会迪化（今乌鲁木齐）；裁参赞、办事大臣，废伯克制、削弱扎萨克权限，实现与内地行政制度一体化</td><td>左宗棠力主、刘锦棠承办；<b>与 ④ 的收复线收口</b></td></tr>
+  </table>
+  <p><b>讲法</b>：不要一上来背制度名。先讲伯锡尔那个案子——「一个没有官衔的罪臣，路上被一百多军民拦车递状，他查档、会同全庆与哈密帮办大臣传讯郡王，最后把一万多亩地收回来招民耕种」——学员自然就懂「王权、伯克、民田」是怎么回事，再补一句「清朝在新疆不是一套制度管到底，是军府之下三套办法并行」。</p>
+  <p class="src"><b>信源</b>：《学习时报》《清朝的治疆政策与成效》（1762 军府制、伯克／扎萨克／郡县三制、1884 建省）；陕西省图书馆地方志资料《政治军事与城镇兴衰的关系》；新疆档案信息网《历代屯垦戍边陲》；中新社「东西问」买玉华访谈（历代中央政权对新疆治理的连续性）；伊犁州政府（伯锡尔案）。<b>伯锡尔案细节（拦车递状、退田万余亩、联名告示禁「勒租索费」）◐ 部分见转述文章，硬证部分以伊犁州政府口径为准。</b></p>
+
+  <h4>③-4 军事守备 · 为什么「屯田」本身就是边防</h4>
+  <table>
+    <tr><th>项</th><th>内容</th></tr>
+    <tr><td>驻防</td><td>以伊犁为全疆军事重心，<b>伊犁九城</b>（惠远、宁远、惠宁、熙春、绥定、广仁、瞻德、拱辰、塔勒奇）皆为驻兵军城；伊犁驻军约 <b>14040 人</b>，全疆南北各城镇共约 <b>38700 余人</b>，其中北疆 31940 人，占约五分之四</td></tr>
+    <tr><td>卡伦</td><td>以伊犁为中心辐射全疆设置<b>卡伦</b>（哨所），并对喀什噶尔、塔尔巴哈台实行<b>换防</b>；每年秋季由伊犁将军、塔尔巴哈台参赞大臣分派领队大臣带兵分路巡查边界</td></tr>
+    <tr><td>台站</td><td>军台、营塘、驿站构成交通与军需线：乾隆朝新疆设军台 <b>167 处</b>、营塘 <b>63 处</b>、驿站 <b>39 处</b>，联络线 <b>15700 余里</b>；竹枝词「兰干」即其中民间旅舍</td></tr>
+    <tr><td>屯垦</td><td>清代屯田分<b>兵屯、民屯、回屯、旗屯、犯屯（遣屯）</b>五类，乾隆、嘉庆间规模远迈汉唐；道光朝因林则徐勘垦推向高潮</td></tr>
+    <tr><td>他的主张</td><td>掌粮饷处期间得以遍阅屯田档案，判断战后国库空虚、兵饷日绌，<b>大兴屯田为当务之急</b>；勘垦时明确「<b>充实武备力量，防止内乱外患</b>」，提出<b>改屯兵为操防</b>（屯田兵专责操练防守）；福州市馆年表记其「建议改屯兵为操防，防御沙俄侵略」</td></tr>
+  </table>
+  <div class="tip"><b>讲法</b>：把「修渠」讲成边防工程——<b>渠修通，粮就够；粮够，兵才驻得住；兵驻得住，卡伦和台站才连得起来</b>。这条因果链一讲，学员就明白他一个「罪臣」为什么能影响二十多年后的西北大局。<b>◐ 「终为中国患者，其俄罗斯乎」出自后世传记转述，不是当晚原始记录，讲时标「相传他说过」，不作硬证。</b></div>
+  <p class="src"><b>信源</b>：陕西省图书馆地方志资料（伊犁九城、驻军数、军台营塘驿站数、三路布防）；新疆档案信息网（屯田五分类、伊犁将军下设职官）；伊犁州政府（充实武备、改屯兵为操防、《清史稿》得田数）；天山网（掌粮饷处、战后赔款与兵饷短绌）；福州市林则徐纪念馆大事年表（1845 改屯兵为操防、防御沙俄）。</p>
+
+  <h4>④ 人物关系网与湘江夜话 · 一颗种子，二十五年</h4>
+  <table>
+    <tr><th>人</th><th>与林则徐的关系</th><th>状态</th></tr>
+    <tr><td><b>陶澍</b></td><td>两江总督（1830—1839），驻江宁，与在苏州的林则徐共事四年多。两人在<b>漕粮海运、淮北票盐、水利、赈灾、禁烟</b>五事上同办：1832 年六月会同林则徐、苏松镇总兵关天培将英船「阿美士德号」（胡夏米商船）逐出江苏洋面；1833 年江南大水会奏缓征；1838 年七月陶澍上《筹议严禁鸦片章程折子》力主严禁、提章程八条，十月在江苏、扬州、苏州、南京及上海东关等地收缴烟土十五万多两全部销毁，被称「最早的大规模禁烟销烟行动」；林则徐称陶澍「<b>疆臣领袖</b>」。1833 年越权上奏后陶澍力保，遗折荐「<b>林则徐才长心细，识力十倍于臣</b>」；陶澍 1839 年病逝于任上，林挽以「<b>大度领江淮，宠辱胥忘，美谥终凭公论定；前型重山斗，步趋靡及，遗章惭负替人期</b>」</td><td>✅ 光明日报／福州市馆／人民网</td></tr>
+    <tr><td>胡林翼</td><td>曾在林则徐属下任职，与左宗棠交密；1848 年向时任云贵总督的林则徐推荐左宗棠，是湘江夜话的牵线人</td><td>◐ 见传记与书信转述</td></tr>
+    <tr><td>龚自珍／魏源／黄爵滋</td><td>经世致用一圈人：龚赠序、魏受托编《海国图志》、黄首发严禁奏议；林则徐在粤组织译书，辑《四洲志》</td><td>✅ 人民日报／新华网江苏／福州市馆</td></tr>
+    <tr><td>布彦泰／全庆</td><td>伊犁将军、喀喇沙尔办事大臣，新疆三年的共事者：一个礼遇并转奏，一个与他并辔勘遍南疆八城</td><td>✅ 伊犁州政府／福州市馆</td></tr>
+    <tr><td><b>左宗棠</b></td><td>1832 年中举，三试不第，1850 年时仍是<b>在籍举人、无官身</b>，居湘阴柳庄；与陶澍家有姻亲之谊、曾在陶家坐馆，早年即留心舆地、农政、边防</td><td>✅ 官方词条；◐ 陶左相识细节（1836 醴陵楹联）见笔记</td></tr>
+    <tr><td><b>沈葆桢</b></td><td><b>林则徐外甥兼女婿</b>。1866 年左宗棠筹办福建船政时被调往西北收复新疆，<b>奏荐沈葆桢接任福建船政大臣</b>；沈把马尾建成远东最大造船基地，船政学堂培养出严复等第一批近代造船与海军人才。<b>湘江夜话的那条人脉，一半落在西北、一半落在东南。</b></td><td>✅ 福建省人民政府门户网站《福建船政：海军摇篮 潮涌马江》／福州新闻网</td></tr>
+    <tr><td>邓廷桢／关天培</td><td>两广总督、广东水师提督，虎门销烟与粤防同僚；关天培 1832 年已在江苏与陶、林共事</td><td>✅ 福州市馆／光明日报</td></tr>
+  </table>
+  <div class="story"><b class="t">湘江夜话 · 一生只见一面（1850 年 1 月 3 日夜）</b>
+    <p><b>✅ 硬证部分</b>：道光二十九年十一月廿一（公历 1850 年 1 月 3 日）夜，林则徐自云贵总督任上告病归闽，船泊长沙岳麓山下湘江边，<b>主动遣人至湘阴柳庄请左宗棠来舟中相见</b>——<b>不是「偶然相遇」，是专程相邀</b>。时林 65 岁，左 37 岁、布衣。左宗棠后来追忆那一夜：「<b>是晚乱流而西，维舟岳麓山下，同贤昆季侍公饮，抗谭今昔。江风吹浪，柁楼竟夕有声，与船窗人语互相响答。曙鼓欲严，始各别去。</b>」晚年为《林文忠公政书》作序仍写「<b>犹仿佛湘江夜话时也</b>」；《胡文忠公遗集》记林则徐见左「<b>一见倾倒，诧为绝世奇才</b>」。这是两人<b>唯一一次见面</b>。</p>
+    <p><b>✅ 谈了什么，有左宗棠自己的文字为证</b>：话题涉吏治、军政、人物、云南事务与「<b>西域时务</b>」。二十多年后他在《答刘毅斋书》里追述：「<b>文忠言西域屯政不修，地利未尽，以致沃饶之区，不能富强</b>」，并记林则徐自言曾在伊拉里克及各城办屯务、大兴水利，「功未告蒇……颇以未竟其事为憾」；《答张朗斋书》记「<b>南八城如一律照苏松兴修水利，广种稻田，美利不减东南</b>」；后来经略西北，他还在《与刘克庵书》里说要「考其遗法」照凿坎井。<b>传下去的不是一份作战计划，是一套「修渠—屯田—实边」的治理思路，和一个「这事没做完」的心结。</b></p>
+    <p><b>◐ 后世增饰，讲时必须带「相传／有一种说法」</b>：把在新疆整理的<b>地图资料全部交付</b>左宗棠、「<b>西定新疆，舍君莫属</b>」这句原话、「<b>终为中国患者，其俄罗斯乎</b>」、左宗棠登船<b>落水更衣</b>、遗折力荐左宗棠——主要出自晚清笔记《清稗类钞》、林氏后人回忆与后世年谱传记，<b>当晚没有谈话记录</b>，左宗棠留下的多是多年后的追忆。<b>用户口径里「把收复新疆的重要信息和方法交给左宗棠」可以讲，但要落在「经验与方向的托付」上，不要讲成「交办了收复新疆的军事方案」。</b></p></div>
+  <div class="story"><b class="t">二十五年后 · 种子怎么落地</b>
+    <p>1850 年 11 月 22 日，湘江夜话后十个多月，林则徐奉旨赴广西途中病逝于广东普宁。1875 年「海防／塞防之争」中，左宗棠上《复陈海防塞防及关外剿抚粮运情形折》，主张「<b>东则海防，西则塞防，二者并重</b>」、力言「重新疆者，所以保蒙古；保蒙古者，所以卫京师」，清廷纳其议，五月命他为<b>钦差大臣、督办新疆军务</b>——距湘江夜话 <b>25 年</b>。1876 年定「先北后南、缓进急战」进疆，1878 年初光复和田、逐出阿古柏势力（<b>28 年</b>）；1880 年近七旬移营哈密、抬棺出关备伊犁；1881 年《中俄伊犁条约》改订，霍尔果斯河以东伊犁辖区收回；<b>1884 年 11 月新疆建省</b>，省会迪化（<b>34 年</b>）。西征途中他还命将士沿路植柳，时称「左公柳」，杨昌濬诗「大将筹边尚未还，湖湘子弟满天山。新栽杨柳三千里，引得春风度玉关」。<b>西征后继续推广坎井、屯田、水利，正是林则徐当年那套办法。</b><br><b>另一处落地在东南</b>：光绪年间（◐ 一说 1883 年）左宗棠任两江总督，应南京士绅之请奏准朝廷，在长江路建<b>陶林二公祠</b>合祀陶澍与林则徐，并撰联「<b>三吴颂遗爱，鲸浪初平，治水行盐，如公皆不朽；卌载接音尘，鸿泥偶踏，湘间邗上，今我复重来</b>」；他在《已故督抚遗泽在民恳合建专祠春秋致祭折》里写陶、林「<b>和衷共济，实有古大臣风</b>」。<b>距湘江夜话三十余年，他把两位前辈并祀在一座祠里——这是「种子」最实在的一次落地。</b></p></div>
+  <p class="src"><b>信源</b>：光明日报《湘江夜晤 关塞春风——记林则徐与左宗棠的湘江之会》、光明日报《清官与改革者的历史脚印》（陶澍）；杨国桢《林则徐大传（插图本）》中国人民大学出版社书摘（1850-01-03、遣人相邀、左宗棠各篇书牍原文、《林文忠公政书》序）；中国新疆网《清代新疆各民族》（1875 任命、1878 光复、伊犁交涉、1884-11 建省）；岳阳市政协「左宗棠」、岳阳市档案馆「左文襄公祠」、湖南省台办（海防塞防之争、进军时间线）；广西统一战线「道中华」（《复陈海防塞防及关外剿抚粮运情形折》、抬棺出关）；天山网《重走林公路》（1850-01-03 湘江夜话、「西域屯政不修」之叹、左公柳）；<b>人民网文化频道</b>《清朝封疆大吏林则徐陶澍督抚同心 和衷共济为民生》（单衔上奏始末、陶澍遗折与林挽联、左宗棠合建专祠奏折、陶林二公祠）；<b>福建省人民政府门户网站</b>《福建船政：海军摇篮 潮涌马江》（沈葆桢身份、左宗棠奏荐）；湖南日报「楹联里的湖南」（陶林二公祠楹联、1883 士绅呈请）；南宁市纪委《悌德之义待同事》（合祠缘起）。</p>
+
+  <h4>⑤ 现场结合点 · 这段详解怎么用在本线</h4>
+  <table>
+    <tr><th>位置</th><th>怎么接</th></tr>
+    <tr><td>站① 大门</td><td>「1823 年他 39 岁，就在这栋楼里上班」——先落人，再落楼；可补署门对联「求通民情，愿闻己过」</td></tr>
+    <tr><td>站① 展陈</td><td>40 分钟专题按「苏州两任 → 苏州禁烟 → 虎门 → 新疆 → 湘江夜话」五段走；<b>本块 ② 是前两段底稿，③④ 只挑各一句话带过</b>，别在馆里把新疆讲成第二堂课</td></tr>
+    <tr><td>站① 木雕</td><td>「《姑苏繁华图》里那个江苏按察使司，就是脚下这块地」——画里画外同一个衙门，正好把 1759 的画与 1823 的人接上</td></tr>
+    <tr><td>站③④ 水</td><td>白茆河、刘河 → 第一直河／河街并行 → 新疆龙口与坎儿井，一句「他一辈子都在跟水打交道」即可，不展开</td></tr>
+    <tr><td>站⑥ 手作</td><td>苏绣《林则徐》与牙雕方牌呼应「苏州人用手艺记事」，与名人内容不抢戏</td></tr>
+    <tr><td>不在本线 · 禁烟三处</td><td><b>只作一句口头延伸，不组织前往</b>：南浩街 <b>586 号</b>林则徐禁烟处（今有手持书册、捋须沉思的青铜坐像）、阊门外铁铃关、北局小公园禁烟纪念碑（<b>1930-06-03 奠基、1931-04-05 开工、一月后建成，费 480 元</b>；旧稿「立碑年份两说」实为奠基与建成之别，现场只说「1930 年代立碑」）</td></tr>
+    <tr><td>不在本线 · 衙门与墨迹</td><td><b>同样只作一句口头延伸</b>：书院巷 <b>20 号</b>江苏巡抚衙门旧址（今苏州卫生职业技术学院内，省文保；明清两代先后有周忱、海瑞、汤斌、林则徐、丁日昌治事其中；◐ 免费但须至少提前一天电话预约，仅周三／周五／周日 9:00–11:00 开放，以馆方当日公告为准）→ 平江路石家角 <b>4 号</b>丰备义仓旧址 → 沧浪亭五百名贤祠石刻画像与赞语「<b>公来民乐，公去民思；于汤不作，惟公嗣之</b>」，以及印心石屋前林则徐草书「<b>圆灵证盟</b>」→ 苏州文庙碑廊《林则徐书警世格言》（《十无益》）碑 → 苏州大学博物馆林则徐油画像与六尺楷书大联。<b>全部是学员追问时的兜底，不组织前往、不占讲解时间。</b></td></tr>
+  </table>
+
+  <h4>⑥ 互动问答 · 讲师提问与标准答</h4>
+  <div class="say"><span class="role">问 1 · 收「两任近七年」时用</span>
+    <p>「林则徐在苏州做的哪两任官？」→ 1823 年<b>江苏按察使</b>（管一省刑狱，署在道前街 170 号，就是脚下）；1832—1836 年<b>江苏巡抚</b>（全省最高行政长官，衙门在书院巷）。中间两度丁忧、辗转数省，两任合计近七年。</p></div>
+  <div class="say"><span class="role">问 2 · 收「禁烟起点」时用</span>
+    <p>「都说虎门销烟，为什么我们说起点在苏州？」→ 1823 年按察使任上他就查烟馆、缴烟具、在铁铃关前焚毁烟土；1832 年巡抚任上又请名医拟戒烟方、设局施药，<b>禁与戒两手一起上</b>；1838 年湖广把办法系统化，1839 年才到虎门。<b>早十六年。</b></p></div>
+  <div class="say"><span class="role">问 3 · 最容易出彩的一问</span>
+    <p>「两次销烟，烧法一样吗？」→ <b>不一样。</b>苏州是「烟土拌桐油焚毁」，烟膏渗土还能刨出来复熬；虎门 200 多万斤不能这么烧，改成挖池、盐卤浸化、投生石灰、退潮入海，务求不留涓滴。<b>同一个人的两次销烟，中间隔着十六年的技术改进。</b></p></div>
+  <div class="say"><span class="role">问 4 · 学员若问到新疆</span>
+    <p>「他在新疆是去做官吗？」→ <b>不是，是遣戍的罪臣，没有官衔、没有上奏之权</b>；伊犁将军布彦泰请他掌粮饷处，他自己捐钱修渠，又奉旨勘垦南疆八城。<b>一个没官职的人，把屯田水利做成了那一朝的高潮。</b></p></div>
+  <div class="say"><span class="role">问 5 · 学员若问到左宗棠</span>
+    <p>「林则徐是不是把收复新疆的地图和计划交给了左宗棠？」→ 可靠的是：1850 年长沙湘江舟中两人唯一一次见面，谈到<b>西域屯政不修、水利未竟</b>，左宗棠二十多年后还在书信里反复引用；<b>「交全部地图」「舍君莫属」出自后世笔记与传记，属「有一种说法」</b>。讲成「一个把没做完的事，交给了听得懂的人」最稳。</p></div>
+
+  <h4>⑦ 储备冷知识（学员追问兜底，不主动开讲）</h4>
+  <div class="egg"><b class="t">① 戒烟方里的「递减法」</b>：「忌酸丸」以鸦片烟灰配 15 味药，须在烟瘾发作前服，服三五日后逐日减一粒，半月可断；原理接近后世「替代＋递减」的思路。虎门与淮阴两地禁毒宣传、检察机关文章都把它列为「古代官方公共医疗救助」的实物佐证。林则徐还撰《戒烟断瘾前后两方总论》。<b>只讲原理，不讲药方用法，更不当成医药建议。</b></div>
+  <div class="egg"><b class="t">② 三个「林公」</b>：林公渠、林公井、林公车（另有林公林）——都是新疆百姓感念而叫出来的名字，不是官府命名。伊犁那条渠 1966 年改称人民渠；「林公渠」三个字今天仍在用。</div>
+  <div class="egg"><b class="t">③ 一首诗、一副联、一个谥号</b>：《赴戍登程口占示家人》「苟利国家生死以，岂因祸福避趋之」；《回疆竹枝词》「但期绣陇成千顷，敢惮锋车历八城」；沧浪亭五百名贤祠赞语「公来民乐，公去民思」；身后赠太子太傅、谥「<b>文忠</b>」，史称「开眼看世界第一人」。</div>
+  <div class="egg"><b class="t">④ 一个「技术型官员」</b>：在巡抚署后园开试验田试种双季稻；在扬州查「越坝逃税」并立碑；听说瓜洲齐彦槐造了提水「龙尾车」，专程去看并题诗推广；任河东河道总督时把全河形势绘成图挂墙上，让属官无法敷衍；1832 年首次奉旨<b>监临江南乡试</b>，创信炮、立灯牌、分三门唱名入场，把原本一昼夜的点名缩短到半天，另定《士子入闱规约十二条》，时人评「<b>无一事不尽心，故无一事无良法</b>」（◐ 监临次数有三次／两次两说，只讲 1832 年这一次）。<b>与站④「河街并行」、站⑥「手上功夫」是同一条暗线：这条线讲的都是会动手的人。</b></div>
+  <div class="egg"><b class="t">⑤ 《四洲志》→《海国图志》</b>：林则徐在粤组织译西文书报辑成《四洲志》（约九万字），1841 年赴戍途中于京口交给魏源；魏源据此扩成《海国图志》，50 卷→60 卷→100 卷，「师夷长技以制夷」出于此书。<b>与 ④ 的湘江夜话是同一种「托付」：自己没做完的事，交给能接着做的人。</b></div>
+  <div class="egg"><b class="t">⑥ 一副家训、两处手迹</b>：苏州文庙古代书法碑廊中部有《<b>林则徐书警世格言</b>》碑，刻「存心不善，风水无益；不孝父母，奉神无益……」十条，即「十无益」家训；旁边还有他楷书所写《大唐中兴颂有序》碑。沧浪亭印心石屋前「<b>圆灵证盟</b>」四字，语出谢庄《月赋》「柔祗雪凝，圆灵水镜」，「圆灵」指天、「证盟」为佛教传法语。<b>学员若问「他字写得好不好」，指这两处比泛泛夸「书法秀劲」实在。</b></div>
+
+  <h4>⑧ 信源与待核清单（本块专用）</h4>
+  <table>
+    <tr><th>状态</th><th>事项与依据</th></tr>
+    <tr><td>✅ 硬证</td><td><b>苏州市地方志办公室</b>《说古道今｜江苏巡抚林则徐——不只是「虎门销烟」》（两任年份、南浩街微访、奏折原文、铁铃关销烟、何书田戒烟方、一生三件大事，资料来源《〔同治〕苏州府志》）；<b>江苏省地方志办公室「方志江苏」</b>陈其弟《虎门销烟 183 周年！但少有人知林则徐禁烟第一把火并不是虎门》（禁烟措施、焚毁法、苏州禁烟处与纪念雕塑）；<b>上海市民政局</b>《林则徐苏州禁烟》；<b>人民网</b>《林则徐：苟利天下生死以》（林青天、四个月清理积案、双季稻试验田）；<b>福州市林则徐纪念馆</b>大事年表与生平简介；<b>福州市人民政府</b>「林则徐」词条；<b>鸦片战争博物馆</b>《林则徐在虎门的 186 天》（19187 箱又 2119 袋、2376254 斤、两种销烟法之差）；<b>淮安市淮阴区人民检察院</b>《林则徐禁烟：不止于虎门销烟》（《救迷良方》《筹议严禁鸦片章程折》、戒烟局）；<b>天津宝坻区人民检察院</b>《廉史镜鉴：清名如水 世继良风》（署门对联、1833 单衔上奏、担粥法、五百名贤祠赞语）；<b>伊犁哈萨克自治州人民政府</b>《格登山色伊江水》（引《清史稿》）；<b>天山网／中国新疆网／福州市林则徐纪念馆</b>（新疆诸事）；<b>新疆档案信息网／《学习时报》／陕西省图书馆／中新社「东西问」</b>（军府制、屯田、卡伦、建省）；<b>光明日报</b>（陶澍、湘江夜晤）；<b>人民日报《中国城市报》、新华网江苏</b>（魏源与《海国图志》）；<b>中国人民大学出版社杨国桢《林则徐大传》</b>书摘（湘江夜话原始书牍）；<b>苏州图书馆收录《西域研究》周轩</b>《〈回疆竹枝词三十首〉新解》（竹枝词原句、版本异文）；<b>中国新疆网／岳阳市政协／湖南省台办／广西统一战线</b>（左宗棠西征与建省时间线）；<b>苏州碑刻博物馆</b>《博物知旅｜「从文庙出发」主题研学推荐之「寻林则徐」》（九站遗迹、禁烟纪念碑 1928—1931 时间线、巡抚衙门 4 年 4 个月与预约方式、丰备义仓、沧浪亭「圆灵证盟」、文庙《十无益》碑、苏大博物馆藏品）；<b>苏州市园林绿化管理局</b>「全园最南端石屋石刻门额」（「圆灵证盟」作者与出处）；<b>人民日报客户端</b>《运河行走｜一眼平江》（丰备义仓 1832 接规划／1835 建成、「以丰岁之有余，备荒年之不足」）；<b>科普中国</b>《丰备义仓，看晚清苏州最大的慈善机构怎样运作》；<b>方志南京</b>《林则徐与南京》（1831 赈灾十二策、1832 到任、江南乡试监临）；黄新宪《林则徐与江南乡试》（首都图书馆藏 PDF，监临次数与科场改革）；<b>人民网文化频道／福建省人民政府门户网站／湖南日报／南宁市纪委</b>（陶林合作、沈葆桢、陶林二公祠）</td></tr>
+    <tr><td>◐ 存异说／待复核</td><td>①「中国第一把销烟之火」为苏州方志办与馆方表述，<b>指林则徐本人实践的起点</b>，非全国首次销毁鸦片（1838 陶澍两江销烟十五万余两）；②北局小公园禁烟纪念碑：苏州碑刻博物馆给出「1928 拒毒会动议 → 1930-06-03 奠基 → 1931-04-05 开工、一月后建成、共费 480 元」完整时间线，<b>旧稿「1930／1931 两说」实为奠基与建成之别</b>，现场只讲「1930 年代立碑」；③阿齐乌苏渠灌溉面积 10 万／10 余万／20 余万亩三说，只讲「十万亩以上」；④林则徐与魏源京口相见的月份有三月、六月、七月、八月数说，只讲「1841 年赴戍途中」；⑤《回疆竹枝词》24 首／30 首版本之别；⑥龚自珍赠序建议条数各家归纳不一；⑦「交全部新疆地图」「舍君莫属」「终为中国患者，其俄罗斯乎」「左宗棠落水更衣」「遗折力荐左宗棠」皆出后世笔记、回忆与传记；⑧陶澍与左宗棠 1836 年醴陵楹联相识、两家姻亲细节见笔记；⑨伊拉里克「旧毡铺垫渠底防渗」见转述文章，待核原日记；⑩林则徐与陶澍 1833 年《会奏查议银贵钱贱除弊便民事宜折》见二手归纳，本册只讲年表所载「1833 奏报银昂钱贱」；⑪《救迷良方》方数「十余方／10 种」两说，现场不报方数；⑫江南乡试监临次数「三次（1832／1834／1835，黄新宪）／两次（1832／1835，方志南京）」两说，只讲 1832 年首次；⑬丰备义仓创建年：碑刻博物馆页面写「道光十二年(1835 年)」系纪年笔误，按道光十五年＝1835；⑭陶林二公祠建祠年份「光绪年间」／1883 年士绅呈请两说，只讲「光绪年间」</td></tr>
+    <tr><td>○ 民间称谓</td><td>林公渠、林公井、林公车、林公林；「林青天」为民间颂称。讲时一律带「当地人把它叫作／百姓称他」</td></tr>
+    <tr><td>⚠️ 现场核</td><td>纪念馆展陈里是否陈列「求通民情，愿闻己过」署门对联、戒烟方与《救迷良方》相关展品；若展陈无，就按文献讲，<b>不要说「展柜里这件就是」</b>。另：林则徐专题讲解须提前预约、费用金额仍待查实（沿用全册现有口径）</td></tr>
+  </table>
+  <p class="src"><b>本轮细化口径</b>：新增细节均逐条经上列官方信源复核；凡只见于二手转述、无官方出处的数字（审结率、盐税增幅、赈济人数、运费银数等）与说法（如「潘世恩开仓捐粮」「594 幅名贤像」），<b>一律未采</b>。</p>
+  <div class="tip"><b>底线（与全册一致）</b>：本块是<b>讲师备课版</b>，考据辨析、提问话术、待核清单<b>一律不进学员材料与合作方版</b>；对外只讲 ✅ 硬证，且只讲纯陈述句。</div>
+
+  <h4>第二梯队 · 顺带带一带</h4>
+
+  <div class="debate">
+    <div class="d primary"><b>王鏊 · 1450—1524 · 学士街</b>
+      <p><b>身份</b>：明正德年间文渊阁大学士、武英殿大学士；成化十一年（1475）会元、殿试探花；洞庭东山人。</p>
+      <p><b>与本地关系</b>：府第在学士街，其子王延喆仿东山景物筑「怡老园」娱亲；街名由宋「药市街」谐音转为「学士街」；横巷<b>天官坊</b>亦因其官职得名。</p>
+      <p><b>现场有无实物：无。</b>府第先后改建为江苏布政使署，原宅不存 → 按降级原则，<b>不做单元、不上对外名单</b>。</p>
+      <p><b>讲法</b>：站在学士街上只说三句——这条街因一位大学士改名；他的宅子后来变成全省的「财政厅」；要看真宅子，得去东山陆巷惠和堂。</p></div>
+
+    <div class="d"><b>洪钧 · 1839—1893 · 西支家巷祖居</b>
+      <p><b>身份</b>：同治七年（1868）戊辰科<b>状元</b>；<b>中国古代状元中唯一的外交官</b>，出使俄、德、奥、荷四国。字陶士，号文卿。</p>
+      <p><b>与本地关系</b>：<b>祖居在西支家巷</b>（本线 32 号街坊内），出仕前在此居住近 30 年；故居桂荫堂在平江路悬桥巷 27／29 号，出使回国后所建。</p>
+      <p><b>现场有物可指</b>：祖居<b>现存但不开放</b>，只能巷口指认（门厅三间、穿斗式梁架、桁间牌科斗六升）→ 第二梯队。</p>
+      <p><b>讲法</b>：两处宅子的对照——<b>一处是没考中时住的，一处是出使四国回来盖的，中间隔三十年</b>。</p>
+      <p><b>加分点</b>：妾室赛金花随使欧洲。<b>注意</b>：后总纂《吴县志》的是<b>吴荫培</b>（站⑤那位探花），别记混。</p>
+      <p><b>能不能上对外名单</b>：可以。「<b>状元的起点</b>」这四个字很好卖，适合做副标题。</p></div>
+  </div>
+
+  <h4>备选 · 不讲但兜底（学员追问时用）</h4>
+  <table>
+    <tr><th>人</th><th>一句话</th><th>位置</th></tr>
+    <tr><td>吴荫培</td><td>光绪十六年（1890）探花，乘马坡巷 11 号宅第，后总纂《吴县志》</td><td>站⑤</td></tr>
+    <tr><td>况钟</td><td>苏州知府，宣德七年与周忱移建吴县学</td><td>站⑤（只提名，不展开）</td></tr>
+    <tr><td>周忱</td><td>明巡抚，与况钟同办吴县学移建</td><td>站⑤</td></tr>
+    <tr><td>邝璠 / 曾如君</td><td>弘治知县／万历三十四年吴县知县，两次移桥改名</td><td>站⑤</td></tr>
+    <tr><td>曹沧洲</td><td>吴门名医，瓣莲巷 4 号曹沧洲祠，今雷允上中医文化馆</td><td>站③</td></tr>
+    <tr><td>舒适</td><td>电影表演艺术家，旧居在街坊内</td><td>站③</td></tr>
+    <tr><td>沈瓞民</td><td>辛亥革命元老，德寿坊其故居，门额顶有红色五角星</td><td>站③</td></tr>
+    <tr><td>杨绛</td><td>少女时代住庙堂巷忠仁祠（三杨宅居）</td><td>站③</td></tr>
+    <tr><td>丁晓芳</td><td>苏州牙雕非遗技艺代表性传承人，祥韵牙雕创办人</td><td>站⑥</td></tr>
+  </table>
+
+  <div class="tip"><b>底线：</b>第二梯队与备选，<b>现场一律不主动开讲</b>。名气再大，没实物可指、没干货可拿，讲了就是拖时间——「还没回到家就忘了」的人，讲了不如不讲。</div>
+</section>
+
+<!-- ================= 信源 ================= -->
+<section class="part" id="src" data-anchor>
+  <div class="part-head"><span class="no">信源</span><h2>信源与待核清单</h2></div>
+  <p class="part-sub">学员材料与对外文案只用 <span class="hl">✅ 硬证</span> 项；<span class="hl">◐</span> 需再核，<span class="hl">⚠️</span> 现场核实前不讲死。<b>导游词、OTA 景点简介、百科只作线索，不作依据。</b></p>
+  <table>
+    <tr><th>事项</th><th>采用口径</th><th>来源</th><th>状态</th></tr>
+    <tr><td>按察使署沿革</td><td>明兵备道署；雍正八年（1730）按察使自江宁迁苏；咸丰十年毁、同治六年重建</td><td>苏州市方志／媒体综合、馆方展陈</td><td>✅</td></tr>
+    <tr><td>林则徐任期</td><td>按察使 1823—1824；巡抚 1832—1836</td><td>苏州名城集团、馆方口径</td><td>✅</td></tr>
+    <tr><td>纪念馆展陈</td><td>1117 ㎡、主题「基石与丰碑」、2026-10-26 焕新</td><td>苏州名城集团</td><td>✅</td></tr>
+    <tr><td>二乔玉兰</td><td>沧553、320 余年、11.4m／地围 260cm／冠幅 10.7m</td><td>市园林绿化局挂牌＋现代快报</td><td>✅</td></tr>
+    <tr><td>木雕长卷作者</td><td><b>已定稿，可点名讲：冯文土</b>（东阳木雕，首批国家级非遗代表性传承人、中国工艺美术大师）</td><td><b>木雕作品实物刻名「冯文土」三字</b>——现场题识，一手物证；未经本人授权不可能刻名（讲师现场所见）</td><td>✅</td></tr>
+    <tr><td>木雕「1:1」</td><td>1:1 复制全卷</td><td>用户口述，网上无公开报道；现场看说明牌或问馆方</td><td>⚠️ 现场核</td></tr>
+    <tr><td>平江图原碑</td><td>绍定二年（1229）李寿朋主持；2.84×1.46m；中国现存最古老石刻城市平面图</td><td>苏州碑刻博物馆、省市方志办</td><td>✅</td></tr>
+    <tr><td>平江图保护级别</td><td>1961 第一批国保（苏州文庙内宋代石刻）；2023-07 入《第一批古代名碑名刻文物名录》</td><td>国家文物局名录</td><td>✅</td></tr>
+    <tr><td>平江图复刻</td><td>32 号街坊改造时设于剪金桥巷北入口，<b>砖雕复刻</b>（讲师 2026-11-07 看实物订正；<b>石刻的是文庙原碑</b>）</td><td><b>讲师现场实物所见</b>（材质一手物证）</td><td>✅ 材质；◐ 年份／尺寸待核</td></tr>
+    <tr><td>剪金桥在图上的位置</td><td>西支家巷西口、跨第一直河东侧支河；《平江图》已标注</td><td>江苏省地方志办公室（陈其弟文）</td><td>✅</td></tr>
+    <tr><td>剪金桥沿革</td><td>唐《吴地记后集》已见；20 年代填河湮废，巷存桥亡</td><td>《沧浪区志》，转引省方志办</td><td>✅</td></tr>
+    <tr><td>学士街得名</td><td>宋药市街；明王鏊府第；谐音改学士街</td><td>苏州市方志办《说古道今》</td><td>✅</td></tr>
+    <tr><td>布政使司</td><td>顺治十八年（1661）改建、康熙元年（1662）成署</td><td>志书／百科</td><td>◐ 待补方志原文</td></tr>
+    <tr><td>学士街长度</td><td>497 米（一说 729 米）</td><td>两说并存</td><td>◐ 以路牌为准</td></tr>
+    <tr><td>巡抚衙门</td><td>书院巷 20 号；乾隆二十五年（1760）设江苏巡抚；历任 215 人</td><td>维基（引《苏州起义》等）</td><td>◐ 建议补官网／省保名录</td></tr>
+    <tr><td>剪金桥巷</td><td>504 米；2022 启动、2025-12-11 开街</td><td>姑苏区政府（转《新华日报》）</td><td>✅</td></tr>
+    <tr><td>32 号街坊</td><td>71 单元、282 院落、一户一档；金融单位 30 余家</td><td>园区管委会转载、苏州发布</td><td>✅</td></tr>
+    <tr><td>干将路综合改造</td><td>1992 年 10 月动工、1994 年 9 月 28 日建成通车；全长约 7.03 km；古城段「两路夹一河」；建国以来苏州最大城市建设工程、建设部市政工程金杯奖</td><td>市住建局《苏州城建大事记》、市政协第 179 号提案答复、市方志办《影像苏州》</td><td>✅</td></tr>
+    <tr><td>干将西路旧街坊</td><td>古城段自西向东由铁瓶巷、镇抚司前、通和坊等连成；通和坊为古城内最西一段</td><td>苏州吴文化地名研究所／苏州地名网《吴文化地名·干将路》、「苏州民政」官微</td><td>✅</td></tr>
+    <tr><td>新学前 / 长元县学</td><td>明嘉靖二十年（1541）长洲县学由旧学前迁此，故名新学前；清雍正初年分元和县，合称长洲元和县学（长元县学，分立年份有二年 1724／三年 1725 两说）；大成殿今在干将东路平江实验学校</td><td>苏州地名网、市教育局官微《回望·苏州古代教育的发展》、平江实验学校／姑苏教育官微</td><td>✅</td></tr>
+    <tr><td>第一文脉 · 人民路</td><td>旧称卧龙街；景祐二年（1035）范仲淹创苏州府学文庙，今人民路 613 号苏州文庙</td><td>市方志办、苏州碑刻博物馆（本册站①信源）</td><td>✅</td></tr>
+    <tr><td>「吴县学前」旧称</td><td>眼前这段（通和坊）旧时俗称吴县学前，因吴县县学文庙在此</td><td><b>用户口述</b></td><td>◐ 现场核老地图／路牌</td></tr>
+    <tr><td>状元桥沿革</td><td>青龙→青云（弘治·邝璠）→状元（万历三十四年·曾如君）→1993 重建改乘马坡桥（工程为 1992 动工／1994 通车，1993 属施工期）</td><td>市方志办《苏州老桥记》</td><td>✅</td></tr>
+    <tr><td>吴县文庙位置</td><td>今通和新村、古吴路、乘马坡直巷、水潭巷之间</td><td>苏大吴文化网站、地方文史</td><td>◐ 建议核《吴县志》</td></tr>
+    <tr><td>吴县学移建</td><td>宣德七年（1432）周忱、况钟移建昇平桥东</td><td>地方文史文章</td><td>◐ 待核</td></tr>
+    <tr><td>祥韵牙雕</td><td>干将西路 227 号、清代吴宅、丁晓芳创办、省级非遗保护单位</td><td>市旅游咨询中心、成长苏州</td><td>✅</td></tr>
+    <tr><td>停象牙时间</td><td>2017 年年底</td><td>用户提供</td><td>◐ 现场核</td></tr>
+    <tr><td>手作体验</td><td>45–60 分钟；<b>牛骨牌</b>上刻字或图案，用<b>电动刻刀</b>（非猛犸牙牌、非手工刻刀）。手工刻刀难掌握、用力不当易出事，一般人未受训练刻不动硬料</td><td><b>用户口径（11-06 定项目／11-07 定材质与工具）</b></td><td>✅ 待馆方确认尺寸／人数</td></tr>
+    <tr><td>洪钧祖居</td><td>西支家巷，现存西一路五进，出仕前住近 30 年，2018 修缮，不开放</td><td>苏州名城集团（看苏州）、姑苏区政府</td><td>✅</td></tr>
+    <tr><td>洪钧故居</td><td>悬桥巷 27／29 号，桂荫堂，光绪十七年（1891）回国后建，3000 余㎡，市文保</td><td>市方志办、市公共资源交易平台推介</td><td>✅</td></tr>
+    <tr><td>王鏊</td><td>1450—1524；成化十一年会元、殿试探花；文渊阁／武英殿大学士；府第在学士街，后改建布政使署</td><td>市方志办《说古道今》</td><td>✅</td></tr>
+    <tr><td>天官坊与「天官」</td><td>王鏊实任<b>吏部右／左侍郎</b>，后入阁为户部尚书、文渊阁大学士；《周礼》天官冢宰居首，唐光宅元年（684）改吏部为天官，明代以拟古称雅称吏部；乾隆《苏州府志》「吴县明坊」栏注「三并为王鏊立」，巷以坊名。⚠️ <b>讲师防错：地方资料常称「吏部尚书」，与《明史》本传不合，勿沿用</b></td><td><b>《明史》王鏊本传、故宫博物院、苏州图书馆</b>；《周礼》、乾隆《苏州府志》；央视新闻「苏州天官坊藏着明代名臣故居」</td><td>✅</td></tr>
+    <tr><td>庙堂巷得名</td><td>乾隆《苏州府志》首注「有东岳二圣庙，故名」；民国《吴县志》卷三十三记东岳二圣行祠祀唐忠臣张巡、许远；旧俗三月廿八东岳诞辰巷祭</td><td>乾隆《苏州府志》、民国《吴县志》、卢熊《苏州府志》；我苏网《苏州地名故事》（转苏州规划）</td><td>✅</td></tr>
+    <tr><td>瓣莲巷得名</td><td>宋名<b>版寮巷</b>（卢熊《苏州府志》作板寮巷，夹板为墙的小屋），清依吴语谐音雅化为<b>瓣莲巷</b>；民国《吴县志》注「乾隆《吴县志》作瓣莲巷」；范广宪「赚得谐声误瓣莲」</td><td>卢熊《苏州府志》、民国《吴县志》；人民日报客户端《市井街巷·街巷花名册》、姑苏发布</td><td>✅</td></tr>
+    <tr><td>富郎中巷得名</td><td>北宋<b>富严</b>以<b>刑部郎中</b>守乡郡，里人于所居立<b>德寿坊</b>（范成大《吴郡志》卷二十六）；南宋取《论语》「富而好礼」改<b>好礼坊</b>，《平江图》即标此名；民国多医生寓居，吴语「郎中」＝医生，民间解作「多医生之巷」</td><td>范成大《吴郡志》、卢熊《苏州府志》、王謇《宋平江城坊考》；我苏网《苏州地名故事》（转苏州规划）、名城苏州</td><td>✅</td></tr>
+  </table>
+</section>
+
+<!-- ================= 题库 ================= -->
+<section class="part" id="quiz" data-anchor>
+  <div class="part-head"><span class="no">自测</span><h2>讲师自测题库 · 12 题</h2></div>
+  <p class="part-sub">出发前十分钟刷一遍，比看三遍讲稿管用。答案折叠，点开看。</p>
+
+  <details class="q"><summary><span class="qn">01</span>按察使署在清代管什么？俗称什么？</summary>
+    <div class="ans">管全省<b>刑狱与官吏考核</b>；俗称<b>臬台衙门</b>，主官叫按察使，与巡抚（抚台）、布政使（藩台）并称<b>三大宪</b>。</div></details>
+
+  <details class="q"><summary><span class="qn">02</span>江苏按察使哪一年从江宁迁到苏州？</summary>
+    <div class="ans"><b>雍正八年（1730）</b>。苏州从此集齐三大宪。</div></details>
+
+  <details class="q"><summary><span class="qn">03</span>林则徐在苏州做过哪两任官？什么年份？</summary>
+    <div class="ans"><b>江苏按察使 1823—1824</b>；<b>江苏巡抚 1832—1836</b>。前后在苏近七年。</div></details>
+
+  <details class="q"><summary><span class="qn">04</span>虎门销烟用的什么方法？</summary>
+    <div class="ans"><b>海水浸泡＋生石灰</b>，不是火烧。「烧烟」是俗称。</div></details>
+
+  <details class="q"><summary><span class="qn">05</span>为什么说「苏州是林则徐禁烟的起点」？</summary>
+    <div class="ans">时间线：<b>1823 苏州</b>查拿烟贩、设局收缴 → 1838 湖广禁烟 → 1839 虎门销烟。苏州在前。</div></details>
+
+  <details class="q"><summary><span class="qn">06</span>《平江图》是什么年代的？谁主持刻的？原碑在哪？</summary>
+    <div class="ans">南宋<b>绍定二年（1229）</b>，郡守<b>李寿朋</b>主持绘刻；碑高 2.84 米、宽 1.46 米；原碑在<b>苏州碑刻博物馆（文庙）</b>，1961 年第一批国保。</div></details>
+
+  <details class="q"><summary><span class="qn">07</span>剪金桥巷北口那块《平江图》是什么材质？哪年设的？</summary>
+    <div class="ans"><b>砖雕复刻</b>，32 号街坊改造时设于巷北入口（设置年份以现场说明牌为准），<b>不是石刻</b>——石刻的是原碑，藏苏州碑刻博物馆（文庙）；本线只看复刻、不进文庙。<b>讲师防错</b>：2026-11-07 前旧稿曾误作石刻材质，已据现场实物订正。</div></details>
+
+  <details class="q"><summary><span class="qn">08</span>《平江图》上为什么能找到「剪金桥」？</summary>
+    <div class="ans">图北半部偏西，标注位置为<b>西支家巷西口、跨第一直河东侧支河</b>。桥在 1920 年代填河时湮废——<b>巷存桥亡</b>。</div></details>
+
+  <details class="q"><summary><span class="qn">09</span>学士街的街名从哪来的？</summary>
+    <div class="ans">宋代叫<b>药市街</b>；明正德年间<b>王鏊</b>府第在此，街名由「药市」谐音转为「学士」。</div></details>
+
+  <details class="q"><summary><span class="qn">10</span>状元桥改过几次名？现在叫什么？</summary>
+    <div class="ans">四次：<b>青龙桥</b>（明初）→ <b>青云桥</b>（弘治·邝璠）→ <b>状元桥</b>（万历三十四年·曾如君）→ <b>乘马坡桥</b>（1993 年改建干将路时）。</div></details>
+
+  <details class="q"><summary><span class="qn">11</span>洪钧的祖居和故居分别在哪里？</summary>
+    <div class="ans"><b>祖居在西支家巷</b>（本线内，出仕前住近 30 年，不开放）；<b>故居桂荫堂在平江路悬桥巷 27／29 号</b>（1891 年出使回国后新建，市文保）。<b>两处别讲混。</b></div></details>
+
+  <details class="q"><summary><span class="qn">12</span>牙雕馆为什么要用猛犸象牙？</summary>
+    <div class="ans">2017 年年底起国家禁止象牙买卖，原「两证」单位为执行国务院文件停止制作销售象牙制品；猛犸象<b>约一万年前已灭绝</b>，牙属化石、可合法流通，<b>不涉及猎杀活象</b>。<b>注意：这是展柜作品的材料，学员手作刻的是牛骨牌，两者不是一回事。</b></div></details>
+</section>
+
+<footer>
+  <div class="big">一 城 两 图 · 一 刻 千 年</div>
+  <p>从臬台衙门到水巷新街 · 江苏按察使署 / 剪金桥巷 / 学士街 / 苏作牙雕</p>
+  <p>吴地时光机 · 苏州文史研学 ｜ 讲师备课版 · 2026-11 v2 定稿</p>
+  <p style="margin-top:10px"><a href="index.html" style="color:var(--blue)">⟵ 返回研学总目录</a> ｜ <a href="jianjinqiao_ziliao.html" style="color:var(--blue)">今日图片资料库（课后发群回顾）</a></p>
+</footer>
+
+<!--/BODY-->
+</div>
+<script>
+(function(){
+  'use strict';
+  var topbar=document.getElementById('topbar');
+  var sideTab=document.getElementById('sideTab');
+  var sidebar=document.getElementById('sidebar');
+  var sideMask=document.getElementById('sideMask');
+  var sideClose=document.getElementById('sideClose');
+  var sw=document.getElementById('topbarSwitch');
+
+  /* ---- 顶栏显隐偏好 ---- */
+  try{
+    var pref=localStorage.getItem('walk_toc_mode');
+    if(pref==='side'&&sw){sw.checked=false;topbar.style.display='none';}
+  }catch(e){}
+  if(sw){sw.addEventListener('change',function(){
+    topbar.style.display=sw.checked?'':'none';
+    try{localStorage.setItem('walk_toc_mode',sw.checked?'top':'side');}catch(e){}
+  });}
+
+  /* ---- 侧栏 ---- */
+  function openSide(){sidebar.classList.add('open');sideMask.classList.add('show');}
+  function closeSide(){sidebar.classList.remove('open');sideMask.classList.remove('show');}
+  sideTab.addEventListener('click',openSide);
+  sideClose.addEventListener('click',closeSide);
+  sideMask.addEventListener('click',closeSide);
+  sidebar.addEventListener('click',function(e){if(e.target.closest('a'))closeSide();});
+
+  /* ---- 下拉面板 ---- */
+  var drops=[
+    {btn:document.getElementById('db1'),panel:document.getElementById('dp1')}
+  ];
+  function closeDrops(except){
+    drops.forEach(function(d){
+      if(d.panel&&d.panel!==except){d.panel.classList.remove('open');if(d.btn){d.btn.setAttribute('aria-expanded','false');}}
+    });
+  }
+  drops.forEach(function(d){
+    if(!d.btn||!d.panel)return;
+    document.body.appendChild(d.panel);   /* 挂到body下：顶栏的backdrop-filter/overflow不再影响面板定位基准，彻底修掉错位与"看不到" */
+    d.btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var willOpen=!d.panel.classList.contains('open');
+      closeDrops(willOpen?d.panel:null);
+      d.panel.classList.toggle('open',willOpen);
+      d.btn.setAttribute('aria-expanded',willOpen?'true':'false');
+      if(willOpen){
+        var r=d.btn.getBoundingClientRect();
+        d.panel.style.visibility='hidden';d.panel.classList.add('open');
+        var pw=d.panel.offsetWidth;
+        var left=r.left;
+        if(left+pw>window.innerWidth-10)left=window.innerWidth-pw-10;
+        d.panel.style.left=left+'px';
+        d.panel.style.top=(r.bottom+6)+'px';
+        d.panel.style.position='fixed';   /* fixed 逃出 nav.toc 的 overflow 裁剪——这就是下拉"打不开"的根因 */
+        d.panel.style.visibility='';
+      }
+    });
+    d.panel.addEventListener('click',function(e){
+      if(e.target.closest('a')){closeDrops(null);}
+      e.stopPropagation();
+    });
+  });
+  window.addEventListener('scroll',function(){
+    drops.forEach(function(d){
+      if(d.panel&&d.panel.classList.contains('open')){
+        var r=d.btn.getBoundingClientRect();
+        var pw2=d.panel.offsetWidth;
+        var left2=r.left;
+        if(left2+pw2>window.innerWidth-10)left2=window.innerWidth-pw2-10;
+        d.panel.style.left=left2+'px';
+        d.panel.style.top=(r.bottom+6)+'px';
+      }
+    });
+  },{passive:true});
+  document.addEventListener('click',function(){closeDrops(null);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrops(null);closeSide();}});
+
+  /* ---- 滚动高亮 ---- */
+  var sections=[];
+  document.querySelectorAll('[data-anchor]').forEach(function(s){sections.push(s);});
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav.toc > a'));
+  var dropLinks=Array.prototype.slice.call(document.querySelectorAll('.drop-panel a'));
+  var sideLinks=Array.prototype.slice.call(document.querySelectorAll('.side-nav a[href^="#"]'));
+  var btnFor={};
+  drops.forEach(function(d){
+    if(!d.btn||!d.panel)return;
+    d.panel.querySelectorAll('a').forEach(function(a){
+      var href=a.getAttribute('href');
+      if(href&&href.charAt(0)==='#'){btnFor[href.slice(1)]=d.btn;}
+    });
+  });
+  function setActive(id){
+    navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+    dropLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+    sideLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+    drops.forEach(function(d){if(d.btn)d.btn.classList.remove('active');});
+    if(btnFor[id])btnFor[id].classList.add('active');
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){setActive(en.target.id);}
+      });
+    },{rootMargin:'-70px 0px -65% 0px',threshold:0});
+    sections.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+<script>
+/* —— 长卡片折叠：内容高于阈值即折叠，点击展开/收起 —— */
+(function(){
+  var MAXH = 256;
+  document.querySelectorAll('.debate .d').forEach(function(d){
+    var body = document.createElement('div'); body.className = 'd-body';
+    while (d.firstChild) body.appendChild(d.firstChild);
+    d.appendChild(body);
+    if (body.scrollHeight > MAXH) {
+      d.classList.add('foldable','clamped');
+      var btn = document.createElement('button'); btn.className='fold-btn'; btn.type='button';
+      btn.textContent = '展开全部 ▾';
+      d.appendChild(btn);
+      btn.addEventListener('click', function(){
+        var c = d.classList.toggle('clamped');
+        btn.textContent = c ? '展开全部 ▾' : '收起 ▴';
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

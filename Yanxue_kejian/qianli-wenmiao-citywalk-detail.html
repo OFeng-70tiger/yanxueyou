@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>吴地时光机 · 千里研学 Citywalk 文庙图志（详版）</title>
+<style>
+:root{
+  --bg:#fff8ec; --bg2:#fff3dd; --card:#ffffff;
+  --ink:#3d3226; --ink-soft:#6b5c48;
+  --blue:#3d9be9; --blue-deep:#1f6fb2;
+  --orange:#ff8a3d; --orange-deep:#e8641c;
+  --green:#57b26a; --green-deep:#2f8b47;
+  --yellow:#ffc53d; --yellow-deep:#e8a20a;
+  --pink:#ff7a7a;
+  --rounder:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--rounder);line-height:1.85;font-size:17px;
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(61,155,233,.10) 0 60px, transparent 61px),
+    radial-gradient(circle at 90% 4%, rgba(255,197,61,.14) 0 44px, transparent 45px),
+    radial-gradient(circle at 78% 18%, rgba(87,178,106,.08) 0 34px, transparent 35px);
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 90px}
+
+/* 顶部进度条 */
+#topbar{position:fixed;top:0;left:0;right:0;height:5px;background:transparent;z-index:99}
+#topbar i{display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--orange));}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;border-bottom:4px dashed var(--yellow);
+  background:linear-gradient(180deg,#bfe3ff 0%,#d9f0ff 34%,#fff3d6 78%,var(--bg) 100%)}
+.sun{position:absolute;top:34px;right:9%;width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#ffe28a,var(--yellow) 70%);
+  box-shadow:0 0 0 12px rgba(255,197,61,.25),0 0 0 26px rgba(255,197,61,.12)}
+.cloud{position:absolute;background:#fff;border-radius:60px;opacity:.9}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{top:52px;left:8%;width:120px;height:40px}
+.cloud.c1::before{width:52px;height:52px;top:-26px;left:20px}
+.cloud.c1::after{width:38px;height:38px;top:-16px;left:62px}
+.cloud.c2{top:120px;right:16%;width:92px;height:30px;opacity:.75}
+.cloud.c2::before{width:40px;height:40px;top:-20px;left:16px}
+.cloud.c2::after{width:28px;height:28px;top:-12px;left:50px}
+.wall{position:absolute;bottom:0;left:0;right:0;height:64px;background:repeating-linear-gradient(90deg,#e9b98a 0 60px,#e2ac76 60px 120px);opacity:.5;
+  clip-path:polygon(0 100%,0 46%,7% 46%,7% 22%,13% 22%,13% 46%,30% 46%,30% 0,36% 0,36% 14%,44% 14%,44% 0,50% 0,50% 46%,68% 46%,68% 24%,74% 24%,74% 46%,88% 46%,88% 30%,94% 30%,94% 46%,100% 46%,100% 100%)}
+.hero-inner{position:relative;z-index:2;padding:56px 24px 84px;max-width:770px}
+.badge{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.92rem;letter-spacing:.18em;
+  border-radius:40px;padding:7px 24px;margin-bottom:22px;box-shadow:0 4px 0 var(--orange-deep);transform:rotate(-2deg)}
+.brand{font-size:clamp(2rem,6.8vw,3.1rem);font-weight:900;letter-spacing:.14em;margin-bottom:6px;
+  background:linear-gradient(90deg,var(--blue-deep),var(--green-deep) 40%,var(--orange-deep) 78%,var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(255,255,255,.9)) drop-shadow(0 6px 14px rgba(61,107,178,.25))}
+.brand-sub{font-size:clamp(1rem,3.4vw,1.3rem);font-weight:700;color:var(--ink);letter-spacing:.3em;margin-bottom:14px}
+.brand-emoji{font-size:2rem;letter-spacing:.4em;margin-bottom:10px}
+.hero p{color:var(--ink-soft);font-size:clamp(.95rem,2.7vw,1.05rem);max-width:620px;margin:0 auto}
+.hero p b{color:var(--ink)}
+.hero-meta{margin-top:22px;font-weight:700;color:var(--blue-deep);font-size:.98rem;letter-spacing:.12em}
+.hero-meta span{margin:0 12px;color:var(--orange)}
+
+/* ===== 区块头 ===== */
+.sec-head{margin:52px 0 6px;display:flex;align-items:center;gap:16px}
+.sec-no{flex:none;width:56px;height:56px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;background:#fff;border:3px solid var(--blue);box-shadow:0 4px 0 rgba(61,155,233,.3);transform:rotate(-6deg)}
+.sec-head h2{font-size:clamp(1.35rem,4.6vw,1.75rem);font-weight:900;letter-spacing:.06em}
+.sec-head .en{font-size:.78rem;color:var(--ink-soft);letter-spacing:.28em;margin-top:2px;font-weight:400}
+.sec-sub{color:var(--ink-soft);font-size:.97rem;margin:6px 0 0 72px}
+#history .sec-no{border-color:var(--yellow-deep);box-shadow:0 4px 0 rgba(232,162,10,.3);transform:rotate(6deg)}
+#quiz .sec-no{border-color:var(--green);box-shadow:0 4px 0 rgba(87,178,106,.3)}
+
+/* 卡片 */
+.card{background:var(--card);border:3px solid #f2e4c8;border-radius:26px;padding:26px 22px 24px;margin-top:28px;
+  position:relative;overflow:hidden;box-shadow:0 6px 0 rgba(226,172,118,.18);transition:transform .3s,box-shadow .3s}
+a.card{display:block;text-decoration:none;color:inherit}
+.card:hover{transform:translateY(-4px) rotate(.3deg);box-shadow:0 10px 0 rgba(226,172,118,.22)}
+.card.c1{border-color:#cfe8ff}
+.card.c2{border-color:#d8f0dc}
+.card.c3{border-color:#f6e2b4}
+.card .top-ico{position:absolute;top:-8px;right:14px;font-size:3.4rem;opacity:.16;transform:rotate(12deg)}
+.stopbadge{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-weight:900;
+  font-size:.9rem;letter-spacing:.14em;border-radius:30px;padding:4px 16px 4px 12px;margin-bottom:8px;box-shadow:0 3px 0 var(--blue-deep)}
+.card.c2 .stopbadge{background:var(--green);box-shadow:0 3px 0 var(--green-deep)}
+.card.c3 .stopbadge{background:var(--orange);box-shadow:0 3px 0 var(--orange-deep)}
+/* 名人堂徽章 */
+.pbadge{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:900;font-size:.9rem;
+  letter-spacing:.14em;border-radius:30px;padding:4px 16px 4px 12px;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--yellow-deep),#c47f08);box-shadow:0 3px 0 #a36805}
+.pbadge.up{background:linear-gradient(135deg,#7a5cc4,#5a3fa0);box-shadow:0 3px 0 #47307e}
+.pbadge.gold{background:linear-gradient(135deg,#c9492f,#9e2b22);box-shadow:0 3px 0 rgba(158,43,34,.3)}
+.pbadge.blue{background:linear-gradient(135deg,#3d9be9,#1f6fb2);box-shadow:0 3px 0 #17548a}
+.more-tip{margin-top:22px;text-align:center;color:var(--ink-soft);font-size:.92rem;
+  background:#fff;border:2px dashed var(--yellow-deep);border-radius:22px;padding:14px 18px}
+.more-tip b{color:var(--orange-deep)}
+.card h3{font-size:clamp(1.15rem,4vw,1.38rem);font-weight:900;letter-spacing:.04em;margin:2px 40px 6px 0}
+.card .tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--orange-deep);background:#fff3e4;
+  border-radius:30px;padding:2px 14px;margin:2px 6px 10px 0}
+.card p{color:var(--ink-soft);margin:8px 0;font-size:.99rem}
+.card p b{color:var(--ink)}
+.hl{color:var(--orange-deep);font-weight:700}
+.hl-b{color:var(--blue-deep);font-weight:700}
+/* 千里任务卡 */
+.key{background:linear-gradient(135deg,#fff8d6,#ffedb8);border:2px dashed var(--yellow-deep);
+  padding:12px 16px;border-radius:18px;color:var(--ink-soft);font-size:.94rem;margin-top:14px;position:relative}
+.key b{color:var(--orange-deep)}
+.key::before{content:"⭐ 千里任务卡";position:absolute;top:-14px;left:14px;background:var(--yellow);color:#5a4200;
+  font-size:.76rem;font-weight:900;border-radius:20px;padding:2px 14px;box-shadow:0 2px 0 var(--yellow-deep)}
+/* 考据卡 */
+.cite{background:#f4f9ff;border:2px dashed #9ecdf2;border-radius:18px;padding:12px 16px 14px;margin-top:14px;
+  font-size:.93rem;color:var(--ink-soft);position:relative}
+.cite::before{content:"🔍 考据小注";display:block;font-size:.76rem;font-weight:900;color:var(--blue-deep);letter-spacing:.1em;margin-bottom:4px}
+.cite b{color:var(--blue-deep)}
+/* 图表 */
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+.tbl th,.tbl td{border:1px solid #f0e2c8;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#fff6e2;font-weight:900;color:var(--ink);white-space:nowrap}
+.tbl td{color:var(--ink-soft)}
+.tbl td b{color:var(--ink)}
+/* ===== 「千里」卷首语 ===== */
+.qintro{margin:18px 0 8px;background:linear-gradient(180deg,#fff8e0,#fffdf5);
+  border:2px solid var(--yellow-deep);border-radius:22px;padding:16px 20px 14px;
+  box-shadow:0 4px 0 rgba(232,162,10,.18)}
+.qintro h3{font-size:1.05rem;color:var(--orange-deep);letter-spacing:.03em;line-height:1.6}
+.qintro p{font-size:.95rem;color:var(--ink-soft);line-height:1.9;margin-top:8px}
+.qintro b{color:var(--orange-deep)}
+
+/* 图片区 */
+.media{margin:16px -4px 4px;border-radius:20px;overflow:hidden;border:3px solid #f2e4c8;position:relative;background:#fff}
+.card.c1 .media{border-color:#cfe8ff}
+.card.c2 .media{border-color:#d8f0dc}
+.card.c3 .media{border-color:#f6e2b4}
+.media img{display:block;width:100%;height:clamp(210px,40vw,320px);object-fit:cover;transition:transform .6s}
+.card:hover .media img{transform:scale(1.02)}
+.media .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 8px;font-size:.8rem;font-weight:700;color:#fff;
+  background:linear-gradient(transparent,rgba(40,30,15,.72));letter-spacing:.08em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2 .media,.g3 .media{margin:0}
+.g2 img,.g3 img{height:clamp(150px,26vw,210px)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g3 .cap,.g2 .cap{font-size:.68rem;padding-top:16px}
+.vid video{display:block;width:100%;max-height:460px;background:#000}
+.vid .cap{position:absolute;top:10px;bottom:auto;padding:4px 12px;font-size:.76rem;background:rgba(255,138,61,.9);
+  border-radius:30px;left:12px;color:#fff;font-weight:700}
+
+/* ===== 段落导航（吸顶） ===== */
+.secnav{position:sticky;top:var(--stickH,0px);z-index:60;
+  margin:10px -18px 0;padding:10px 18px;display:flex;gap:8px;align-items:center;
+  background:rgba(255,248,236,.97);backdrop-filter:blur(8px);border-bottom:3px dashed var(--yellow);
+  overflow-x:auto;scrollbar-width:none}
+.secnav::-webkit-scrollbar{display:none}
+.secnav a{flex:none;text-decoration:none;font-size:.86rem;font-weight:700;color:var(--ink-soft);
+  background:#fff;border:2px solid #f2e4c8;border-radius:30px;padding:6px 15px;letter-spacing:.04em;
+  transition:transform .2s,background .2s,color .2s;white-space:nowrap}
+.secnav a:active{transform:scale(.95)}
+.secnav a.num{min-width:36px;text-align:center;padding:6px 0;font-family:Georgia,serif;font-size:.92rem;
+  border-color:var(--orange);color:var(--orange-deep)}
+.secnav a.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 3px 0 var(--blue-deep)}
+.secnav a.num.on{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 3px 0 var(--orange-deep)}
+.secnav .lb{flex:none;font-size:.82rem;font-weight:700;color:var(--ink-soft);letter-spacing:.06em;white-space:nowrap}
+.secnav .stops{display:contents}
+@media(max-width:560px){
+  .secnav{flex-wrap:wrap;justify-content:center;row-gap:5px;padding:8px 12px}
+  .secnav .stops{display:flex;width:100%;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+  .secnav a{font-size:.76rem;padding:4px 10px}
+  .secnav a.num{min-width:27px;font-size:.84rem;padding:3px 0}
+}
+[data-anchor]{scroll-margin-top:190px}
+
+/* 提示条 */
+.tip{margin-top:36px;border-radius:24px;padding:22px 20px 20px;position:relative;text-align:center;
+  background:linear-gradient(135deg,#eaf5ff,#e3f8e8);border:3px solid #bfe3c9;color:var(--ink-soft);font-size:.95rem}
+.tip .tip-head{display:inline-block;font-weight:900;color:var(--blue-deep);font-size:1.02rem;letter-spacing:.08em;
+  background:#fff;border-radius:30px;padding:7px 22px;box-shadow:0 3px 0 rgba(61,155,233,.22)}
+.tip p{margin:14px 0 0;background:rgba(255,255,255,.75);border-radius:16px;padding:14px 16px;text-align:left}
+.tip p b{color:var(--ink)}
+.tip .seal{position:absolute;right:16px;top:-15px;background:#fff;border:3px solid var(--orange);color:var(--orange-deep);
+  border-radius:14px;padding:2px 12px;font-weight:900;transform:rotate(-4deg)}
+
+/* ===== 沿革长卷 ===== */
+.tl{margin-top:26px;position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:4px;border-radius:4px;
+  background:linear-gradient(180deg,var(--yellow),var(--orange),var(--green),var(--blue))}
+.tl .it{position:relative;background:var(--card);border:3px solid #f2e4c8;border-radius:20px;
+  padding:14px 18px 12px;margin-bottom:14px;box-shadow:0 5px 0 rgba(226,172,118,.14)}
+.tl .it::before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:4px solid var(--orange)}
+.tl .it .yr{display:inline-block;font-weight:900;color:var(--orange-deep);background:#fff3e4;border-radius:20px;
+  padding:1px 12px;font-size:.84rem;letter-spacing:.06em;margin-bottom:4px}
+.tl .it p{margin:2px 0;font-size:.96rem;color:var(--ink-soft)}
+.tl .it p b{color:var(--ink)}
+
+/* ===== 研学自测（折叠） ===== */
+.qa{background:var(--card);border:3px solid #d8f0dc;border-radius:18px;padding:12px 18px;margin-top:12px;
+  box-shadow:0 5px 0 rgba(87,178,106,.14)}
+.qa summary{cursor:pointer;font-weight:900;color:var(--ink);font-size:1rem;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .qn{color:var(--green-deep);font-family:Georgia,serif;margin-right:8px}
+.qa summary::after{content:" ＋";color:var(--green-deep);font-weight:900}
+.qa[open] summary::after{content:" －"}
+.qa .ans{margin-top:8px;padding-top:8px;border-top:2px dashed #d8f0dc;color:var(--ink-soft);font-size:.95rem}
+.qa .ans b{color:var(--orange-deep)}
+
+/* ===== 延展点 ===== */
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:22px}
+.extra .e{background:#fff;border:3px solid #f2e4c8;border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 rgba(226,172,118,.14)}
+.extra .e b{display:block;font-size:.98rem;color:var(--ink);margin-bottom:2px}
+.extra .e small{color:var(--green-deep);font-weight:700;letter-spacing:.06em}
+.extra .e p{margin-top:6px;font-size:.9rem;color:var(--ink-soft)}
+
+/* ===== 报名须知 ===== */
+.notes{display:grid;gap:14px;margin-top:26px}
+.note{background:var(--card);border:3px solid #f2e4c8;border-radius:22px;padding:18px 20px 16px;
+  box-shadow:0 6px 0 rgba(226,172,118,.16)}
+.note b{display:inline-flex;align-items:center;gap:8px;font-size:1.04rem;color:var(--orange-deep);letter-spacing:.06em}
+.note p{margin-top:6px;color:var(--ink-soft);font-size:.97rem}
+.note p b{display:inline;color:var(--ink);font-size:inherit}
+
+/* ===== 带队讲师 ===== */
+.teacher{display:block;margin:26px auto 0;max-width:400px;text-align:center;text-decoration:none;
+  background:var(--card);border:3px solid #f2e4c8;border-radius:26px;padding:20px 18px 20px;
+  box-shadow:0 6px 0 rgba(226,172,118,.18);transition:transform .3s,box-shadow .3s}
+.teacher:hover{transform:translateY(-4px);box-shadow:0 10px 0 rgba(226,172,118,.24)}
+.teacher img{display:block;width:clamp(200px,52vw,300px);margin:0 auto;border-radius:16px;
+  border:3px solid var(--yellow);box-shadow:0 8px 20px rgba(226,172,118,.35)}
+.teacher .t-name{margin-top:14px;font-weight:900;font-size:1.02rem;color:var(--ink);letter-spacing:.06em}
+.teacher .t-sub{font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+.teacher .t-link{display:inline-block;margin-top:10px;font-size:.9rem;font-weight:700;color:var(--orange-deep);
+  background:#fff3e4;border-radius:30px;padding:5px 20px;letter-spacing:.08em;
+  box-shadow:0 3px 0 var(--orange-deep)}
+.teacher:hover .t-link{background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange-deep)}
+
+/* 底部 */
+footer{margin-top:70px;text-align:center;color:var(--ink-soft);font-size:.86rem}
+footer .big{font-size:1.25rem;font-weight:900;letter-spacing:.2em;
+  background:linear-gradient(90deg,var(--blue-deep),var(--orange-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .src{margin-top:14px;font-size:.78rem;line-height:1.9;color:#a1957f;text-align:left;
+  border-top:1px dashed #e8dcc4;padding-top:12px}
+
+/* 动画 */
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.fade{opacity:0;animation:popIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .badge{animation-delay:0s}.brand{animation-delay:.08s}.brand-sub{animation-delay:.16s}
+.brand-emoji{animation-delay:.22s}.hero p{animation-delay:.3s}.hero-meta{animation-delay:.42s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sun{animation:floaty 5s ease-in-out infinite}
+.cloud{animation:floaty 7s ease-in-out infinite}
+.cloud.c2{animation-delay:1.2s}
+
+.route{display:none}
+.route.on{display:block;animation:popIn .45s ease}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .card{padding:20px 16px 18px}
+  .g3{grid-template-columns:1fr 1fr}
+  .g3 img{height:150px}
+  .sec-sub{margin-left:0}
+  .tbl th,.tbl td{padding:6px 7px;font-size:.88rem}
+}
+@media(min-width:641px){
+  .spots{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start;grid-auto-flow:dense}
+  .card-big{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div id="topbar"><i id="pb"></i></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="wall"></div>
+  <div class="hero-inner">
+    <div class="badge fade">🌿 耆骥千里版 · City Walk · 详版</div>
+    <div class="brand fade">吴地时光机</div>
+    <div class="brand-sub fade">文史研学 CITYWALK · 文庙图志 · 详版</div>
+    <div class="brand-emoji fade">🏯 🧭 📜 🌳 🚶‍♂️‍➡️</div>
+    <p class="fade">老骥伏枥，志在千里。这一次，我们把文庙<b>走全、讲透</b>：从庙外牌坊到一块压舱石，<b>八站一程</b>——四块国宝碑、一座楠木殿、五棵古银杏、一位先贤。边走边聊，看见苏州两千五百年文脉的来处。</p>
+    <div class="hero-meta fade"><span>◆</span>文庙线 · 府学文脉寻踪<span>◆</span><br>八站打卡 · 半日慢游 · 详版</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== 段落导航（吸顶） ===== -->
+  <nav class="secnav" id="secnav">
+    <a href="#mingren">⭐ 文庙名人堂</a>
+    <a href="#history">📜 府学千年</a>
+    <a href="#quiz">🧠 研学自测</a>
+    <a href="#notes">📋 报名须知</a>
+    <a href="#teacher">🧑‍🏫 带队讲师</a>
+    <span class="stops">
+      <span class="lb">🚩 八站打卡</span>
+      <a href="#" class="num" data-stop="1">1</a>
+      <a href="#" class="num" data-stop="2">2</a>
+      <a href="#" class="num" data-stop="3">3</a>
+      <a href="#" class="num" data-stop="4">4</a>
+      <a href="#" class="num" data-stop="5">5</a>
+      <a href="#" class="num" data-stop="6">6</a>
+      <a href="#" class="num" data-stop="7">7</a>
+      <a href="#" class="num" data-stop="8">8</a>
+    </span>
+  </nav>
+
+  <!-- ===== 关于「千里」· 详版 ===== -->
+  <div class="qintro">
+    <h3>🌿 关于「千里」——这套研学线路的名字</h3>
+    <p>曹操《龟虽寿》有名句：「<b>老骥伏枥，志在千里；烈士暮年，壮心不已</b>。」——年长的骏马虽伏在马槽边，胸中仍装着千里的远方。</p>
+    <p>这套线路专为长者而设，取名「<b>千里</b>」，正是取这份心意：<b>脚步可以放慢，眼光仍要放远</b>。愿每一位同行的老友，都在熟悉的街巷里走出新的天地。</p>
+    <p>本页是文庙线的「<b>详版</b>」：在简版四站的基础上补全为<b>八站</b>，并加入《府学千年》沿革长卷与研学自测——每一站都给到看点、故事与一句老话背后的考据。所以本页里的每一张小任务，都叫「<b>千里任务卡</b>」：不为考记忆，只为给您一个由头——边走、边看、边聊。</p>
+  </div>
+
+  <div class="route on" id="r1">
+    <div class="sec-head">
+      <div class="sec-no">🏛️</div>
+      <div><h2>苏州文庙 · 千里同行集合！</h2><div class="en">SUZHOU CONFUCIAN TEMPLE</div></div>
+    </div>
+    <p class="sec-sub">主题：府学文脉 · 范仲淹创办苏州府学，八站一路到底不回头：牌坊 → 泮池 → 棂星门 → 四大宋碑 → 古银杏 → 大成殿 → 明伦堂 → 廉石。全程步行，半日可游。</p>
+
+    <div class="spots">
+
+    <!-- ① -->
+    <div class="card c1">
+      <div class="top-ico">🏮</div>
+      <div class="stopbadge">🚩 第一站</div>
+      <h3>文庙前牌坊 · 德参天地，道冠古今</h3>
+      <span class="tag">🏷️ 庙外定调</span><span class="tag">🏷️ 两坊夹门</span>
+      <div class="media"><img src="images/wp_fanhua_wuxian.jpg" alt="姑苏繁华图中文庙段" loading="lazy"><div class="cap">清·徐扬《姑苏繁华图》文庙段 —— 画中坊题清晰者为吴县县学，府学仅存远景</div></div>
+      <p>进庙之前，先看门口这两句话：<b>「德参天地」「道冠古今」</b>——德行与天地并列，学说超越古今。把一个人捧到和天地平起平坐，中国历史上享受这个待遇的，只有<b>孔子</b>。看细节：这是<b>两座牌坊</b>，东坊题「德参天地」、西坊题「道冠古今」，一左一右夹住文庙正门。几乎所有文庙正门东西两侧都有这样一对牌坊——看到两坊夹门，基本可以断定：里面是孔庙。</p>
+      <p>牌坊为什么值得驻足？因为它藏的是一道<b>规格题</b>：龙凤、云纹、三间四柱，一砖一石都在说明“这个人被抬到了什么位置”。看懂了这两句话，后面每一站的“高看一眼”就都有了前提。</p>
+      <div class="cite">现存的这对牌坊是<b>当代复制品</b>，而且是把当年东西两座牌坊<b>合二为一</b>；原址在今新市路（东坊近人民路口、西坊在新市路中段），六七十年代因拓宽道路被拆。1936 年的老照片上，「德参天地」坊清清楚楚。形制复原了，<b>坊题却换成了全国通行的「德侔天地」</b>——字是别家的字，坊是自家的坊。</div>
+      <p><span class="hl">小语文</span>：「参」在这里不读 cān，读 <b>sān</b>，通“叁”——孔子与天地并列为三。</p>
+      <div class="key">找一找：坊上写的到底是「德<b>参</b>天地」还是「德<b>侔</b>天地」？再数一数——一座文庙正门，配几座牌坊？</div>
+    </div>
+
+    <!-- ② -->
+    <div class="card c1">
+      <div class="top-ico">💧</div>
+      <div class="stopbadge">🚩 第二站</div>
+      <h3>泮池 · 入泮礼与下马碑</h3>
+      <span class="tag">🏷️ 科举起点</span><span class="tag">🏷️ 规格证书</span>
+      <p>进门先看水——半圆形的水池叫<b>泮池</b>，上面架着泮桥。古时候考中秀才，第一件大事就是来文庙拜孔子，再从泮桥上走过去，这叫<b>入泮礼</b>，相当于古代读书人的“开学典礼”。从这一刻起，就正式进入读书人的圈子了。</p>
+      <p>池边这块碑更硬气：「<b>文武官员军民人等至此下马</b>」——文官下轿、武官下马，皇帝来了也要步行。这不是给某位大官立的规矩，是<b>全社会对文化的低头礼</b>。当年泮桥南侧还有一座「泮宫」坊，是府学的正门标志，上世纪六十年代拆毁，只剩这个池子留了下来。</p>
+      <div class="cite">文庙里还有一个「<b>洗马池</b>」——不是给马洗澡的池子。「洗马」读 <b>xiǎn mǎ</b>，是古代官职「<b>太子洗马</b>」，太子身边的图书秘书。这是文庙里最好的一道纠错题，考住一个是一个。</div>
+      <div class="key">想一想：泮池为什么是<b>半圆</b>的？——古礼里，天子之学四面环水（辟雍），诸侯之学只能半水（泮宫）；一个圆，只画一半，就是身份的刻度。再数一数泮桥有几座。</div>
+    </div>
+
+    <!-- ③ -->
+    <div class="card c1">
+      <div class="top-ico">⛩️</div>
+      <div class="stopbadge">🚩 第三站</div>
+      <h3>棂星门 · 尊孔如尊天</h3>
+      <span class="tag">🏷️ 文庙第一道门</span><span class="tag">🏷️ 门会搬家</span>
+      <p>文庙的第一道门为什么叫「<b>棂星门</b>」？「棂星」就是「灵星」，又叫「天田星」——汉朝人祭它求丰收，后来引申为「<b>主得士之庆</b>」，管的就是选拔人才。孔子被尊为文星，文庙的门用天上的星来命名，寓意一句话：<b>尊孔如尊天</b>。</p>
+      <p>再看形制：五间六柱石牌坊，三座门并列——中门最高大，专供皇帝与主祭通行，侧门给官员和读书人。一座门，把古代社会的礼仪等级全写在石头上。它是<b>江苏省现存诸文庙棂星门中最工巧的一座</b>，构件上雕着龙、凤、鹤、云与花卉，三座门之间用四座影壁相连。</p>
+      <div class="cite"><b>门会搬家</b>：元至治二年（1322）始建 → 明洪武六年（1373）知府魏观主持南移约 300 米 → 上世纪六十年代文庙一度改作工厂，棂星门被拆 → 1980 年前后构件移建到今天的位置。所以你到了会发现<b>大成门反而在棂星门南面</b>，格局有点“反常”——那是搬家留下的痕迹。<b>门会搬家，文脉不搬家。</b></div>
+      <p><span class="hl">一幅画里的老文庙</span>：乾隆年间徐扬画的《姑苏繁华图》上，棂星门、戟门、大成殿的轮廓都认得出——两百多年前的一幅画，替我们存了一份“老文庙的照片”。〈小考据：画中两座牌坊画得最细、坊题清晰可读的那座文庙，其实是<b>吴县县学</b>，坊题作「招贤」「育才」；我们的府学在画里只是远景轮廓。〉</p>
+      <div class="key">数一数三座门——猜猜哪一座是留给皇帝的？</div>
+    </div>
+
+    <!-- ④ 重头戏 -->
+    <div class="card card-big c3">
+      <div class="top-ico">🗿</div>
+      <div class="stopbadge">🚩 第四站 · 全馆重头戏</div>
+      <h3>四大宋碑 · 天 地 人 城</h3>
+      <span class="tag">🏷️ 1961 年首批国保</span><span class="tag">🏷️ 帝王的教科书</span><span class="tag">🏷️ 一座城的底片</span>
+      <p><b>先看“含金量”</b>：「全国重点文物保护单位」保护的通常是大规模的古代建筑或建筑群。1961 年 3 月 4 日国务院公布<b>第一批名单，全国只有 180 处</b>——故宫、长城都在这一批。那一年苏州入选六处：虎丘塔、拙政园、留园、太平天国忠王府、甪直保圣寺罗汉塑像，再就是我们脚下这一处。另外五处不是塔、就是园、或是王府大殿，唯独这里是<b>四块石碑</b>，在官方分类表上单独归入「<b>石刻及其他</b>」。<b>个头不大，地位一样。</b></p>
+      <div class="media"><img src="images/s1_pingjiangtu.jpg" alt="平江图碑拓" loading="lazy"><div class="cap">《平江图》碑拓 —— 南宋绍定二年（1229）刻，中国现存最完整的古代城市石刻地图</div></div>
+      <p><b>三块“帝王教材”</b>：尺寸几乎一样的三块碑，出自同一个人——南宋学者<b>黄裳</b>（1146—1194），号兼山，四川剑阁人。他是一位真正的“帝师”：嘉王赵扩的老师（嘉王后来登基，就是宋宁宗）。绍熙元年（1190），他为教这位未来的皇帝绘制了八幅图，史称「<b>绍熙八图</b>」。温州人<b>王致远</b>在四川得到原图，淳祐七年（1247）带回苏州摹刻上石——据说刻了四块，毁了一块。</p>
+      <table class="tbl">
+        <tr><th>碑名</th><th>它讲什么</th><th>一句话看点</th></tr>
+        <tr><td><b>天文图</b></td><td>上半为圆形全天星图，下半为说明文字</td><td>刻<b>恒星 1434 颗</b>，还画出银河——世界上现存最古老的<b>实测</b>全天石刻星图，观测数据来自北宋元丰年间（1078—1085）那次大规模恒星测量</td></tr>
+        <tr><td><b>地理图</b></td><td>北宋疆域图，北至黑龙江、西至玉门关、南至海南岛</td><td>碑下跋文最动人：「乃今日自关以东、河以南，<b>绵亘万里，尽为贼区</b>……追思祖宗开创之劳，可不为之流涕太息哉！」刻碑时北方已沦陷——一张地图，是一声叹息</td></tr>
+        <tr><td><b>帝王绍运图</b></td><td>从五帝到南宋，<b>13 个朝代、247 个帝号</b>的世系图</td><td>碑下一行字是核心：「自古及今，<b>治不能十一，而乱常八九</b>，为君者亦可以知所戒矣」——太平日子不到十分之一</td></tr>
+      </table>
+      <p><b>一块“城市底片”</b>：最大、也最特别的是《平江图》——它不是给皇帝的教材，是给这座城市拍的照片。1129 年金兵攻入平江（苏州），全城化为废墟；此后百年重建，绍定二年（1229）知府<b>李寿朋</b>主持，把重建后的苏州城全貌刻上石碑。图上刻了河道 20 条、大街 20 条、<b>桥梁 359 座</b>、庙宇殿堂 250 余处，连树木都画了。「<b>水陆并行、河街相邻</b>」的双棋盘格局，与今天的苏州古城高度吻合；图中央那条纵贯南北的<b>卧龙街，就是今天的人民路</b>。</p>
+      <div class="cite">1917 年，碑图文已模糊、左下角还缺了一块，乡人<b>叶德辉、朱锡梁主持“督工深刻”</b>——我们今天看到的清晰图面，其实是那次“翻新”的成果。一块碑，被这座城市前后保存了两遍。<br>〈顺着这条线还能牵出一位老朋友：1917 年督工刻碑的<b>朱锡梁</b>，1903 年曾在狮子山顶扯起“招国魂”的黑幡——一座山、一块碑，同一个人的两件作品。〉</div>
+      <div class="key">找一找：图中央那条“卧龙街”，今天是哪条路？再数一数——天文图上有多少颗星？（答案就在上面两段里）</div>
+    </div>
+
+    <!-- ⑤ -->
+    <div class="card c2">
+      <div class="top-ico">🌳</div>
+      <div class="stopbadge">🚩 第五站</div>
+      <h3>五棵古银杏 · 看过 900 年读书人的“活文物”</h3>
+      <span class="tag">🏷️ 苏州最老银杏群</span><span class="tag">🏷️ 树抱树</span>
+      <div class="g2">
+        <div class="media"><img src="images/s3_ginkgo1.jpg" alt="文庙古银杏金黄" loading="lazy"><div class="cap">古银杏 · 秋日满树金黄</div></div>
+        <div class="media"><img src="images/s3_ginkgo2.jpg" alt="文庙银杏庭院全景" loading="lazy"><div class="cap">庭院银杏 · 红墙金叶</div></div>
+      </div>
+      <p>从碑殿区的小门出来，迎面就是一片浓荫——这是苏州城内<b>最古老的银杏群</b>。最年长的「<b>寿杏</b>」约 850 岁；还有福杏、三元杏、连理杏、灵杏。它们见过谁？见过元朝人刻棂星门，见过明朝人重建大成殿，见过九百年里一届又一届读书人走进这座学堂。碑会风化，殿会重修，<b>树是这里唯一从未离开过的“见证人”</b>——所以我们叫它“活文物”。</p>
+      <p>五棵里传说有一棵叫「<b>三元杏</b>」——曾遭雷击，半边树身被烧，眼看活不成了，却又奇迹般复活，如今枝繁叶茂。民间说它见证的正是<b>钱棨</b>的传奇：屡遭打击、愈挫愈勇。（“三元杏”之名是民间口传，“雷击复生”则是现场可核验的事实——到树下去找找它的“伤疤”。）</p>
+      <div class="cite"><b>树抱树</b>：「连理杏」的树怀里还抱着一棵<b>朴树</b>——一个壳里长出两家人。银杏是活化石，与恐龙同龄；苏州人把它种在文庙里，寓意“书要读得久，像银杏一样活千年”。</div>
+      <div class="key">抱一抱最粗的那棵树——几个人才合抱得过来？再找一找那棵“树抱树”。</div>
+    </div>
+
+    <!-- ⑥ 大成殿 -->
+    <div class="card card-big c3">
+      <div class="top-ico">🏯</div>
+      <div class="stopbadge">🚩 第六站 · 建筑之王</div>
+      <h3>大成殿 · 全国唯一的楠木大成殿</h3>
+      <span class="tag">🏷️ 50 根金丝楠木柱</span><span class="tag">🏷️ 重檐庑殿顶</span><span class="tag">🏷️ 庙学合一</span>
+      <div class="g2">
+        <div class="media"><img src="images/s2_dachengdian.jpg" alt="楠木大成殿与孔子像" loading="lazy"><div class="cap">楠木大成殿 —— 供奉孔子的文庙主体建筑</div></div>
+        <div class="media"><img src="images/wp_dacheng_then_now.jpg" alt="大成殿古今同机位" loading="lazy"><div class="cap">大成殿 · 古今同机位对照</div></div>
+      </div>
+      <p>「<b>大成</b>」两个字出自孟子对孔子的评价——“<b>孔子之谓集大成者</b>”：把古代圣贤的学问集成于一身。全国文庙的主殿都叫大成殿，但这一座有三个“全国独一份”。</p>
+      <p><b>看建筑</b>：面阔<b>七间</b>、进深<b>十三檩</b>；<b>重檐庑殿顶</b>——古建筑屋顶的最高等级，基本只有皇家建筑才用，正脊上还有两米高的龙吻；殿内立着<b>50 根金丝楠木巨柱</b>，是全国文庙中<b>唯一的楠木大成殿</b>。南宋绍兴十一年（1141）始建，现存建筑为明成化十年（1474）重建，1982、2000 年两次大修。苏州旧城内，规模仅次于玄妙观三清殿。</p>
+      <div class="cite"><b>屋顶的隐藏身份</b>：并称的“中国四大文庙”（曲阜孔庙、北京孔庙、南京夫子庙、吉林文庙）里，<b>只有北京孔庙（国庙）用重檐庑殿顶</b>，曲阜、南京、吉林都是重檐歇山。苏州文庙大成殿同样是<b>重檐庑殿顶</b>——一座地方府学，拿到了与北京国庙同级的屋顶制式。规模上输四大文庙一圈，<b>制式上却与北京国庙并肩、压过其余三家</b>——这就是“小而硬”的底气。</div>
+      <p><b>进殿五件事</b>：① <b>闻</b>——深吸一口气，楠木有淡淡的幽香，几百年不散；② <b>数</b>——抬头找柱子，五十根；③ <b>拜</b>——正中是孔子塑像，两侧是“四配”（颜回、曾子、子思、孟子）；④ <b>找</b>——在“十二哲”里找一位我们的“南方学长”<b>言偃</b>；⑤ <b>读</b>——抬头读御匾：康熙题「<b>万世师表</b>」，雍正题「<b>大成殿</b>」。</p>
+      <div class="cite">黄梅天，殿里的楠木柱要用麻丝织品包裹养护——很多苏州人都不知道殿柱是楠木，是现成的“藏起来的国宝”。殿内还藏有孔子及弟子刻像、《孔子圣迹图》等<b>孔子系列碑刻 148 方</b>。另：文庙里还存着整座府学的格局——东轴线祭祀（文庙）、西轴线教学（府学），祭祀与教育一体，这就是范仲淹开创的「<b>庙学合一</b>」。</div>
+      <div class="key">考考自己：这座殿<b>几开间</b>？<b>进深几檩</b>？<b>几根柱子</b>？——七间、十三檩、五十柱，记住了就是一辈子的苏州名片。</div>
+    </div>
+
+    <!-- ⑦ -->
+    <div class="card c2">
+      <div class="top-ico">🧑‍🏫</div>
+      <div class="stopbadge">🚩 第七站</div>
+      <h3>明伦堂 · 先忧后乐的齐诵</h3>
+      <span class="tag">🏷️ 府学讲堂</span><span class="tag">🏷️ 一世之师</span>
+      <div class="media"><img src="images/s4_fanzhongyan.jpg" alt="明伦堂范仲淹彩塑" loading="lazy"><div class="cap">明伦堂内的范仲淹彩塑 —— 上悬「一世之师」匾</div></div>
+      <p>这座堂叫「<b>明伦堂</b>」，是府学的讲堂。“明伦”出自《孟子》——“学则三代共之，皆所以<b>明人伦</b>也”：古往今来学校教的东西会变，但“明白做人的道理”这一条不变。这就是这所学校的“课程目标”，九百年没改过。堂内供着<b>范仲淹彩塑</b>（高 4.6 米、重 1.5 吨），上悬「<b>一世之师</b>」匾；楹联就是《岳阳楼记》名句——「居庙堂之高则忧其民，处江湖之远则忧其君」。</p>
+      <p>风水先生曾说，这块地是“龙头”宝地，在此建宅，范家子孙必世代出公卿。范仲淹却笑了：一家独贵，有什么意思？他把这块地捐了出来——在上面建文庙祭孔子、办府学让全苏州的孩子读书。「<b>吾家有其贵，孰若天下之士咸教育于此，贵将无已焉。</b>」结果历史给出了最精彩的回答：府学兴，苏州文运兴，此后苏州共走出 <b>51 位文武状元</b>。</p>
+      <div class="cite">明伦堂始建于明正德元年（1505）。范仲淹晚年又办了「<b>范氏义庄</b>」——用一千亩良田的租金资助族中贫困子弟，运转了八百多年。今天的文庙只是当年府学的一小块：鼎盛期占地约 150 亩，如今约 1.5 万平方米，其余大部分已划入北侧的<b>苏州中学</b>——那块“风水宝地”上，读书声一天没停过。</div>
+      <div class="key">在范公像前一起念一句：「<b>先天下之忧而忧，后天下之乐而乐。</b>」——九百年前的话，今天从我们嘴里念出来，就是文脉：它不断在人身上，就活着。</div>
+    </div>
+
+    <!-- ⑧ -->
+    <div class="card c2">
+      <div class="top-ico">🪨</div>
+      <div class="stopbadge">🚩 第八站 · 收官故事会</div>
+      <h3>廉石 · 一块石头的廉洁证明</h3>
+      <span class="tag">🏷️ 陆绩压舱石</span><span class="tag">🏷️ 两次搬家</span>
+      <p>最后一块石头，故事性最强。三国时东吴有位<b>郁林太守陆绩</b>——郁林在今天广西玉林——他本人是苏州人，为官清廉。任满回乡时，家当只有几箱书和简单行装，船太轻，压不住风浪；他让船工从岸边搬了一块无主的大石头压舱，这才平安回到苏州。回家后把石头放在宅门前，取名「<b>郁林石</b>」。后人写诗赞他：「郁林太守史称贤，金珠不载载石还。」别人衣锦还乡，他运了一船石头。</p>
+      <p>这块石头后来“换过两次工作单位”：① 明弘治九年（1496），监察御史<b>樊祉</b>巡视苏州，把石头移进城中察院场，建亭保护，亲手题名「<b>廉石</b>」——从此它有了正式名字，成了百官的一面镜子。② 清康熙四十八年（1709），苏州知府<b>陈鹏年</b>觉得它应当放在教育场所，把廉石移入文庙明伦堂前——从此再没挪过窝。如今石高约 2.45 米、宽约 2 米，形如船帆，上刻红色“廉石”二字。</p>
+      <div class="cite">旁边的「<b>瑞石</b>」是 1709 年与廉石并置的：天启四年（1624）疏浚河道挖出的异石，夜里“有光烛天”，巡抚周起元把它放在府学庭中，取名瑞石——<b>清廉与祥瑞，在文庙里做了一对邻居</b>。<br>这块石头到今天还在“上班”：2010 年“廉石”成为我国廉政建设史上<b>首例廉政文化注册商标</b>，2015 年文庙里建起<b>廉石文化展示馆</b>。一块三国时期的石头，连续“任职”一千八百年。</div>
+      <div class="key">给廉石拍一张“帆船造型”的照片吧；再想一想：陆绩当太守，回乡为什么只带石头、不带金子？</div>
+    </div>
+
+    <a class="card c2" href="https://weixin.qq.com/sph/AskDupdqly" target="_blank" rel="noopener">
+      <div class="top-ico">🎬</div>
+      <div class="stopbadge" style="background:var(--pink);box-shadow:0 3px 0 #d14b4b">🎬 视频号</div>
+      <h3>封子老师讲文庙 · 大成殿前的五棵古银杏</h3>
+      <div class="media"><img src="images/sph_wenmiao.jpg" alt="视频封面 · 文庙古银杏" loading="lazy"><div class="cap">▶ 点击观看 · 老照片里的文庙与古银杏故事</div></div>
+      <p>850 岁的<b>寿杏</b>、650 岁的<b>福杏</b>、雷击后又复活的<b>三元杏</b>、怀抱朴树的<b>连理杏</b>、默默站在角落的<b>灵杏</b>——大成殿前五棵古银杏，每棵都有一段传奇。</p>
+      <div class="key">看视频找答案：哪棵银杏遭过雷劈却“浴火重生”？等会儿进园子去找一找它！</div>
+    </a>
+
+    </div>
+
+    <!-- 延展三处 -->
+    <div class="sec-head" style="margin-top:46px">
+      <div class="sec-no" style="border-color:var(--green);box-shadow:0 4px 0 rgba(87,178,106,.3)">🧭</div>
+      <div><h2>顺路三处 · 看时间可选</h2><div class="en">OPTIONAL &amp; NEARBY</div></div>
+    </div>
+    <div class="extra">
+      <div class="e"><b>言子铜像</b><small>入庙前 · 一步路</small><p>文庙南面照壁南侧小公园里，立着言偃铜像——孔子七十二贤中唯一的南方人，后世尊为“南方夫子”。先记住这张脸，进了大成殿再在“十二哲”里把他找出来。</p></div>
+      <div class="e"><b>文天祥石像</b><small>庙内碑刻展区</small><p>他二十岁中状元，官至右丞相，南宋末年曾任<b>平江府知府</b>（苏州的一把手），在苏州部署抗元。这尊石像曾残破：头像被毁，1989 年移入碑刻博物馆抢救，2001 年修复头像——石像的遭遇，也是文庙的缩影。</p></div>
+      <div class="e"><b>苏州中学</b><small>出庙后 · 墙外可讲</small><p>府学旧址的直接继承者。钱穆在此执教、钱伟长在此就读，校史馆还存着乾隆为钱棨“连中三元”题写的《三元诗》碑。当年 150 亩的府学，如今大部分就是这所校园（入校参观需另行预约）。</p></div>
+      <div class="e"><b>一城三学</b><small>讲师应答 · 延伸</small><p>苏州古城曾有三座文庙：<b>府学文庙</b>（今存，我们的主场）、<b>长元县学文庙</b>（大成殿存于平江实验学校内，可预约）、<b>吴县县学文庙</b>（片瓦无存，唯《姑苏繁华图》留影）。一城三学，正是科举时代苏州“崇文”的家底。</p></div>
+    </div>
+
+    <div class="tip">
+      <span class="seal">学</span>
+      <div class="tip-head">🎈 给老友们的温馨提示</div>
+      <p>本线路全程位于苏州文庙（苏州碑刻博物馆），<b>免费开放、周一闭馆</b>，适合半日慢游。动线一路到底不回头：牌坊 → 泮池 → 棂星门 → 四大宋碑 → 古银杏 → 大成殿 → 明伦堂 → 廉石；廉石就在明伦堂前庭，折返数十步即到。春秋两季银杏季景致最佳，记得带相机；园内多石板路，穿一双跟脚的软底鞋最舒服。</p>
+    </div>
+  </div>
+
+  <!-- ===== 府学千年 · 沿革长卷 ===== -->
+  <div class="sec-head" id="history" data-anchor>
+    <div class="sec-no">📜</div>
+    <div><h2>府学千年 · 一表通</h2><div class="en">A THOUSAND YEARS IN ONE PAGE</div></div>
+  </div>
+  <p class="sec-sub">这座学堂为什么叫“府学”？它又是怎么从一块私家风水宝地，变成苏州文脉的总开关的？从 1035 年一路看下来，九百年其实只是一条线。</p>
+
+  <div class="tl">
+    <div class="it"><span class="yr">1035 · 北宋</span><p>范仲淹知苏州，捐出城南一块“龙头宝地”，创办<b>苏州府学</b>——庙学合一，办学与祭孔同址。元人评：“天下郡学莫盛于宋，然其始兴于吴郡。”</p></div>
+    <div class="it"><span class="yr">1046</span><p>范仲淹在邓州写下《<b>岳阳楼记</b>》——“先天下之忧而忧，后天下之乐而乐”，比办府学晚十一年。后来这句话挂进了文庙明伦堂。</p></div>
+    <div class="it"><span class="yr">1049</span><p>范仲淹于苏州置良田千亩，设「<b>范氏义庄</b>」，赡养族中贫寒子弟——运转八百余年，中国最早的家族慈善基金之一。</p></div>
+    <div class="it"><span class="yr">1141</span><p><b>大成殿</b>始建（南宋绍兴十一年）；现存建筑为明成化十年（1474）重建，殿内 50 根金丝楠木柱为全国文庙唯一。</p></div>
+    <div class="it"><span class="yr">1229</span><p>知府李寿朋主持，把重建后的苏州城刻上石碑——「<b>平江图</b>」；同年，范成大《吴郡志》由他刊行。一张图、一部志，同年同主，是南宋苏州城市记忆的“双璧”。</p></div>
+    <div class="it"><span class="yr">1247</span><p>温州人王致远把黄裳的“绍熙八图”从四川带回苏州，摹刻上石——今天文庙里的<b>天文图、地理图、帝王绍运图</b>三碑由此而来。</p></div>
+    <div class="it"><span class="yr">1322 · 元</span><p><b>棂星门</b>始建（元至治二年）。</p></div>
+    <div class="it"><span class="yr">1373 · 明</span><p>知府魏观主持，棂星门<b>南移约 300 米</b>——因为当年的府学实在太大了，最南端一直抵到新市路。</p></div>
+    <div class="it"><span class="yr">1496</span><p>监察御史樊祉把陆绩的压舱石移入城中，题名「<b>廉石</b>」——一块石头从此成为百官的镜子。</p></div>
+    <div class="it"><span class="yr">1505</span><p><b>明伦堂</b>始建（明正德元年），府学的讲堂；今供范仲淹彩塑，悬「一世之师」匾。</p></div>
+    <div class="it"><span class="yr">1558</span><p>建文庙前牌楼（明嘉靖三十七年），初匾“万世师表”。</p></div>
+    <div class="it"><span class="yr">1624</span><p>疏浚河道挖出异石，夜里“有光烛天”，巡抚周起元置之于府学庭中，名「<b>瑞石</b>」。</p></div>
+    <div class="it"><span class="yr">1709 · 清</span><p>知府陈鹏年把<b>廉石移入文庙明伦堂前</b>，与瑞石并置——从此再没挪过窝。</p></div>
+    <div class="it"><span class="yr">1766—1781</span><p>苏州人<b>钱棨</b>县、府、院试连夺案首，乡试落榜六次，第七次中解元，再夺会元、殿试状元——「<b>六元及第</b>」，中国科举史上唯一获官方全程认证的一人。苏州为他立「三元坊」。</p></div>
+    <div class="it"><span class="yr">1917 · 民国</span><p>叶德辉、朱锡梁主持，将漫漶残缺的《平江图》碑「<b>督工深刻</b>」——我们今天看到的清晰图面来自那一次。</p></div>
+    <div class="it"><span class="yr">1936</span><p>老照片里，「<b>德参天地</b>」坊还立在文庙正门东侧——这是后来复制品换题字之前，原题的最后影像证据。</p></div>
+    <div class="it"><span class="yr">1951</span><p>拓宽人民路，<b>三元坊</b>牌坊拆除——“坊”没了，“名”留下了：今天公交站、地铁站都叫三元坊。</p></div>
+    <div class="it"><span class="yr">1961</span><p>文庙内<b>四大宋碑</b>列入<b>第一批全国重点文物保护单位</b>（全国仅 180 处），登录名“苏州文庙内宋代石刻”。</p></div>
+    <div class="it"><span class="yr">1980 前后</span><p>文庙一度改作工厂后，棂星门构件<b>移建现址</b>——形成今日“大成门在棂星门南”的奇特格局。</p></div>
+    <div class="it"><span class="yr">2001</span><p>文庙建筑群列入<b>第五批全国重点文物保护单位</b>，与四大宋碑合并定名为「苏州文庙及石刻」。</p></div>
+    <div class="it"><span class="yr">2010 · 2015</span><p>「廉石」成为我国<b>首例廉政文化注册商标</b>；文庙内建起<b>廉石文化展示馆</b>。</p></div>
+    <div class="it"><span class="yr">今天</span><p>府学旧址上，北侧是<b>苏州中学</b>，南侧是<b>苏州文庙（苏州碑刻博物馆）</b>——那块风水宝地上，读书声一天没停过。</p></div>
+  </div>
+
+  <!-- ===== 文庙名人堂 ===== -->
+  <div class="sec-head" id="mingren" data-anchor>
+    <div class="sec-no">⭐</div>
+    <div><h2>文庙名人堂 · 和文庙有关的人</h2><div class="en">HALL OF FAME</div></div>
+  </div>
+  <p class="sec-sub">一座文庙，半部苏州读书史。这九位（组）人，都能在文庙里找到他们的“踪迹”——进馆记得对照找一找！</p>
+
+  <div class="spots">
+
+    <div class="card card-big c1">
+      <div class="top-ico">🧑‍🏫</div>
+      <div class="pbadge gold">至圣先师</div>
+      <h3>孔子 · 万世师表</h3>
+      <span class="tag">🏷️ 大成殿供奉</span><span class="tag">🏷️ 有教无类</span>
+      <p>大成殿正中供奉的就是<b>孔子</b>。殿名“大成”出自孟子对他的赞誉——“<span class="hl">集大成者</span>”。孔子之前，“学在官府”，教育被贵族垄断；他首创私学，以“自行束脩以上”（十条干肉）这样极低的门槛收徒，提出「<b>有教无类</b>」：无论出身贵贱，人人都有受教育的权利。弟子三千、贤人七十二；颜回穷到箪食瓢饮，公冶长坐过牢，孔子照样把女儿嫁给他。全国各地的文庙，都是为纪念他而建。</p>
+      <div class="key">进大成殿找一找：孔子的塑像、两旁的“四配十二哲”；抬头读一读「万世师表」匾——考考同行老友，“大成”二字出自哪位古人的评价？</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🌟</div>
+      <div class="pbadge up">南方夫子</div>
+      <h3>言偃（言子）· 文开吴会</h3>
+      <span class="tag">🏷️ 孔门七十二贤</span><span class="tag">🏷️ 唯一南方人</span>
+      <p><b>言偃</b>（前 506—前 443），字子游，吴地常熟人，比孔子小四十五岁，是孔子七十二贤弟子中<b>唯一的南方人</b>，位列“孔门十哲”文学科。孔子赞叹：「吾门有偃，<span class="hl">吾道其南</span>」——儒家学问传到江南，正是从言偃开始。他 22 岁背着书简从江南走到山东拜师；做过鲁国武城宰，满城弦歌，孔子还为此当众收回“割鸡焉用牛刀”的玩笑。暮年回乡讲学，63 岁渡江到青溪（今上海奉贤）——上海“<b>奉贤</b>”这个地名，就是“敬奉贤人”的意思。</p>
+      <div class="key">去大成殿的“十二哲”里把他找出来；再算一算：两千五百年前，他是背着书简一步步走到山东曲阜的——那有多远？</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🌾</div>
+      <div class="pbadge">府学奠基人</div>
+      <h3>范仲淹 · 先忧后乐</h3>
+      <span class="tag">🏷️ 舍宅建学</span><span class="tag">🏷️ 一世之师</span>
+      <p>北宋景祐二年（1035），<b>范仲淹</b>知苏州，把自家准备建宅的风水宝地捐出来，创办<b>苏州府学</b>，又设「<b>范氏义庄</b>」资助贫困子弟读书。他两岁丧父、划粥断齑苦读，一生三起三落；写下「<span class="hl">先天下之忧而忧，后天下之乐而乐</span>」。自府学而始，苏州文教大兴——明清两代苏州共出 51 位文武状元，稳坐“状元之乡”头把交椅。</p>
+      <div class="key">想一想：风水先生说那块地能让范家世代出公卿，他为什么反而捐了？在明伦堂范公像前，一起念一句“先天下之忧而忧”。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🏆</div>
+      <div class="pbadge">六元及第</div>
+      <h3>钱棨 · 连中六元的苏州传奇</h3>
+      <span class="tag">🏷️ 历史唯一</span><span class="tag">🏷️ 三元杏之谜</span>
+      <p>清代苏州人<b>钱棨</b>（1734—1799），从县试、府试、院试到乡试、会试、殿试，<b>六场考试场场第一</b>——“连中六元”，中国科举史上<b>唯一获官方全程认证的一人</b>！乾隆皇帝特赋《三元诗》表彰（碑今存苏州中学校史馆）。但要看清他的另一面：33 岁才中秀才，此后<b>乡试连落六次</b>，46 岁中解元、48 岁中状元——36 年磨一剑。他做官后拒绝依附和珅，遭排挤打压，晚年病逝于云南学政任上：学问硬，骨头更硬。传说大成殿前那棵遭雷击又复活的<b>三元杏</b>，正是他传奇的见证。</p>
+      <div class="key">连一连：乡试第一叫“解元”、会试第一叫“会元”、殿试第一叫“状元”——钱棨把多少个“元”都拿遍了？再到三元杏树下找找答案。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">👑</div>
+      <div class="pbadge up">吴越国始祖</div>
+      <h3>钱镠 · 保境安民的吴越王</h3>
+      <span class="tag">🏷️ 杭州临安人</span><span class="tag">🏷️ 钱氏先祖</span>
+      <p>顺着钱棨往上追家谱，钱氏家族的“老祖宗”是五代十国的<b>吴越国王钱镠</b>（852—932），杭州临安人，少年时还贩过私盐。他修捍海石塘（“钱王射潮”传说即由此而来）、设撩湖军疏浚西湖、扩筑杭州城、兴农桑、通海外贸易——“<b>上有天堂，下有苏杭</b>”的底子，有他一份大功劳。他留下的遗训是“善事中国，勿以易姓废事大之礼”，子孙据此纳土归宋，<b>兵不血刃完成和平统一</b>，江浙免于战火。</p>
+      <div class="key">听故事：钱王“射潮”驯服钱塘江大潮的传说流传千年——射退大潮的当然不是箭，是那股“跟天斗、跟地斗、绝不放弃”的劲。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🚀</div>
+      <div class="pbadge">一门才俊</div>
+      <h3>钱氏家族 · 群星闪耀</h3>
+      <span class="tag">🏷️ 一部家训传千年</span><span class="tag">🏷️ 苏州中学的校友</span>
+      <p>一部《钱氏家训》——“<span class="hl">利在一身勿谋也，利在天下者必谋之</span>”“子孙虽愚，诗书须读”——让钱家人才代代辈出。近现代最响亮的名片是科学界「<b>三钱</b>」：<b>钱学森</b>（中国航天之父）、<b>钱三强</b>（中国原子弹之父）、<b>钱伟长</b>（中国近代力学与应用数学奠基人之一）。三人并非近亲，却同出吴越钱氏、同受家训浸润。其中两位与苏州直接相关：<b>钱三强</b>是“苏州女婿”——夫人何泽慧是苏州振华女校走出的“中国的居里夫人”；<b>钱伟长</b>毕业于<span class="hl">苏州中学</span>（府学文庙旧址旁），他的四叔就是国学大师钱穆，当年正在苏州中学教书。</p>
+      <div class="key">数一数：钱家走出了多少位“大师”？你最佩服哪一位？说说你的理由。</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">🪨</div>
+      <div class="pbadge blue">一块石头的原主人</div>
+      <h3>陆绩 · 压舱石与廉石</h3>
+      <span class="tag">🏷️ 三国东吴</span><span class="tag">🏷️ 清廉标本</span>
+      <p>三国时东吴<b>郁林太守陆绩</b>，苏州人，为官清廉。任满回乡时行李太少、船身太轻，压不住风浪，只好从岸边搬一块无主大石压舱——回家后把石头放在宅门前，取名「郁林石」。后人赞他“金珠不载载石还”。明弘治九年（1496）御史樊祉为它题名「<b>廉石</b>」；清康熙四十八年（1709）知府陈鹏年把石头移进文庙明伦堂前。这块石头至今还在“上班”：2010 年「廉石」成为我国首例廉政文化注册商标。</p>
+      <div class="key">给廉石拍一张“帆船造型”的照片；再想一想：别人衣锦还乡带金银，他为什么只带一块石头？</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">⚔️</div>
+      <div class="pbadge blue">受过伤的石像</div>
+      <h3>文天祥 · 平江府的那位知府</h3>
+      <span class="tag">🏷️ 曾任平江知府</span><span class="tag">🏷️ 人生自古谁无死</span>
+      <p><b>文天祥</b>（1236—1283），江西吉安人，二十岁中状元，官至右丞相。他与苏州有一段直接缘分：南宋末年元兵南下，他出任<b>平江府知府</b>——苏州当时的“一把手”，就在这座城市部署抗元；后来兵败被俘，拒不降元，从容就义，留下「人生自古谁无死，留取丹心照汗青」。庙内这尊石像曾经历劫难：原立临顿路平江书院，特殊年代头像被毁，1989 年残像移入碑刻博物馆抢救保护，2001 年才修复头像——今天仍能看出“受过伤”的痕迹。</p>
+      <div class="key">走近看一看：石像上有修复的痕迹吗？一尊残破的像背后，是一段怎样的弯路历史？</div>
+    </div>
+
+    <div class="card c1">
+      <div class="top-ico">📖</div>
+      <div class="pbadge blue">两位“内容编辑”</div>
+      <h3>黄裳 &amp; 李寿朋 · 帝师与出版人</h3>
+      <span class="tag">🏷️ 绍熙八图</span><span class="tag">🏷️ 平江图 × 吴郡志</span>
+      <p>四大宋碑里藏着两位容易被忽略的“作者”。<b>黄裳</b>（1146—1194），南宋学者，宋宁宗赵扩的老师，为教这位未来的皇帝绘制“绍熙八图”——天文、地理、帝王绍运三碑就出自它；后由温州人王致远 1247 年摹刻上石。<b>李寿朋</b>，南宋绍定二年（1229）的苏州知府，主持刻成《平江图》，并在同年刊行范成大写了三十多年的《吴郡志》——<b>一张图、一部志，同年同主</b>，是南宋苏州城市记忆的“双璧”。</p>
+      <div class="key">四大宋碑的第一站在等你：找一找碑上有没有“刻碑人”的名字？八百年前，他们把自己的名字留在了石头上。</div>
+    </div>
+
+  </div>
+
+  <div class="more-tip">✨ 名人堂<b>持续补充中</b>——文庙两千年，来过、留下故事的人还有很多：苏舜钦、宋荦、樊祉、陈鹏年、周起元……敬请期待下一批“重量级嘉宾”！</div>
+
+  <!-- ===== 研学自测 ===== -->
+  <div class="sec-head" id="quiz" data-anchor>
+    <div class="sec-no">🧠</div>
+    <div><h2>研学自测 · 你能答对几题</h2><div class="en">SELF CHECK · 12 QUESTIONS</div></div>
+  </div>
+  <p class="sec-sub">走完全程，点开对一对答案——这是给自己的一张小成绩单，也是回家讲给儿孙听的谈资。</p>
+
+  <details class="qa"><summary><span class="qn">Q1</span>文庙正门那对牌坊上写的是哪两句话？</summary><div class="ans">东坊「<b>德参天地</b>」、西坊「<b>道冠古今</b>」——德行与天地并列，学说超越古今。注意“参”读 <b>sān</b>（通“叁”），意思是孔子与天地并列为三。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q2</span>今天看到的牌坊是真古董吗？</summary><div class="ans">不是，是<b>当代复制品</b>，且把当年东西两座牌坊合二为一。原坊立在今新市路一带，1936 年老照片上还写着「德参天地」；现存复制品改用了全国通行的「德侔天地」——<b>复原了形制，却换了原题</b>。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q3</span>泮池为什么是半圆形的？</summary><div class="ans">古礼：天子之学叫“<b>辟雍</b>”，四面环水；诸侯之学叫“<b>泮宫</b>”，只能半水。半圆形，正是身份的刻度。考上秀才来走一次泮桥，叫「<b>入泮礼</b>」，相当于古代的开学典礼。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q4</span>「洗马池」是给马洗澡的池子吗？</summary><div class="ans">不是。「洗马」读 <b>xiǎn mǎ</b>，是古代官职「<b>太子洗马</b>」——太子的图书秘书。这是文庙里最好的一道纠错题。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q5</span>「棂星门」的“棂星”是什么星？</summary><div class="ans">「棂星」即「灵星」，又叫「<b>天田星</b>」。汉朝人祭它求丰收，后来引申为“主得士之庆”，管的就是选拔人才。文庙的门用它命名，寓意「<b>尊孔如尊天</b>」。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q6</span>棂星门为什么“搬过家”？大成门怎么跑到它南面去了？</summary><div class="ans">元至治二年（1322）始建，明洪武六年（1373）南移约 300 米；上世纪六十年代文庙改为工厂时被拆，1980 年前后构件移建现址——所以形成了“<b>大成门在棂星门南</b>”的奇特格局。<b>门会搬家，文脉不搬家。</b></div></details>
+
+  <details class="qa"><summary><span class="qn">Q7</span>四大宋碑是“天、地、人、城”，各是哪一块？分别讲什么？</summary><div class="ans"><b>天</b>＝天文图（刻恒星 <b>1434 颗</b>，还画出银河，世界现存最古老的实测全天石刻星图）；<b>地</b>＝地理图（北宋疆域图，跋文叹“绵亘万里，尽为贼区”）；<b>人</b>＝帝王绍运图（13 朝 247 个帝号的世系图，“治不能十一，而乱常八九”）；<b>城</b>＝平江图（1229 年刻的苏州城平面图）。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q8</span>《平江图》上那条“卧龙街”，今天是苏州的哪条路？</summary><div class="ans"><b>人民路</b>——就是纵贯古城南北的那条中轴大路。图上共刻了河道 20 条、大街 20 条、<b>桥梁 359 座</b>、庙宇殿堂 250 余处。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q9</span>大成殿的“大成”出自谁的评价？殿里那五十根柱子是什么木？</summary><div class="ans">出自<b>孟子</b>——「孔子之谓<b>集大成者</b>」。五十根是<b>金丝楠木</b>柱，全国文庙中唯一的楠木大成殿；屋顶用的是最高等级的重檐庑殿顶，全国四大文庙里只有北京孔庙（国庙）与之同级。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q10</span>“十二哲”里藏着一位南方人，他是谁？</summary><div class="ans"><b>言偃（言子）</b>，苏州常熟人，孔门七十二贤中唯一的南方人，位列文学科。孔子说「吾门有偃，<b>吾道其南</b>」——儒家学问传到江南，从他开始。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q11</span>“连中六元”的钱棨，中状元时多大年纪？之前落榜过几次？</summary><div class="ans"><b>48 岁</b>（虚岁）中状元；乡试<b>连落六次</b>，第七次才中解元——备考三十六年。“连中六元”听着像天才神话，其实是大器晚成。</div></details>
+
+  <details class="qa"><summary><span class="qn">Q12</span>廉石的原主人是谁？这块石头“搬过几次家”？</summary><div class="ans">原主人是三国东吴<b>郁林太守陆绩</b>，他任满回乡船太轻，搬石压舱。1496 年御史<b>樊祉</b>把它移入城中并题名「廉石」；1709 年知府<b>陈鹏年</b>又把它移进文庙明伦堂前——两次搬家，从此坐镇至今。</div></details>
+
+  <!-- ===== 报名须知 ===== -->
+  <div class="sec-head" id="notes" data-anchor>
+    <div class="sec-no">📋</div>
+    <div><h2>报名须知</h2><div class="en">BOOKING NOTES</div></div>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <b>👥 同行方式</b>
+      <p>可个人报名，也欢迎<b>老友结伴</b>同行；如需家人陪同参加，请提前报备确认。</p>
+    </div>
+    <div class="note">
+      <b>🎒 成团规模</b>
+      <p>每团上限 <b>30 人</b>，报满即截止。</p>
+    </div>
+    <div class="note">
+      <b>🎯 适合人群</b>
+      <p>本线路为长者研学设计，适合 <b>55 岁以上</b>、行动自如的活力长者参加。全程为石板路与庭院步道，路程不长，中途有多处座椅可休息。</p>
+    </div>
+    <div class="note">
+      <b>🕘 活动时间</b>
+      <p>半日行程，<b>上午 9:00 集合</b>，约 11:30 结束。文庙免费开放，<b>周一闭馆</b>（法定节假日除外），排期请留意。</p>
+    </div>
+    <div class="note">
+      <b>🎁 有奖闯关</b>
+      <p>全程设有 <b>多个有奖竞猜答题关卡</b>，更有<b>彩蛋大奖</b>等着你来夺取！</p>
+    </div>
+  </div>
+
+  <!-- ===== 带队讲师 ===== -->
+  <div class="sec-head" id="teacher" data-anchor>
+    <div class="sec-no">🧑‍🏫</div>
+    <div><h2>带队讲师</h2><div class="en">YOUR GUIDE</div></div>
+  </div>
+  <a class="teacher" href="https://ofeng-70tiger.github.io/shiguangji/Teacher%20introduce/" target="_blank" rel="noopener">
+    <img src="images/s5_teacher.jpg" alt="封子老师古风形象照" loading="lazy">
+    <p class="t-name">封子老师</p>
+    <p class="t-sub">姑苏区老年大学特聘文史讲师 · 苏州本土文旅内容创作者</p>
+    <p class="t-link">教师风采，请点这里 →</p>
+  </a>
+
+  <footer>
+    <div style="margin-bottom:14px;font-size:1.4rem">🏯 ⭐ ⛵</div>
+    <p class="big">吴地时光机 · 文史研学系列</p>
+    <p style="margin-top:8px">耆骥千里版 · 详版 ｜ 图文素材 · 实景拍摄｜文庙八站，可微信转发</p>
+    <div class="src"><b>考据来源</b>：宋·范成大《吴郡志》；《孟子·万章下》《滕文公上》；《宋史·黄裳传》《范仲淹传》；《论语·阳货》；清·李焘《续资治通鉴长编》；《清史列传》《吴县志》；明·王锜《寓圃杂记》；苏州市地方志办《苏州文庙的缘起》；苏州碑刻博物馆（苏州文庙管理所）展陈与馆刊资料；清·徐扬《姑苏繁华图》（辽宁省博物馆藏）；《清代苏州城市景观风貌的图像研究——以徐扬〈姑苏繁华图〉为例》；1961 年第一批全国重点文物保护单位名单。方位、尺寸、年代以现场展牌与馆方说明为准；本页图注为说明性文字，转发请保留出处。</div>
+  </footer>
+</div>
+
+<script>
+var pb=document.getElementById('pb');
+addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  pb.style.width=(h>0?(scrollY/h*100):0)+'%';
+},{passive:true});
+
+var v=document.querySelector('video');
+if(v){v.addEventListener('play',function(){v.setAttribute('controls','')});}
+
+/* ===== 段落导航：吸顶偏移 + 跳转 + 高亮 ===== */
+(function(){
+  var nav=document.getElementById('secnav');
+  function syncStick(){
+    document.documentElement.style.setProperty('--stickH', '0px');
+  }
+  syncStick(); addEventListener('resize',syncStick); addEventListener('orientationchange',syncStick);
+
+  // 给八站卡片编号 1-8
+  [].slice.call(document.querySelectorAll('.route')).forEach(function(r){
+    [].slice.call(r.querySelectorAll('.spots > .card')).slice(0,8).forEach(function(c,i){
+      c.dataset.stop=String(i+1); c.setAttribute('data-anchor','');
+    });
+  });
+
+  function curStops(){
+    var r=document.querySelector('.route.on');
+    return r? [].slice.call(r.querySelectorAll('.spots > .card')).slice(0,8) : [];
+  }
+  function navH(){ return nav.offsetHeight + 12; }
+  function goTo(el){
+    if(!el) return;
+    var y=el.getBoundingClientRect().top + scrollY - navH();
+    scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  }
+
+  [].slice.call(nav.querySelectorAll('a')).forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      if(a.dataset.stop){ goTo(curStops()[+a.dataset.stop-1]); }
+      else { goTo(document.querySelector(a.getAttribute('href'))); }
+    });
+  });
+
+  // 滚动时高亮当前站点
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting || !en.target.dataset.stop) return;
+      [].slice.call(nav.querySelectorAll('a.num')).forEach(function(x){
+        x.classList.toggle('on', x.dataset.stop===en.target.dataset.stop);
+      });
+    });
+  },{rootMargin:'-38% 0px -52% 0px'});
+  addEventListener('load',function(){
+    [].slice.call(document.querySelectorAll('.route .spots > .card')).forEach(function(c){obs.observe(c);});
+  });
+})();
+</script>
+</body>
+</html>

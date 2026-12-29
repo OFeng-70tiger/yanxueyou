@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平江图·图文对照详解｜吴地时光机</title>
+<style>
+:root {
+  --ink:#3a2a20; --paper:#faf6ee; --card:#fffdf8; --red:#9e3b25; --gold:#b8860b;
+  --line:#e5dcc8; --sub:#7a6a58; --ok:#4a7c3f;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Source Han Serif SC","Noto Serif SC","SimSun",serif; background:var(--paper); color:var(--ink); line-height:1.85; }
+.sister { background:linear-gradient(90deg,#2f1d12,#4a2c18); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.sister a { color:#e8d5a8; text-decoration:none; font-size:15px; letter-spacing:1px; }
+.sister a:hover { color:#fff; }
+.sister .crumb { color:#b0977a; font-size:13px; }
+header.cover { max-width:960px; margin:0 auto; padding:56px 20px 30px; text-align:center; }
+.cover h1 { font-size:clamp(30px,5.4vw,44px); color:var(--red); letter-spacing:6px; }
+.cover .sub { color:var(--sub); margin-top:10px; font-size:16px; letter-spacing:2px; }
+.cover .chips { margin-top:18px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+.chip { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 16px; font-size:13.5px; color:var(--sub); }
+nav.sticky { position:sticky; top:0; z-index:50; background:rgba(250,246,238,.96); border-bottom:2px solid var(--red); backdrop-filter:blur(6px); overflow-x:auto; white-space:nowrap; }
+nav.sticky .inner { max-width:1080px; margin:0 auto; padding:9px 14px; display:flex; gap:6px; }
+nav.sticky a { color:var(--ink); text-decoration:none; font-size:13.5px; padding:4px 12px; border-radius:999px; border:1px solid transparent; }
+nav.sticky a:hover { border-color:var(--red); color:var(--red); }
+main { max-width:960px; margin:0 auto; padding:10px 20px 40px; }
+.doc { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:30px clamp(16px,4vw,40px); margin-top:24px; }
+.doc h2 { color:var(--red); font-size:24px; letter-spacing:3px; margin-bottom:16px; border-left:5px solid var(--red); padding-left:14px; }
+table.quick { width:100%; border-collapse:collapse; font-size:14.5px; margin:6px 0 4px; }
+table.quick th, table.quick td { border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top; }
+table.quick th { background:#f4ecdc; white-space:nowrap; color:var(--red); font-weight:700; }
+.unit { margin:38px 0 12px; padding-top:10px; border-top:1px dashed var(--line); }
+.u-head { display:flex; align-items:baseline; gap:14px; margin-bottom:14px; }
+.u-num { font-size:15px; color:var(--gold); font-weight:700; letter-spacing:2px; }
+.u-head h3 { color:var(--red); font-size:21px; letter-spacing:2px; }
+figure { margin:0 0 14px; text-align:center; }
+figure img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:10px; box-shadow:0 3px 14px rgba(58,42,32,.10); }
+figcaption { font-size:13px; color:var(--sub); margin-top:7px; }
+.fig-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.fig-pair figure { margin:0; }
+.fig.narrow img { max-width:520px; }
+.du, .kj { font-size:15.5px; margin-bottom:10px; }
+.tag { display:inline-block; font-size:12px; border-radius:4px; padding:1px 8px; margin-right:10px; vertical-align:2px; letter-spacing:2px; }
+.tag-du { background:#eef3e8; color:var(--ok); border:1px solid #cfe0c4; }
+.tag-kj { background:#f7ead9; color:var(--red); border:1px solid #ecd3b8; }
+.jinni { background:#f4ecdc; border-left:4px solid var(--gold); padding:10px 16px; border-radius:0 8px 8px 0; font-size:14.5px; margin-top:12px; }
+b { color:var(--red); }
+.qa { margin-top:6px; }
+.qa p { margin:10px 0; font-size:15.5px; }
+.qa .q { font-weight:700; }
+.qa .a { color:var(--sub); }
+footer { max-width:960px; margin:0 auto; padding:24px 20px 48px; color:var(--sub); font-size:13px; text-align:center; line-height:2; }
+@media (max-width:640px) {
+  .fig-pair { grid-template-columns:1fr; }
+  .doc { padding:22px 16px; }
+  .cover h1 { letter-spacing:3px; }
+}
+.back-fab { position:fixed; right:18px; bottom:22px; z-index:99; background:var(--red); color:#fff; text-decoration:none;
+  padding:10px 18px; border-radius:999px; font-size:14.5px; letter-spacing:1px; box-shadow:0 4px 16px rgba(120,30,10,.35); }
+.back-fab:hover { background:#7c2a12; }
+@media (max-width:640px) { .back-fab { right:12px; bottom:16px; padding:9px 15px; font-size:13.5px; } }
+</style>
+</head>
+<body>
+<div class="sister">
+  <a href="index.html">⟵ 研学总目录</a>
+  <span class="crumb">文庙线 · 姊妹文档</span>
+  <a href="wenmiao_shouce.html">文庙打卡点解说手册 ⟶</a>
+</div>
+<header class="cover">
+  <h1>《平江图》图文对照详解</h1>
+  <div class="sub">南宋绍定二年（1229）刻 · 1917 深刻 · 讲师备课版（考据核实本）</div>
+  <div class="chips">
+    <span class="chip">四大宋碑之一</span><span class="chip">现存最早石刻城市平面图</span>
+    <span class="chip">桥 350 余座 · 地名 600 余处</span><span class="chip">✅硬证 ◐存异说 ○待核</span>
+  </div>
+</header>
+<nav class="sticky"><div class="inner"><a href="#u1">01 图碑档案</a><a href="#u2">02 五门与胥门</a><a href="#u3">03 盘门城楼</a><a href="#u4">04 姑苏馆·税务</a><a href="#u5">05 葑门接官亭</a><a href="#u6">06 子城府衙</a><a href="#u7">07 天庆观</a><a href="#u8">08 万岁院双塔</a><a href="#u9">09 报恩寺</a><a href="#u10">10 漏泽园</a><a href="#u11">11 西郊群山</a><a href="#u12">12 枫桥寺·寒山寺</a><a href="#u13">13 军营</a><a href="#u14">14 府学·南园·沧浪亭</a><a href="#u15">15 数坊·六十五坊</a></div></nav>
+<main>
+<div class="doc">
+  <h2>〇 · 档案速览</h2>
+  <table class="quick">
+    <tr><th>全称／身份</th><td>《平江图》碑 · 苏州文庙“四大宋碑”之一 · 中国现存最早最完整的石刻城市平面图（陈正祥称“中国城市地图的祖本”）</td></tr>
+    <tr><th>刻制</th><td>南宋绍定二年（1229，一说三年），郡守李寿朋主持；原刻工吕梴、张允成、张允迪</td></tr>
+    <tr><th>背景</th><td>建炎四年（1130）金兵焚城 → 近百年重建竣工 → 刻碑志庆（“城市现状图”）</td></tr>
+    <tr><th>1917 深刻</th><td>民国六年丁巳，叶德辉、朱锡梁督工，刻工黄慰萱；碑右缘题记可辨（本页图上目检吻合）</td></tr>
+    <tr><th>碑体</th><td>青石，尺寸各书异说（约 284×164 / 279×138 / 248×146cm），图面约 248×146cm；藏苏州碑刻博物馆（文庙国宝馆）</td></tr>
+    <tr><th>体例</th><td>平面＋立面结合的形象画法；四周标东、西、南、北；比例约南北 1:2500、东西 1:3000</td></tr>
+    <tr><th>内容统计</th><td>注记地名约 600 余处：桥 359（另有 314 说）、坊 61—65、巷 264、弄 24、寺观 67、官署营寨 93</td></tr>
+    <tr><th>荣誉</th><td>1961 年首批全国重点文物保护单位；2023 年首批《古代名碑名刻文物名录》</td></tr>
+  </table>
+  <p style="margin-top:12px;font-size:14.5px;color:var(--sub)">本页配图均为高清底图（4139×6088 转正版）高倍放大切片，图上题名一律以“读图”栏目检实录为准；考据栏标注证据等级：✅ 硬证（方志／实物／图证）／◐ 有文献但存异说／○ 传说待核。</p>
+</div>
+
+<div class="doc">
+  <h2>一 · 图文对照十五讲</h2>
+  
+<article class="unit" id="u1">
+  <div class="u-head"><span class="u-num">01</span><h3>一座重建完成的“城市现状图”</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_021.jpg" loading="lazy" alt="《平江图》全碑（带坐标网格，横0-80／纵0-100为像素百分比，便于重新裁切定位）"><figcaption>《平江图》全碑（带坐标网格，横0-80／纵0-100为像素百分比，便于重新裁切定位）</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>整碑分三部分：碑额“平江图”三字；中部城图（四周标注东、西、南、北）；城外绘西郊群山、虎丘、东南水荡。城内河道街巷如织，塔尖（北寺塔、双塔、瑞光塔、虎丘塔）是全图最醒目的“锚点”。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>南宋<b>建炎四年（1130）金兵焚城</b>，“吴中坊市悉夷为平地”；此后近百年重建，至<b>绍定二年（1229）郡守李寿朋</b>主持把重建后的苏州城刻碑志庆。刻年系学者王謇考订：以《吴郡志》所记建筑建成时间与图互证——凡绍定二年春夏以前建成者图上均有，秋冬以后者均无。<b>1917年（民国六年丁巳）深刻</b>：叶德辉、朱锡梁督工，刻工黄慰萱，碑右缘题记“丁巳秋八月郡人叶德辉朱锡梁督工深刻”至今可辨——所以我们看到的碑是<b>宋图、民国刻</b>。碑体尺寸各书异说（284×164、279×138、248×146cm 等），青石质地，现藏苏州碑刻博物馆（文庙国宝馆）。四大宋碑之一，1961年首批全国重点文物保护单位，2023年列入首批《古代名碑名刻文物名录》。图中注记地名约600余处、桥梁350余座（另有314座说）、坊61—65、巷264、弄24、寺观67、官署营寨93——各书数字微差，讲解宜用“桥三百余座、地名六百余处”的稳妥口径。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>文庙碑前先看整碑再指塔：“你们北寺塔线看过的塔，在这张 800 年前的地图上就有。”</div>
+</article>
+<article class="unit" id="u2">
+  <div class="u-head"><span class="u-num">02</span><h3>五门格局与消失的胥门</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_022.jpg" loading="lazy" alt="西墙中段：贡院一带——墙高濠阔，但这一段没有任何城门"><figcaption>西墙中段：贡院一带——墙高濠阔，但这一段没有任何城门</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>数城门：阊、盘、葑、娄、齐<b>五座</b>，且每座都是<b>水陆两门并列</b>。西面城墙从阊门往南到盘门，长长一段墙上<b>找不到胥门</b>。彩蛋：东南护城河转弯处题名“<b>赤門灣</b>”，城墙南侧另有一处“军寨”题名（字样待复核）。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>《平江图》是胥门消失的<b>铁证</b>：唐《吴地记》尚记胥门水门存在（先塞陆门），宋《吴郡志》说水门也没了；南宋时胥门位置已变成<b>姑苏台／姑苏馆</b>一带。原因：胥门正对胥江——太湖来水最凶猛的一条入城通道，古人传说是春申君为防水患封了水门（传说），实际是胥江水势湍急、水患频繁的工程现实。南宋胡舜申曾专门撰文建议重开胥门，<b>未获批准</b>。直到元至正十一年（1351）重辟胥门，也<b>只开陆门不开水门</b>，苏州自此进入“六城门”时代。另一层考据：城墙<b>西南角外凸成折角弧形、盘门朝东南开</b>——为避开正面而来的太湖洪峰，这是理水智慧写进城墙形制。赤门湾则是另一座古门“赤门”的遗迹（五代吴越时曾开赤门，后塞），地名成化石。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>胥门线学员联动：“我们讲过的胥门为什么金贵、为什么万年桥一带没有城门——答案就藏在这块碑上。”</div>
+</article>
+<article class="unit" id="u3">
+  <div class="u-head"><span class="u-num">03</span><h3>盘门：全图唯一的城楼</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_023.jpg" loading="lazy" alt="盘门：水门上起两层城楼，题“盤門”；门外吴门桥横跨运河，城内可见瑞光寺塔"><figcaption>盘门：水门上起两层城楼，题“盤門”；门外吴门桥横跨运河，城内可见瑞光寺塔</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>放大看：五门之中<b>只有盘门画了城楼</b>（水门上起楼），城楼匾题“盤門”。门外运河上<b>吴門橋</b>（吴门桥）已注名，城内<b>瑞光寺</b>塔清楚可见——今日“盘门三景”的另两景都在图上。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>古称<b>蟠门</b>：《吴地记》“尝刻木作蟠龙，以此镇越”，后因“水陆相半，沿洄屈曲”改称盘门。为何盘门独享城楼？学界解读：其一，<b>胥门废塞后</b>，胥江—太湖水系入城最便捷的通道就是盘门；其二，南宋定都临安（杭州），出盘门沿运河南下即通往朝廷方向——盘门兼具<b>交通与政治</b>双重意义，恐是当时出入平江城最主要的城门。注意分层：图上是宋代盘门（有城楼），今日所见盘门是<b>元至正十一年（1351）重建、张士诚增筑瓮城</b>的遗构——碑上看到的是“宋的布局”，现场看到的是“元的骨架”。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>盘门三景学员联动：图上找吴门桥、瑞光塔——图、物两代互证。</div>
+</article>
+<article class="unit" id="u4">
+  <div class="u-head"><span class="u-num">04</span><h3>姑苏馆：国宾馆与税务局挤在一个墙角</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_024.jpg" loading="lazy" alt="盘门内西墙一带：都税务、监仓廨等官署与姑苏馆（下，带园林）同处一隅"><figcaption>盘门内西墙一带：都税务、监仓廨等官署与姑苏馆（下，带园林）同处一隅</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>西墙内侧一大片官署建筑群，题名依序可辨：<b>都稅務</b>（都税务）、<b>監倉廨</b>（监仓廨），另有一处题名两行、字小漫漶（文献比定为抽解场／都酒务，待复核）；其南是带园林的<b>姑蘇館</b>（姑苏馆）。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>姑苏馆＝宋代的<b>国宾馆</b>：设于盘门内西河西岸旧胥门位置，是“浙西客馆之中最大的一座”，<b>绍兴年间宋金议和，金国使者南下就下榻于此</b>（《吴郡志》）。都税务是全府的税务总机关：本在驿前，<b>范仲淹把它迁到西河之上</b>，“官私舟楫往来输税者，不必迂路，至今以为便”（《吴郡图经续记》）。一个墙角集齐国宾馆＋税务总署＋仓廪衙署——这就是“盘门是南宋苏州第一门”的<b>经济注脚</b>。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>一句话讲透：宋代盘门＝国门＋财经门户；范仲淹迁税务是“文庙线”与“平江图”的又一条人物串线。</div>
+</article>
+<article class="unit" id="u5">
+  <div class="u-head"><span class="u-num">05</span><h3>葑门与接官亭</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_025.jpg" loading="lazy" alt="葑门：门内“接官亭”紧邻门街，门外斜桥、安里桥接葑门水道"><figcaption>葑门：门内“接官亭”紧邻门街，门外斜桥、安里桥接葑门水道</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>城东南的葑门，水陆门俱在；门内显眼处画着一座独立小建筑，题“<b>接官亭</b>”，旁注“門街”（门街）。周边桥名密集：斜桥、安里桥、章家桥、程桥、殿桥。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>葑门本名<b>封门</b>（“取封禺之山以为名”，一说“葑”即茭白——葑门外正是水八仙产地，范成大《吴郡志》记今俗或讹呼“富门”），“陆衢湮塞”——陆路通道曾被淤塞。<b>景祐年间（1034—1035）范仲淹知苏州，命开辟为门</b>——一手信源两条：朱长文《吴郡图经续记·城邑》“封門陸衢，中或堙塞，范文正公命闢之為門，往來至今，大以為便”；范成大《吴郡志》卷三“葑門陸路嘗塞，范文正公開之”。<b>开葑门与他建府学（1035）、办义庄同年前后，俱是范公知苏州任内的德政</b>。接官亭＝迎送往来官员的礼仪建筑（职能为通说，图证确凿）。有趣的是它与姑苏馆分列城南两端：一个是送走国宾的礼节出口，一个是接待贵客的正门——南宋苏州的“外事系统”在图上看得见。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>今日葑门横街仍在原位——图上桥名与街市位置可现场对照。</div>
+</article>
+<article class="unit" id="u6">
+  <div class="u-head"><span class="u-num">06</span><h3>子城：平江府衙</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_026.jpg" loading="lazy" alt="子城：独立城墙围合，内题“平江府”“平江军”“设厅”“小堂”“宅堂”“教场”等"><figcaption>子城：独立城墙围合，内题“平江府”“平江军”“设厅”“小堂”“宅堂”“教场”等</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>城市中央偏东南，一小城套在大城之内：城墙、门楼俱全，轴线上<b>设厅</b>（正厅）、<b>小堂</b>、<b>宅堂</b>依次铺开，北端城墙上建<b>齐云楼</b>，西侧辟<b>教场</b>（练兵场），机构匾题“平江府”“平江军”。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>子城＝<b>平江府衙署</b>，相传创自伍子胥筑城时代。内分府院、厅司、兵营、住宅、库房、花园六区，主要建筑沿一条<b>偏于东侧的南北轴线</b>布置——这是唐宋“州衙—子城”制度的活标本，也是后来江南许多城市衙署的模板。子城西北（乐桥一带）聚集鱼行、米市、果市、酒楼，是全城商业中心——“先有子城，后有市心”的布局逻辑一目了然。明代起子城渐废，今公园路、大公园一带即其故址。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>互动：让孩子在图上找“城里的小城”——城墙里再套一圈城墙，最容易出效果的指认题。</div>
+</article>
+<article class="unit" id="u7">
+  <div class="u-head"><span class="u-num">07</span><h3>天庆观＝玄妙观</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_027.jpg" loading="lazy" alt="天庆观正位：大殿匾题“天慶觀”，殿前三门并列；右侧“縣社壇”，周边广化寺桥、县前桥、大云坊"><figcaption>天庆观正位：大殿匾题“天慶觀”，殿前三门并列；右侧“縣社壇”，周边广化寺桥、县前桥、大云坊</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>城中央偏北、乐桥东北（今观前街玄妙观一带）：一座规整宫观，<b>大殿匾题“天慶觀”</b>（天庆观）三字，殿前三门并列，规模宏大；东侧另有“縣社壇”（县级社稷坛），周边广化寺桥、县前桥、大云坊等桥坊名环绕。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>北宋<b>大中祥符年间</b>，宋真宗诏令天下州府皆建天庆观；苏州的天庆观即<b>玄妙观前身</b>。元代元贞元年（1295）改称玄妙观，沿用至今。所以图上的“天庆观”三字，就是玄妙观的<b>宋代曾用名</b>——碑上读宋名、现场看元以后的名，一堂课讲完一座观的“改名史”。这是《平江图》与现存建筑<b>位置完全对应</b>的例证之一（考古与测绘均证实）。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>玄妙观学员联动：三清殿是南宋遗构——与刻碑几乎同龄。</div>
+</article>
+<article class="unit" id="u8">
+  <div class="u-head"><span class="u-num">08</span><h3>萬歲院与定慧寺：双塔的“宋定照”</h3></div>
+  <figure class="fig narrow"><img src="images/embedded/embed_028.jpg" loading="lazy" alt="双塔：两塔并峙，左楼题“定慧寺”，右楼题“萬歲院”"><figcaption>双塔：两塔并峙，左楼题“定慧寺”，右楼题“萬歲院”</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>凤凰街一带，<b>两座楼阁式砖塔紧紧并立</b>；塔前一墙之隔两座院落，左题“<b>定慧寺</b>”、右题“<b>萬歲院</b>”（万岁院）。这是全图塔身细节最清晰的塔组之一。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>本页<b>最硬的一条图文互证</b>。沿革：唐咸通二年（861）盛楚建<b>般若院</b>→五代吴越改称<b>罗汉院</b>→太平兴国七年（982）王文罕兄弟捐建东西双塔→至道元年（995）宋太宗赐御书四十八卷，次年改额<b>“寿宁万岁禅院”</b>→天禧初（1017—1021）与<b>定慧禅院</b>分立。《平江图》上“萬歲院＋定慧寺”两个题名并注、双塔居中——<b>1229 年两寺已分立、双塔属万岁院</b>，与文献严丝合缝。今日罗汉院双塔及正殿遗址（全国重点文保）仍立原位，塔高约33.3米、塔刹占全塔四分之一，为楼阁式古塔孤例。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>北寺塔线学员看到罗汉院石柱再来看这张图：“你们摸过的那对石柱，在碑上就是这个院子。”</div>
+</article>
+<article class="unit" id="u9">
+  <div class="u-head"><span class="u-num">09</span><h3>报恩寺：一座寺带六个子院</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_029.jpg" loading="lazy" alt="报恩寺：中央宝塔，周围子院环绕——法华院、普贤院、文殊院、泗洲院、水院堂、普門院，寺北有朱司徒庙"><figcaption>报恩寺：中央宝塔，周围子院环绕——法华院、普贤院、文殊院、泗洲院、水院堂、普門院，寺北有朱司徒庙</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>城北报恩寺：中轴<b>宝塔</b>高耸（即今北寺塔），塔后大殿，四周一圈<b>子院</b>各有题名——法华院、普贤院、文殊院、泗洲院、水院堂、普門院；寺外西北有“朱司徒庙”，东西两座“石塘桥”夹寺而对。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>即今<b>北寺塔</b>。图上寺容齐整，正是<b>建炎焚毁后绍兴年间重建</b>完成的状态。值得讲的是结构：宋代大寺实行“<b>总院＋子院</b>”制——一座大寺像一个小城，法堂殿塔居中，各子院（讲、律、禅、别院）环列，各有职能。一座报恩寺六个子院，是“宋代丛林制度”最直观的图示。北寺塔线讲过的“一座殿的生老病死”，在这里看到了它在宋代的全盛样貌。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>北寺塔线学员联动：牌楼、殿基、塔——都能在图上找到对应；子院名称是独家细节。</div>
+</article>
+<article class="unit" id="u10">
+  <div class="u-head"><span class="u-num">10</span><h3>漏泽园：一座与南园、韩园都不一样的园子</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_030.jpg" loading="lazy" alt="东墙外：封土院落题“漏澤園”，围墙、门道、树木俱全"><figcaption>东墙外：封土院落题“漏澤園”，围墙、门道、树木俱全</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>东城墙外、护城河再往东，一座方整小院：围墙封闭、南向开门，院内<b>封土坟茔与树木</b>相间，题名“<b>漏澤園</b>”（漏泽园）。这是全图少见的“城外设施”之一。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>先卖个关子：图上城内的“南園”是吴越王爷家的府园，“韓園”（沧浪亭）是诗人武将的私园——都是<b>私人产业</b>。而这座城外小院，名字里虽然也有个“园”，<b>性质完全不同</b>：它不姓钱、不姓韩、不姓苏——它属于官府。这就是宋代的<b>公益设施／社会福利机构</b>：漏泽园，即<b>官办的公共墓地</b>。北宋<b>崇宁年间</b>，朝廷推行慈善“三件套”：<b>居养院</b>（收养孤寡）、<b>安济坊</b>（救治病患）、<b>漏泽园</b>（安葬无主死者）——由政府出钱购地、砌围墙、置守卫，葬“贫无以葬”者和无人认领的遗骸，南宋承袭此制。选址逻辑也在图上：城外东郊、不占城内、自成围墙——慈善的“最后一环”也要有体面。一张城市地图画出社会保障末端，这在世界地图史上都属罕见。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>讲点（悬念版）：“南园是王爷家的，韩园是将军家的——那这座没人认领的园子是谁家的？是全苏州老百姓的。”从居养院到漏泽园——宋代苏州的城市温度，不在诗里，在图上。</div>
+</article>
+<article class="unit" id="u11">
+  <div class="u-head"><span class="u-num">11</span><h3>西郊群山：岝崿山、琴台、姑苏台与“胥門橋”</h3></div>
+  <div class="fig-pair"><figure class="fig"><img src="images/embedded/embed_031.jpg" loading="lazy" alt="城西北群山：岝崿山、高景山、华山、北峰山／南峰山（支硎山双峰）、天平山（山绘塔）"><figcaption>城西北群山：岝崿山、高景山、华山、北峰山／南峰山（支硎山双峰）、天平山（山绘塔）</figcaption></figure><figure class="fig"><img src="images/embedded/embed_032.jpg" loading="lazy" alt="城西南：灵岩山（山绘塔＋题“琴臺”）、黄山、治平山、“姑蘇臺”；水口桥题“胥門橋”（旁注横塘寺、绘塔）"><figcaption>城西南：灵岩山（山绘塔＋题“琴臺”）、黄山、治平山、“姑蘇臺”；水口桥题“胥門橋”（旁注横塘寺、绘塔）</figcaption></figure></div>
+  <div class="du"><span class="tag tag-du">读图</span>图左缘一整条山系自北向南：虎丘（绘塔，城外西北）、岝崿山、高景山、华山、北峰山、南峰山、天平山（山上绘塔）、郭山、白坡山、赤山；再南为灵岩山（山上绘塔并题“<b>琴臺</b>”）、黄山、治平山、高峰山，山间水口一座桥<b>题“胥門橋”</b>（桥旁寺题“橫塘寺”并绘塔——即今横塘一带），山体上大字题“<b>姑蘇臺</b>”。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>三条考据：①<b>狮子山宋名岝崿山</b>——《吴郡志》可证，图上题名正是宋名（今日“狮子山”是后起俗称）；②<b>“胥門橋”是胥江活着的证据</b>：桥在城西南水口、横塘寺旁——胥江自太湖东来、入外城河的河口。高倍放大原为三字（笔者初读误拆作“骨口”，经用户指正复核定为“胥門橋”），门虽封塞，“胥门”之名由这座河口桥继续流传，胥江水照常入城——水脉未断，断的只是城门；③<b>姑蘇臺在城外姑苏山</b>——图上明确题名一处。至于“胥门旧址改建为姑苏台”之说（见百度百科“平江府城”等）：图上城内该处只题“<b>姑蘇館</b>”，“姑苏台”之名并未再现于城内——所谓“两个姑苏台”，更可能是一处山上台榭古迹＋一处馆驿借用其名（台、馆相邻，文献常连称“姑苏台馆”），<b>图证只支持一处，此条存疑待复核</b>。另外灵岩山题“琴臺”——馆娃宫遗迹早在宋图上就有标注。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>山体系列可作“找山”游戏：虎丘、天平、灵岩——让学员把周末爬过的山在图上一一点名；胥门线学员加一题：城门封了，“胥门”两个字藏在城外哪里？</div>
+</article>
+<article class="unit" id="u12">
+  <div class="u-head"><span class="u-num">12</span><h3>枫桥寺＝寒山寺：碑上有塔、地上无塔的六百年</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_033.jpg" loading="lazy" alt="阊门外上塘河：桥题“楓橋”，桥东围墙寺院内<b>绘有一塔</b>，墙内竖题三字（末字“寺”）；附近高麗亭、利濟院、張家庵"><figcaption>阊门外上塘河：桥题“楓橋”，桥东围墙寺院内<b>绘有一塔</b>，墙内竖题三字（末字“寺”）；附近高麗亭、利濟院、張家庵</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>阊门外上塘河北岸：一座围墙寺院，<b>院内绘一座楼阁式塔</b>，墙内竖排题名三字（末字“寺”清晰，前二字漫漶）——寺旁运河上桥题“<b>楓橋</b>”。依位置与桥名，此寺即《吴郡志》所记“<b>普明禅院，即枫桥寺也</b>”。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>沿革（✅文献与图证互扣）：寺始创年代不详，旧名<b>妙利普明塔院</b>（首见《吴郡图经》）；北宋<b>太平兴国初（976—978）节度使孙承祐重建浮图七层</b>；嘉祐中（1056—1063）改赐额“普明禅院”；南宋绍兴四年（1134）长老法迁重修寺塔、三年塔成（孙觌《枫桥寺记》，1146 年撰）——<b>1229 年刻《平江图》时，图上这座塔刚重修完约 90 年，正当完好</b>，与画面吻合。张继《枫桥夜泊》唐时已咏此寺；<b>宋人称“枫桥寺”，不称寒山寺</b>——“寒山寺”之名明代通行（寺以寒山子得名，唐代文献中尚为泛称）。元末战火寺塔俱毁，<b>此后 600 多年寒山寺只闻钟声、不见塔影</b>，直到 1995 年重建普明宝塔。所以讲解词可以这样讲：“碑上有塔的时候，地上没有；地上重新有了，碑已经等了六百多年。”另：枫桥旧或作“封桥”，王郇公（王珪）书张继诗刻石作“楓”，字才定下来（《吴郡图经续记》）。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>寒山寺学员联动：山门朝西对运河、枫桥在侧——图上方位与今日实地完全一致；讲到“宋图上叫枫桥寺”，正好接张继诗的“姑苏城外寒山寺”。</div>
+</article>
+<article class="unit" id="u13">
+  <div class="u-head"><span class="u-num">13</span><h3>军营与军寨</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_034.jpg" loading="lazy" alt="齐门内：营寨题“全复二十四营”，围墙上开一门，营内屋舍两列；附近鸿桥、曹使桥"><figcaption>齐门内：营寨题“全复二十四营”，围墙上开一门，营内屋舍两列；附近鸿桥、曹使桥</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>城北齐门内侧，一处围墙院落，门额题“<b>全复二十四营</b>”（字样目检，释读待复核），营中屋舍整齐两列；另东南城墙内侧有“军寨”类题名（待复核）。图中此类营寨为数众多（有统计“官署营寨93所”）。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>南宋苏州是<b>江防重镇</b>：行在临安的东北门户，驻军规模可观。图上营寨与府衙、仓储并列成体系——读《平江图》不能只看塔与桥，一半的题名其实是<b>衙署、仓库名与军营</b>，这是一座“战备状态的繁华城市”。营寨释读、番号考订尚待与《宋平江城坊考》逐条核对，讲解时以“图中营寨成片、军事设施占注记近一成”为宜，勿硬报营名。</div>
+  
+</article>
+<article class="unit" id="u14">
+  <div class="u-head"><span class="u-num">14</span><h3>府学文庙·南园·沧浪亭：范仲淹的“一块地，两件事”</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_035.jpg" loading="lazy" alt="府学文庙：围墙内“大成殿”居中、西侧重檐楼阁（疑御书阁），庙墙正北紧贴一座带水池的树园——题“南園”；庙学前河上即府学桥，西南另有“社壇”"><figcaption>府学文庙：围墙内“大成殿”居中、西侧重檐楼阁（疑御书阁），庙墙正北紧贴一座带水池的树园——题“南園”；庙学前河上即府学桥，西南另有“社壇”</figcaption></figure><figure class="fig narrow"><img src="images/embedded/embed_036.jpg" loading="lazy" alt="沧浪亭：园中题名两行——“滄浪亭”＋“韓園”（南宋此园属韩世忠家）"><figcaption>沧浪亭：园中题名两行——“滄浪亭”＋“韓園”（南宋此园属韩世忠家）</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>城东南：府学围墙方正，<b>大成殿</b>匾题居中，前有庙门、泮池；庙墙<b>正北</b>贴着一座围墙小园，园中水池、树木、亭榭，<b>题“南園”</b>；再往东一片大树园，题名两行——“<b>滄浪亭</b>”＋“<b>韓園</b>”双注。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>本讲三件事都在图上：①<b>文庙＝府学</b>，景祐二年（1035）范仲淹奏建——朱长文《吴郡图经续记·学校》原文：“景祐中，范文正公以內閣典藩……乃<b>割南園之一隅以創焉</b>”，后又“李校理綖割南園地以廣其垣”。②<b>南园＝吴越广陵王钱元璙家族的府邸园林</b>，盛极一时的王府名园，宋以后大部分逐渐废为圃田屋舍——图上“南園”题名正贴在大成殿正北，就是那座王府园林<b>残存的一隅</b>，与后世泛称的城南田地不是一回事，图文两证。③<b>沧浪亭</b>：庆历五年（1045）苏舜钦购吴越钱氏后族孙承佑池馆筑亭；南宋绍兴间归韩世忠，扩为“韩园”——图上“滄浪亭＋韓園”双题，正是<b>南宋当时的一园二名实录</b>。苏州城内四大名园中，<b>唯沧浪亭宋代已有</b>（狮子林元末1342、拙政园明嘉靖、留园明万历）——苏州园林的始祖级大哥，在 800 年前的碑上就有户口。另：韩园东北一处带大水池的园子，殿匾旋转阴刻、末三字“夫人廟”可辨（前二字待复核 ◐）。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>文庙大成殿讲点：“我们脚下这块地，宋朝人叫南园——吴越王爷家的花园。范仲淹割了它一角办学：自家富贵一时，不如让天下士人都在这里成才。同一任上他还重开了葑门——文庙这一站，讲的就是范公在苏州的一施一受。”</div>
+</article>
+<article class="unit" id="u15">
+  <div class="u-head"><span class="u-num">15</span><h3>数坊：碑上六十五座牌坊</h3></div>
+  <figure class="fig"><img src="images/embedded/embed_037.jpg" loading="lazy" alt="乐桥东北—东南一带：双柱冲天式坊表成排立于街口，旁竖排题“××坊”（建善坊、真庆坊、天庆坊、乔司空坊等，一屏之内近十座）"><figcaption>乐桥东北—东南一带：双柱冲天式坊表成排立于街口，旁竖排题“××坊”（建善坊、真庆坊、天庆坊、乔司空坊等，一屏之内近十座）</figcaption></figure><figure class="fig"><img src="images/embedded/embed_038.jpg" loading="lazy" alt="阊门内至德庙（泰伯庙）前：牌坊题“至德坊”，庙前河桥即“廟橋”——庙、坊、桥同框（旁另有土地庙、望雲館及坊表数座）"><figcaption>阊门内至德庙（泰伯庙）前：牌坊题“至德坊”，庙前河桥即“廟橋”——庙、坊、桥同框（旁另有土地庙、望雲館及坊表数座）</figcaption></figure>
+  <div class="du"><span class="tag tag-du">读图</span>坊表在图上画法高度统一：<b>两根冲天柱、一道横梁</b>，有的上加小屋顶，一律立在街巷口、桥头，旁边竖排题“××坊”。全图这种小牌坊星罗棋布，仅乐桥四周一小片就排开近十座；最醒目的一座在阊门内<b>至德庙</b>（泰伯庙）前——坊、庙、庙桥同框，题“<b>至德坊</b>”（至德＝泰伯让国之德，孔子语“泰伯其可谓至德也已矣”）。</div>
+  <div class="kj"><span class="tag tag-kj">考据</span>三个口径回答“图上有多少坊”：①<b>文献口径 65 座</b>——《吴郡志》卷六“坊市”：绍定二年（1229）春，郡守李寿朋“<b>并新作</b>”六十五坊，与刻图<b>同年、同一位主持人</b>——建坊与刻图是同一场城市更新，碑就是竣工公示；名单按乐桥四隅分布：东南 17、东北 16、西南 17、西北 15。②<b>学术统计</b>：图上人文与自然景观约 640 处、标注名称 613 处，其中坊即 65 座（社科院《中国古代城市舆图研究》引）。③<b>本稿逐块目检实况</b>：全图分 20 块逐格扫描，得坊表候选 54 处，剔除桥名、寺观门屋等误判后坊形可辨约 45 处；坊名清晰可读者 <b>16 座</b>——至德、清嘉、天宫、大云、碧凤、庆源、建善、真庆、积善、西市、和丰、馆娃、好礼、丽泽、广兴、布德——另“德庆、均税、观音、吴越、新罗”五座坊名漫漶待复核（◐），余者 1917 年深刻亦未能全复。另有研究指出：65 坊中<b>46 坊在西城、19 坊在东城</b>（唐代 60 坊东西各 30）——城市重心随大运河明显西移，碑上数坊就能数出来。最要紧的一条：<b>宋代的“坊”已不是唐代的里坊</b>——没有围墙、没有坊门，只是一座立在街口、写着巷名的牌坊，等于今天的路牌；里坊制瓦解、开放的街巷制登场，这块碑就是物证。</div>
+  <div class="jinni"><b>今日对应／现场结合：</b>数坊游戏：把学员拉到《平江图》深缩放网页——“找一座牌坊，读出它的名字”。图上坊名至今还活在苏州街头的：碧凤坊（观前商圈那条街至今叫这名）——800 年前的路牌，今天还挂在原址。<br>附：<a href="pingjiangtu_fangbiao.html"><b>《平江图》坊表逐条核对表（六十五坊，可逐条勾选）⟶</b></a>——数坊备用：65 条名单按乐桥四隅分组，含“武状元坊”两见之辨（坊表 65／坊名 64）。</div>
+</article>
+</div>
+
+<div class="doc">
+  <h2>二 · 现场结合点（文庙国宝馆碑前）</h2>
+  <div class="qa">
+    <p><b>① 先找熟人：</b>不急着讲碑，先让学员在图上找塔——北寺塔、双塔、瑞光塔、虎丘塔，前几条线的“老朋友”都在，一分钟破冰。</p>
+    <p><b>② 胥门悬念：</b>“图上数城门，只有五座——苏州不是六门吗？”由缺门引出胥门封塞与防洪故事（联动胥门线）。</p>
+    <p><b>③ 盘门放大：</b>唯一画城楼的城门——“为什么偏偏是盘门？”（胥门废＋南宋去临安的水路）。</p>
+    <p><b>④ 双塔对认：</b>图上“萬歲院＋定慧寺”两个题名与罗汉院双塔实拍对照——图、物 800 年互证，最硬的一条。</p>
+    <p><b>⑤ 府学与南园：</b>图上大成殿正北的“南園”——范仲淹割王爷家的花园一角建府学；“割南园办学＋重开葑门”同为景祐年间知苏州任内德政，文庙讲范公就用这一讲。</p>
+    <p><b>⑥ 漏泽园落点（先提问再揭底）：</b>“南园是王爷家的，韩园是将军家的——城外这座没名字可攀的园子是谁家的？”——宋代官办的公益墓地，一张地图的温度。</p>
+    <p><b>⑦ 枫桥寺认亲：</b>“夜半钟声到客船”的寒山寺，碑上叫<b>枫桥寺</b>，而且寺里画着一座塔——宋塔元末毁后，地上 600 年无塔，1995 年普明宝塔才补上：碑上有塔、地上无塔，等了六百年。</p>
+    <p><b>⑧ 看碑右缘：</b>“丁巳秋八月郡人叶德辉朱锡梁督工深刻”——提醒学员：眼前这块碑是<b>宋图、民国刻</b>，读碑要读出它的“二次生命”。</p>
+  </div>
+</div>
+
+<div class="doc">
+  <h2>三 · 互动问答</h2>
+  <div class="qa">
+    <p class="q">1.《平江图》上苏州有几座城门？</p><p class="a">五座：阊、盘、葑、娄、齐，每座都水陆两门。胥门此时已被封闭。</p>
+    <p class="q">2. 图上唯一画了城楼的是哪座门？为什么？</p><p class="a">盘门。胥门废塞后它成了太湖—运河来水入城的第一口，又是南宋去都城临安的运河起点。</p>
+    <p class="q">3. 图上的“天庆观”是今天的哪里？</p><p class="a">玄妙观。宋真宗大中祥符年间诏建天庆观，元代改名玄妙观。</p>
+    <p class="q">4. 图上并立的双塔旁写着哪两个名字？</p><p class="a">“定慧寺”与“萬歲院”（寿宁万岁禅院）——罗汉院双塔，1229 年两寺已分立，与文献完全互证。</p>
+    <p class="q">5. 漏泽园是做什么的？</p><p class="a">宋代<b>官办公益墓地</b>（社会福利性质），与居养院、安济坊配套，专门安葬无主及贫无以葬者——与城内南园、韩园那种私家园林完全两路。</p>
+    <p class="q">6. 图上的枫桥寺是今天的哪里？</p><p class="a">寒山寺。宋人称“枫桥寺”（《吴郡志》：“普明禅院，即枫桥寺也”），寺旁桥题“楓橋”；图上寺内绘塔——孙承祐太平兴国初建七层塔、绍兴四年法迁重修，元末毁后 600 年无塔，1995 年重建普明宝塔。</p>
+    <p class="q">7. 为什么说我们看到的是“宋图、民国刻”？</p><p class="a">图为南宋绍定二年原刻，1917 年（丁巳）叶德辉、朱锡梁督工深刻，碑右缘题记可证。</p>
+    <p class="q">8. 葑门是谁重开的？</p><p class="a">范仲淹。景祐年间（1034—1035）他知苏州，《吴郡图经续记》：“封門陸衢，中或堙塞，范文正公命闢之為門”；《吴郡志》：“葑門陸路嘗塞，范文正公開之。”开葑门、建府学同年前后，都是他知苏州的德政。</p>
+    <p class="q">9. 图上的“南園”是哪里？</p><p class="a">大成殿（府学）正北的园林——吴越广陵王钱元璙家的府园残部。《图经续记》明载范仲淹“割南园之一隅”建府学；与后世泛称的城南田地不是一回事。</p>
+    <p class="q">10. 平江图上有多少座坊？</p><p class="a">65 座。绍定二年春郡守李寿朋“并新作”六十五坊（《吴郡志》卷六），与刻图同年同主持人；乐桥东南 17、东北 16、西南 17、西北 15，西城 46 坊、东城 19 坊。碑面坊名漫漶，今可确认读出 16 座。且宋坊已非唐里坊——只是街口题着巷名的牌坊，等于路牌。</p>
+  </div>
+</div>
+
+<div class="doc">
+  <h2>四 · 储备冷知识</h2>
+  <div class="qa">
+    <p><b>· 城市地图的祖本：</b>国际地理学家陈正祥称《平江图》为中国现存最古老、最完整的都市地图。</p>
+    <p><b>· 子城比例尺更大：</b>有研究指出城区平均约 1:2000，子城部分比例尺更大（约 1:170 的说法见百度百科，存疑）——官府核心区画得格外仔细。</p>
+    <p><b>· 沧浪亭在图上双名“滄浪亭·韓園”：</b>北宋苏舜钦建亭，南宋归韩世忠称韩园——一园两名同刻一图，正是 1229 年的产权实录；四大名园中它是最早的“在册户口”。</p>
+    <p><b>· 碑上有塔、地上无塔：</b>《平江图》枫桥寺内绘塔——那座塔元末焚毁后，寒山寺 600 年只闻钟声不见塔影，1995 年普明宝塔落成才还愿。一首诗、一块碑、一座塔，三样东西接力讲同一个故事。</p>
+    <p><b>· 寒山寺宋名“枫桥寺”：</b>寺旧名妙利普明塔院，嘉祐中赐额普明禅院，“即枫桥寺也”（《吴郡志》）——“寒山寺”之名明代才通行；枫桥旧作“封桥”，王珪书诗碑作“楓”字遂定。</p>
+    <p><b>· 胥门封了，桥还姓胥：</b>城外西南横塘寺旁的河口桥题“胥門橋”——门废名存，胥江水照常入城。</p>
+    <p><b>· 赤门湾地名化石：</b>赤门五代曾开、后废，图上东南护城河湾仍题“赤門灣”——门没了，地名活着。</p>
+    <p><b>· 碑上四个方向字：</b>碑面四边分刻东、西、南、北——不用指南针也能读图，古人贴心。</p>
+    <p><b>· 平江路与它同名：</b>今日“平江路”即宋图中纵向河道之一，800 年河还是那条河。</p>
+  </div>
+</div>
+</main>
+<footer>
+  信源：《吴郡志》《吴地记》《吴郡图经续记》、王謇《宋平江城坊考》、苏州碑刻博物馆官网、百度百科“平江图／平江府城”条、
+  《宋〈平江图〉与古代苏州城市的规划与布局》（搜狐转载学术论文）等；图上题名均为高清底图放大目检实录。<br>
+  苏州 · 吴地时光机 · 城市行走研学 · 讲师备课材料（学员版另制）
+</footer>
+<a class="back-fab" href="wenmiao_shouce.html">⟵ 返回讲师手册</a>
+</body>
+</html>
