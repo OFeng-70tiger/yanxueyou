@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伍子胥筑城 · 三则故事（精简版 V2 · 古风画插图）</title>
+<style>
+  :root{
+    --paper:#faf7f0; --card:#fffdf8; --ink:#2e2a25; --sub:#6b6357;
+    --line:#e3dbcc; --red:#9b3b24; --gold:#a3803c; --green:#4a6b52;
+    --topH:88px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:15.5px; line-height:1.85;
+  }
+  h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC","SimSun",serif; letter-spacing:.5px;}
+
+  /* ============ 顶栏 ============ */
+  header#tb{position:sticky; top:0; z-index:50;
+    background:rgba(255,253,248,.975); backdrop-filter:blur(7px);
+    border-bottom:1px solid var(--line); box-shadow:0 2px 12px rgba(60,50,35,.07);}
+  .tb-row{display:flex; align-items:center; gap:9px; padding:9px 16px; flex-wrap:wrap;}
+  .tb-row .ttl{font-family:"Noto Serif SC",serif; font-size:16.5px; letter-spacing:2px; color:var(--red); white-space:nowrap;}
+  .tb-row .ttl span{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; letter-spacing:.3px; color:var(--sub); margin-left:8px;}
+  .tb-space{flex:1 1 auto; min-width:4px;}
+  .stat{font-size:12.4px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .stat b{color:var(--red); font-weight:600;}
+  .clock{font-family:"Noto Serif SC",serif; font-size:17px; font-variant-numeric:tabular-nums; color:var(--green);
+    cursor:pointer; padding:0 8px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap;}
+  .clock.warn{color:#fff; background:var(--red); border-color:var(--red);}
+  .tb-row button{font-family:inherit; font-size:12.3px; padding:5px 11px; border:1px solid var(--line);
+    background:#fff; color:var(--ink); border-radius:999px; cursor:pointer; transition:.15s; white-space:nowrap;}
+  .tb-row button:hover{border-color:var(--gold); color:var(--gold);}
+  .tb-row button.on{background:var(--gold); border-color:var(--gold); color:#fff;}
+  nav.chips{display:flex; gap:6px; padding:0 16px 9px; overflow-x:auto; scrollbar-width:none;}
+  nav.chips::-webkit-scrollbar{display:none;}
+  nav.chips a{flex:none; font-size:12.4px; padding:4px 12px; border:1px solid var(--line); background:#fff;
+    color:var(--ink); border-radius:999px; text-decoration:none; white-space:nowrap; transition:.15s;}
+  nav.chips a:hover{border-color:var(--gold); color:var(--gold);}
+  nav.chips a.cur{background:var(--red); border-color:var(--red); color:#fff;}
+  nav.chips a .n{font-variant-numeric:tabular-nums; opacity:.75; margin-right:3px;}
+
+  /* ============ 版面 ============ */
+  .wrap{max-width:1000px; margin:0 auto; padding:30px 26px 90px;}
+  header.top{text-align:center; padding:14px 0 22px; border-bottom:3px double var(--line);}
+  header.top .kicker{font-size:12.5px; color:var(--sub); letter-spacing:4px;}
+  header.top h1{font-size:31px; margin:12px 0 6px; letter-spacing:5px;}
+  header.top .sub{font-size:15.5px; color:var(--red); letter-spacing:1.5px;}
+  header.top .meta{margin-top:14px; font-size:13px; color:var(--sub);}
+  header.top .meta span{display:inline-block; margin:4px 6px 0; padding:2px 11px; border:1px solid var(--line);
+    border-radius:999px; background:var(--card);}
+
+  .how{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold);
+    border-radius:0 9px 9px 0; padding:14px 18px; margin:22px 0 8px; font-size:14.5px; color:#423b32;}
+  .how b{color:var(--red);}
+  .how ol{margin:6px 0 0; padding-left:22px;} .how li{margin:3px 0;}
+
+  h2.sec{margin:42px 0 12px; font-size:21px; padding-bottom:8px; border-bottom:2px solid var(--line);
+    display:flex; align-items:baseline; gap:10px; scroll-margin-top:calc(var(--topH) + 14px);}
+  h2.sec .no{font-size:13.5px; color:#fff; background:var(--red); border-radius:6px; padding:2px 10px; letter-spacing:1px;}
+  h2.sec .dur{font-size:12.5px; color:var(--sub); font-family:"Noto Sans SC",sans-serif; white-space:nowrap;}
+  h2.sec .tt{flex:1;}
+
+  .figbox{background:var(--card); border:1px solid var(--line); border-radius:11px; padding:14px 16px 10px; margin:14px 0;}
+  .figbox svg{width:100%; height:auto; display:block;}
+  .figbox .fcap{font-size:12.6px; color:var(--sub); text-align:center; margin-top:6px;}
+  /* 插图 */
+  figure.art{margin:16px 0 18px; background:#fffdf8; border:1px solid var(--line); border-radius:11px; padding:10px 12px 8px;}
+  figure.art svg{width:100%; height:auto; display:block; cursor:zoom-in;}
+  figure.art figcaption{font-size:12.8px; color:var(--sub); text-align:center; margin-top:7px; font-family:"Source Han Serif SC","Songti SC",SimSun,serif;}
+  .figbox svg{cursor:zoom-in;}
+  #lens{position:fixed; inset:0; background:#f7f4ecf5; z-index:300; display:none; padding:30px 22px 54px; overflow:auto; cursor:zoom-out;}
+  #lens.on{display:flex; align-items:center; justify-content:center;}
+  #lens svg{width:min(1500px,97vw); height:auto; max-height:84vh; background:#fffdf8; box-shadow:0 10px 44px #2e2a2520; border-radius:6px;}
+  #lens .x{position:fixed; right:16px; top:14px; font:inherit; font-size:13px; padding:6px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer;}
+  #lens .hint{position:fixed; left:0; right:0; bottom:14px; text-align:center; font-size:12.6px; color:var(--sub);}
+  body.big figure.art figcaption{font-size:14px;}
+
+  figure.art{position:relative;}
+  figure.art img.artimg{width:100%; height:auto; display:block; cursor:zoom-in; border-radius:6px;}
+  figure.art .seal{position:absolute; top:20px; right:20px; background:#9b3b24; color:#fff;
+    font-family:"Source Han Serif SC","Songti SC",SimSun,serif; font-size:17px; font-weight:700;
+    padding:7px 9px; line-height:1.15; border-radius:4px; letter-spacing:2px; writing-mode:vertical-rl;
+    box-shadow:0 2px 8px #2e2a2540; pointer-events:none;}
+  body.big figure.art .seal{font-size:19px;}
+  #lens img{max-width:min(1500px,97vw); max-height:84vh; width:auto; height:auto; background:#fffdf8;
+    box-shadow:0 10px 44px #2e2a2520; border-radius:6px; cursor:zoom-out;}
+  @media print{ figure.art .seal{display:none;} }
+
+
+  /* ============ 小节 ============ */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; margin:14px 0; overflow:hidden;}
+  .card.must{border-left:4px solid var(--red);}
+  .card.ok{border-left:4px solid var(--gold);}
+  .chead{display:flex; align-items:center; gap:11px; padding:12px 18px;
+    background:linear-gradient(90deg,#f3ecdd,#faf7f0); border-bottom:1px solid var(--line);}
+  .chead .cn{flex:none; font-family:"Noto Serif SC",serif; font-size:14px; color:#fff; background:var(--red);
+    border-radius:6px; padding:2px 9px;}
+  .card.ok .chead .cn{background:var(--gold);}
+  .chead h3{flex:1; margin:0; font-size:17.5px;}
+  .chead .plan{flex:none; font-size:12.2px; color:var(--sub); white-space:nowrap;}
+  .chead .done{flex:none; width:26px; height:26px; border:1px solid var(--line); border-radius:50%;
+    background:#fff; color:var(--sub); font-size:13px; line-height:24px; text-align:center; cursor:pointer;}
+  .card.is-done .chead .done{background:var(--green); border-color:var(--green); color:#fff;}
+  .card.is-done{border-left-color:var(--green);}
+
+  .part{border-top:1px solid var(--line);}
+  .part:first-of-type{border-top:none;}
+  .ph{display:flex; align-items:center; gap:10px; margin:0; padding:12px 18px; font-size:16.5px;
+    cursor:pointer; user-select:none;}
+  .ph:hover{background:#fdf9f0;}
+  .ph .pn{flex:none; font-family:"Noto Serif SC",serif; font-size:13px; color:var(--gold);
+    border:1px solid var(--gold); border-radius:6px; padding:1px 8px; font-variant-numeric:tabular-nums;}
+  .ph .pt{flex:none; font-family:"Noto Sans SC",sans-serif; font-size:12.2px; color:var(--sub); font-weight:400;}
+  .ph .ct{flex:1; font-weight:600;}
+  .ph .chev{flex:none; font-size:11px; color:var(--sub); transition:transform .2s;}
+  .part.fold .chev{transform:rotate(-90deg);}
+  .part.fold .pb{display:none;}
+  .pb{padding:2px 18px 18px;}
+
+  .say{background:#f8f4ea; border-left:3px solid var(--red); border-radius:0 7px 7px 0; padding:11px 16px 13px;}
+  .say .lab{display:block; font-family:"Noto Serif SC",serif; font-size:12.8px; color:var(--red); letter-spacing:1px; margin-bottom:4px;}
+  .say p{margin:7px 0; font-size:15.4px;}
+  .say p:first-of-type{margin-top:2px;}
+  .say em{font-style:normal; color:var(--sub); font-size:13.6px;}
+  .say b{color:var(--red);}
+  .quote{margin:10px 0 0; padding:8px 14px; background:#f7f3e9; border-left:3px solid var(--green); border-radius:0 6px 6px 0; font-size:14.2px;}
+  .quote .src{display:block; margin-top:3px; font-size:12.4px; color:var(--sub);}
+  .note{margin-top:9px; font-size:13.2px; color:var(--sub); line-height:1.7;}
+  .note b{color:var(--green);}
+  .note.cau b{color:var(--red);}
+  .punch{margin:10px 0 0; padding:9px 15px; background:#f6f1e4; border-left:3px solid var(--gold);
+    border-radius:0 7px 7px 0; font-size:15px; color:#44392c;}
+  .punch .lab{font-family:"Noto Serif SC",serif; font-size:12.6px; color:var(--gold); letter-spacing:1px; margin-right:7px;}
+  .cfoot{padding:11px 18px 14px; background:#f9f5ec; border-top:1px solid var(--line);}
+  .cfoot .k{font-family:"Noto Serif SC",serif; font-size:12.6px; color:var(--red); letter-spacing:1px; margin-right:7px;}
+  .tlist{margin:6px 0 0; padding-left:20px;}
+  .tlist li{margin:4px 0;}
+
+  footer.foot{margin-top:52px; padding-top:16px; border-top:3px double var(--line); text-align:center; font-size:12.8px; color:var(--sub);}
+
+  body.big{font-size:17.6px;}
+  body.big .say p{font-size:17.6px;}
+  body.big .ph{font-size:18.5px;}
+  body.big .quote{font-size:16px;}
+
+  @media (max-width:720px){
+    :root{ --topH:74px; }
+    .wrap{padding:24px 14px 70px;}
+    header.top h1{font-size:26px; letter-spacing:3px;}
+    .tb-row{padding:8px 12px; gap:7px;}
+    .tb-row .ttl{font-size:15px;}
+    .tb-row .ttl span{display:none;}
+    nav.chips{padding:0 12px 9px;}
+    .ph{padding:11px 13px; flex-wrap:wrap;}
+    .ph .ct{flex-basis:100%; order:3;}
+    .pb{padding:2px 13px 15px;}
+    .say p{font-size:15.4px;}
+    h2.sec{font-size:19px; flex-wrap:wrap;}
+    .chead{padding:11px 13px; gap:8px;}
+    .chead h3{font-size:16.4px;}
+    .chead .plan{font-size:11.6px;}
+    html,body{overflow-x:hidden;}
+  }
+  @media print{
+    header#tb,.noprint,.chev{display:none !important;}
+    body{background:#fff; font-size:12pt;}
+    .wrap{max-width:none; padding:0;}
+    .part.fold .pb{display:block !important;}
+    .card,.figbox,figure.art{break-inside:avoid;}
+    #lens{display:none !important;}
+    h2.sec{break-after:avoid;}
+    .say{background:#f8f4ea !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<header id="tb">
+  <div class="tb-row">
+    <div class="ttl">三则故事<span>伍子胥筑城 · 精简版 · 可照读</span></div>
+    <span class="tb-space"></span>
+    <span class="stat" id="stat">—</span>
+    <span class="clock" id="clock" title="点击开始 / 暂停计时">00:00</span>
+    <button id="bFold" type="button">全部收起</button>
+    <button id="bBig" type="button">大字</button>
+    <button id="bPrint" type="button">打印</button>
+  </div>
+  <nav class="chips" id="chips">
+    <a href="#s1"><span class="n">一</span>出奔 · 楚国贵族为什么逃到吴国</a>
+    <a href="#s2"><span class="n">二</span>鱼肠剑 · 刺客是我推荐的</a>
+    <a href="#s3"><span class="n">三</span>属镂剑 · 功臣为什么死在自己人刀下</a>
+    <a href="#s4"><span class="n">尾</span>三则故事，一条线</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">吴 地 时 光 机 · 精 简 版 讲 解</div>
+  <h1>三则故事说伍子胥 <span style="font-size:15px;color:#9b3b24;vertical-align:3px;border:1px solid #9b3b24;border-radius:5px;padding:2px 8px;margin-left:8px;font-weight:600;">V2 · 古风画插图</span></h1>
+  <div class="sub">一出奔 · 一刺杀 · 一赐死</div>
+  <div class="meta">
+    <span>2026 秋季班</span>
+    <span>全场约 37′</span>
+    <span>三则故事 · 均可压缩</span>
+    <span>据《史记》《吴越春秋》《左传》</span>
+  </div>
+</header>
+
+<div class="how">
+  <b>这份精简版讲什么：</b>
+  <ol>
+    <li>只讲<b>三则</b>与伍子胥直接相关的故事，每则各有一问——<b>他为什么来？他做了什么？他为什么死？</b>三问连成一条线，就是他一生的弧线。</li>
+    <li>每则分若干<b>小节</b>（可点标题折叠）：黑框内是<b>可照读的口语稿</b>，括号内是停顿与语气提示；绿框为原典引文，灰字为考据分寸与现场动作。</li>
+    <li>每则配<b>两幅插图</b>（按顺序铺在对应小节里，点任意插图可全屏放大投屏）＋一张<b>结构图</b>：图一人物关系、图二吴王世位、图三死因三层。</li>
+    <li>讲完约 <b>37′</b>（三则 34′ ＋ 收尾 3′）；时间紧可只讲带 <b>★</b> 的小节（约 27′），三则各自的★小节是故事的骨头，不要删。</li>
+  </ol>
+</div>
+
+<figure class="art">
+<span class="seal" aria-hidden="true">出</span>
+<img class="artimg" src="../images/embedded/embed_057.jpg" loading="lazy" alt="插图一·江上行旅">
+<figcaption>插图一 · 江上行旅：老渔翁一篙一橹，把亡臣渡向陌生的吴国——从郢都到姑苏，中间隔着一条大江</figcaption>
+</figure>
+
+<!-- ================= 总时间轴 ================= -->
+<section id="axis">
+<h2 class="sec" id="axis-h"><span class="no">轴</span><span class="tt">三则故事的时间跨度：前 527 — 前 473</span><span class="dur">54 年</span></h2>
+<div class="figbox">
+<svg viewBox="0 0 1000 210" role="img" aria-label="伍子胥生平与三则故事对应的时间轴">
+  <rect x="0" y="0" width="1000" height="210" fill="#fffdf8"/>
+  <line x1="60" y1="120" x2="950" y2="120" stroke="#e3dbcc" stroke-width="3"/>
+  <line x1="60" y1="120" x2="950" y2="120" stroke="#a3803c" stroke-width="1" stroke-dasharray="4 6"/>
+  <!-- 故事一区间 -->
+  <rect x="60" y="112" width="215" height="16" rx="8" fill="#9b3b24" opacity="0.82"/>
+  <text x="60" y="100" font-size="12.5" fill="#9b3b24" font-family="serif">故事一 · 出奔</text>
+  <!-- 故事二区间 -->
+  <rect x="285" y="112" width="215" height="16" rx="8" fill="#a3803c" opacity="0.85"/>
+  <text x="285" y="100" font-size="12.5" fill="#a3803c" font-family="serif">故事二 · 鱼肠剑</text>
+  <!-- 故事三区间 -->
+  <rect x="510" y="112" width="440" height="16" rx="8" fill="#4a6b52" opacity="0.8"/>
+  <text x="790" y="100" font-size="12.5" fill="#4a6b52" font-family="serif">故事三 · 属镂剑（功臣之死）</text>
+
+  <!-- 节点 -->
+  <g font-size="12" fill="#2e2a25" font-family="sans-serif" text-anchor="middle">
+    <circle cx="70" cy="120" r="5" fill="#9b3b24"/><line x1="70" y1="127" x2="70" y2="152" stroke="#c9c0ad"/><text x="70" y="172">前527</text><text x="70" y="190" font-size="11" fill="#6b6357">楚宫夺媳</text>
+    <circle cx="170" cy="120" r="5" fill="#9b3b24"/><line x1="170" y1="127" x2="170" y2="60" stroke="#c9c0ad"/><text x="170" y="40">前522</text><text x="170" y="56" font-size="11" fill="#6b6357">伍家灭门 · 出奔</text>
+    <circle cx="300" cy="120" r="5" fill="#a3803c"/><line x1="300" y1="127" x2="300" y2="152" stroke="#c9c0ad"/><text x="300" y="172">前515</text><text x="300" y="190" font-size="11" fill="#6b6357">专诸刺僚</text>
+    <circle cx="370" cy="120" r="5" fill="#a3803c"/><line x1="370" y1="127" x2="370" y2="60" stroke="#c9c0ad"/><text x="370" y="40">前514</text><text x="370" y="56" font-size="11" fill="#6b6357">任行人 · 城开工</text>
+    <circle cx="500" cy="120" r="5" fill="#4a6b52"/><line x1="500" y1="127" x2="500" y2="152" stroke="#c9c0ad"/><text x="500" y="172">前506</text><text x="500" y="190" font-size="11" fill="#6b6357">破楚入郢</text>
+    <circle cx="610" cy="120" r="5" fill="#4a6b52"/><line x1="610" y1="127" x2="610" y2="60" stroke="#c9c0ad"/><text x="610" y="40">前494</text><text x="610" y="56" font-size="11" fill="#6b6357">夫椒 · 谏杀勾践</text>
+    <circle cx="740" cy="120" r="5" fill="#4a6b52"/><line x1="740" y1="127" x2="740" y2="152" stroke="#c9c0ad"/><text x="740" y="172">前484</text><text x="740" y="190" font-size="11" fill="#6b6357">托子于齐 · 赐死</text>
+    <circle cx="900" cy="120" r="6" fill="#9b3b24"/><line x1="900" y1="127" x2="900" y2="60" stroke="#c9c0ad"/><text x="900" y="40" font-weight="bold" fill="#9b3b24">前473</text><text x="900" y="56" font-size="11" fill="#6b6357">吴亡 · 夫差自刎</text>
+  </g>
+</svg>
+<div class="fcap">三则故事各占一段：出奔（前527—前522）｜鱼肠剑（前522—前514）｜属镂剑（前506—前473）</div>
+</div>
+</section>
+
+<!-- ================= 故事一 ================= -->
+<h2 class="sec" id="s1"><span class="no">故事一</span><span class="tt">出奔——一个楚国贵族，为什么逃到敌国去？</span><span class="dur">约 12′</span></h2>
+
+<div class="card must" data-plan="12">
+  <div class="chead">
+    <span class="cn">第一问</span>
+    <h3>他为什么会来吴国</h3>
+    <span class="plan">前527—前522 · 约 12′</span>
+    <span class="done" title="讲完点一下">✓</span>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">1</span><span class="ct">先说他本来该过的人生</span><span class="pt">约 1′30″</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>伍家不是普通人。他们是楚国的<span style="color:#9b3b24">世家</span>——从楚庄王时代起，伍家世代做楚国的大臣。</p>
+        <p>伍子胥的父亲叫<b>伍奢</b>，官职是<b>太子太傅</b>——就是楚国太子建的老师。用今天的话说：他父亲是国家领导人的家庭教师，他自己是楚国"体制内"最上层那一小圈人。</p>
+        <p>他原本的人生剧本，是在楚国的都城<b>郢都</b>（今天的湖北荆州）当一辈子卿大夫，光耀门楣，寿终正寝。</p>
+        <p><em>（停一拍）可这个人，最后成了楚国通缉名单上的要犯，跑到了楚国的死对头——吴国，还替吴国造了一座城。</em></p>
+      </div>
+      <div class="note"><b>动作：</b>在黑板上画一条竖线——上面写「郢都」，下面写「姑苏」，中间只画一个箭头，先不解释。这条箭头就是今天第一则故事的全程。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">2 ★</span><span class="ct">一场婚事，一个小人的贪念（前 527）</span><span class="pt">约 3′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <figure class="art">
+<span class="seal" aria-hidden="true">谗</span>
+<img class="artimg" src="../images/embedded/embed_058.jpg" loading="lazy" alt="插图二·楚宫夜谗">
+<figcaption>插图二 · 楚宫夜谗（前 527）：烛影之下，费无极一句话递到楚平王耳边——伍家满门的祸事，就从这一夜开始</figcaption>
+      </figure>
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>祸事，从一场婚事开始。</p>
+        <p>公元前 527 年，楚平王派大臣<b>费无极</b>去秦国，替太子建迎亲——迎的是秦国的公主<b>孟嬴</b>。费无极到了秦国，见到了这位新娘，回来以后，只对楚平王说了一句话：</p>
+        <p><b>「秦女绝美，王可自取。」</b>——这个姑娘太美了，您自己娶了吧。</p>
+        <p>楚平王就真娶了。原本要嫁太子的新娘，成了自己父王的夫人；太子建，另娶了一位齐国女子。史书上这叫「<b>父夺子妻</b>」。</p>
+        <p><em>（停一拍，压低声音）接下来，才是这个故事真正开始的地方——不是色欲，是<b>恐惧</b>。</em></p>
+        <p>费无极睡不着觉了。他心里比谁都清楚：我给太子送去的不是新娘，是奇耻大辱。等太子将来即位，第一个要杀的人，就是我。</p>
+        <p>于是他开始一步一步"解决"这个隐患：<b>第一步</b>，鼓动平王把太子调出都城，派去戍守北方的城父——让太子离权力中心远一点；<b>第二步</b>，五年之后，公元前 522 年，他诬告太子建勾结诸侯、图谋造反。</p>
+        <p>太子建出逃了。太子跑得掉，太子的老师跑不掉——伍奢，被下狱。</p>
+      </div>
+      <div class="quote">「秦女绝美，王可自取。」<span class="src">——《史记 · 伍子胥列传》</span></div>
+      <div class="note"><b>考据：</b>「费无极」《史记》作「费无忌」，《左传》作「费无极」，本课用《左传》写法。「父夺子妻」事见《史记·楚世家》《伍子胥列传》，史有其事。</div>
+      <div class="punch"><span class="lab">此处可插一句</span>一个人的贪念，往往不是为了什么大东西——他只是怕自己将来会死。为了让这句话不成立，他先杀了别人一家。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">3 ★</span><span class="ct">父亲的死局：「来，你父亲活；不来，你父亲死」（前 522）</span><span class="pt">约 3′30″</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>费无极给楚平王出了一条更毒的计策：伍奢有两个儿子，都很能干。斩草，要除根。</p>
+        <p>办法是把兄弟俩骗回郢都——一起回来，一起杀。</p>
+        <p>楚平王派人给狱中的伍奢带话：<b>能把你两个儿子叫回来，你活；叫不回来，你死。</b></p>
+        <p><em>（放慢，一句一句说）</em>这里出现了中国历史上最有名的一次兄弟对话。</p>
+        <p>哥哥<b>伍尚</b>说：我去。父亲有活命的希望，我不去救，那是不孝；父亲被杀，我若不去报仇，那是无谋。两件事里，我只能挑一件做——<b>我去赴死，把报仇留给你。</b></p>
+        <p>弟弟<b>伍子胥</b>说：都回去，父子三人一起死在刀下，谁来报仇？<b>不如逃到别的国家去，借别国的力量，洗掉父亲的耻辱。</b></p>
+        <p>兄弟俩各自上路。伍尚到了郢都，和父亲伍奢一起被杀。</p>
+        <p>伍子胥呢？使者来抓他，他<b>张弓搭箭，顶着来抓他的使者</b>，一步一步退出门口，然后转身，逃了。</p>
+        <p><em>（停两拍）伍奢临死之前，对楚平王留下了一句预言。</em></p>
+      </div>
+      <div class="quote">「楚国君臣其旰食乎！」／「楚之君臣且苦兵矣。」<span class="src">——《史记 · 伍子胥列传》（伍奢临刑之语，大意：楚国的君臣，从此要连饭都吃不踏实了）</span></div>
+      <div class="note cau"><b>考据分寸：</b>《史记》记伍奢预言大意如此，各本字句略异，讲课时用白话「楚国的君臣，从此要苦于战事了」。<b>兄弟对话</b>的白话为《史记》文意转述，不必逐字背原文。</div>
+      <div class="punch"><span class="lab">对照提问</span>「哥哥和弟弟，谁更孝？」——<b>先别回答</b>，把这个问号留到第三则故事再收。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">4</span><span class="ct">逃亡线上的两个人：昭关与江上丈人</span><span class="pt">约 2′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <figure class="art">
+<span class="seal" aria-hidden="true">奔</span>
+<img class="artimg" src="../images/embedded/embed_059.jpg" loading="lazy" alt="插图三·昭关夜奔">
+<figcaption>插图三 · 昭关夜奔（前 522）：关城灯火在身后，山路在脚下——《史记》「橐载而出昭关」；一夜白头是京剧的加工，走投无路是真的</figcaption>
+      </figure>
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>往东逃，第一道生死关叫<b>昭关</b>。关于他怎么过的关，《史记》只用了五个字：</p>
+        <p><b>「橐载而出昭关」</b>——装进口袋里，被人抬出了关。</p>
+        <p>可民间的讲述不满足于这么平淡。京剧《文昭关》里，他被困在关上，一夜之间急白了头发——第二天守关的人，认不出通缉画像上那个黑发男子，他就这么混了出去。</p>
+        <p><em>（一句点透）史书里没有一夜白头；但那种走投无路的急，是真的。</em></p>
+        <p>再往东，到了大江边。一个老渔翁撑船把他渡了过去。上岸以后，伍子胥解下腰间那把价值百金的剑想谢他。</p>
+        <p>渔翁笑了一笑：楚国抓你的赏格是<b>五万石粟</b>，还外加一个大夫的爵位，我都不动心——我会贪你一把剑？说完，划船走了，连名字都没留下。</p>
+        <p><em>（收一句）这是中国文学里最早的隐侠形象之一：做了天大的事，不要名字，不要报答。</em></p>
+      </div>
+      <div class="quote">「橐载而出昭关，夜行而昼伏……鼓腹吹篪，乞食于吴市。」<span class="src">——《史记 · 范睢蔡泽列传》（也见《伍子胥列传》；「一夜白头」为京剧《文昭关》的文学加工）</span></div>
+      <div class="note"><b>渔翁其人：</b>《史记》《吴越春秋》均有渡江赠剑情节，《吕氏春秋》称其为「江上丈人」。课上用「一个不肯留名的老人」即可。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">5 ★</span><span class="ct">为什么偏偏是吴国？三个理由</span><span class="pt">约 2′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>逃亡的人很多，为什么偏偏跑到吴国去？我给你们三个理由，一个比一个实际。</p>
+        <p><b>第一，吴国是楚国的敌人。</b>他要的不是活命，是雪耻——报仇要靠"借力"，而借力，就得借给敌人的敌人。<b>吴楚之间，本来就有世仇。</b></p>
+        <p><b>第二，吴国的政局有一道缝。</b>当时的吴王叫僚，可是他的堂兄公子光不服——公子光说：按我们家的规矩，这个位子本该是我的。这话什么意思？<b>意思是：这个国家，是可以换主人的。</b>伍子胥一到吴国，就看懂了这笔账。</p>
+        <p><b>第三，吴国正在往上走。</b>它想北上争霸，有野心、有地利、缺人才。一个想干事的国家，最缺的就是能干事的人。</p>
+        <p><em>（停）一个楚国最上层的贵族，最后做了吴国都城的总设计师。中间隔着的，是一场灭门血案，和十六年。</em></p>
+      </div>
+      <div class="punch"><span class="lab">收束句（第一则）</span>「楚国给他的是一张通缉令；吴国给他的，是一张城市设计图。」</div>
+      <div class="note"><b>转场：</b>「可是要到哪一天，他才真正能替吴国落笔画城？——先得换一个吴王。」<span class="arrow" style="color:#a3803c">→</span> 直接进第二则。</div>
+    </div>
+  </div>
+
+  <div class="cfoot"><span class="k">本则小结</span>一个小人的恐惧（费无极怕太子即位后清算），牵出一场父夺子妻的丑闻、一起灭门血案，最终把一个楚国贵族变成了楚国的敌人。<b>他的"出奔"不是逃难，是改换阵营。</b></div>
+</div>
+
+<div class="figbox">
+<svg viewBox="0 0 1000 400" role="img" aria-label="故事一 楚宫血案人物关系图">
+  <rect x="0" y="0" width="1000" height="400" fill="#fffdf8"/>
+  <text x="20" y="28" font-size="14" font-family="serif" fill="#9b3b24">图一 · 楚宫血案：一句话，如何毁掉一个家族</text>
+
+  <!-- 秦国公主 -->
+  <rect x="30" y="70" width="150" height="52" rx="8" fill="#f6f1e4" stroke="#e3dbcc"/>
+  <text x="105" y="92" font-size="12.5" text-anchor="middle" fill="#6b6357">秦国</text>
+  <text x="105" y="110" font-size="14" text-anchor="middle" fill="#2e2a25">公主 孟嬴</text>
+
+  <!-- 楚平王 -->
+  <rect x="390" y="62" width="170" height="58" rx="8" fill="#9b3b24"/>
+  <text x="475" y="86" font-size="15" text-anchor="middle" fill="#fff">楚平王（君）</text>
+  <text x="475" y="106" font-size="11.5" text-anchor="middle" fill="#f6e0d6">前527 · 父夺子妻</text>
+
+  <!-- 太子建 -->
+  <rect x="700" y="62" width="170" height="58" rx="8" fill="#f6f1e4" stroke="#e3dbcc"/>
+  <text x="785" y="86" font-size="15" text-anchor="middle" fill="#2e2a25">太子 建</text>
+  <text x="785" y="106" font-size="11.5" text-anchor="middle" fill="#6b6357">出奔 · 后被杀</text>
+
+  <!-- 费无极 -->
+  <rect x="390" y="160" width="170" height="58" rx="8" fill="#fff" stroke="#9b3b24" stroke-width="2"/>
+  <text x="475" y="184" font-size="15" text-anchor="middle" fill="#9b3b24">费无极</text>
+  <text x="475" y="204" font-size="11.5" text-anchor="middle" fill="#6b6357">太子少傅 · 谗臣</text>
+
+  <!-- 伍奢 -->
+  <rect x="200" y="240" width="170" height="56" rx="8" fill="#fff" stroke="#2e2a25" stroke-width="1.5"/>
+  <text x="285" y="264" font-size="15" text-anchor="middle" fill="#2e2a25">伍奢</text>
+  <text x="285" y="284" font-size="11.5" text-anchor="middle" fill="#6b6357">太子太傅 · 下狱</text>
+
+  <!-- 兄弟二人 -->
+  <rect x="60" y="322" width="170" height="52" rx="8" fill="#f6f1e4" stroke="#e3dbcc"/>
+  <text x="145" y="343" font-size="14" text-anchor="middle" fill="#2e2a25">伍尚（兄）</text>
+  <text x="145" y="361" font-size="11.5" text-anchor="middle" fill="#9b3b24">归郢 · 与父同死</text>
+
+  <rect x="330" y="322" width="200" height="52" rx="8" fill="#4a6b52"/>
+  <text x="430" y="343" font-size="14" text-anchor="middle" fill="#fff">伍子胥（弟）</text>
+  <text x="430" y="361" font-size="11.5" text-anchor="middle" fill="#dfeae1">出奔 · 借力复仇</text>
+
+  <!-- 连线 -->
+  <path d="M184 96 L386 91" stroke="#9b3b24" stroke-width="2" fill="none" marker-end="url(#ar1)"/>
+  <text x="285" y="82" font-size="12.5" text-anchor="middle" fill="#9b3b24">迎亲 → 夺媳</text>
+
+  <path d="M475 160 L475 124" stroke="#9b3b24" stroke-width="2" fill="none" marker-end="url(#ar1)"/>
+  <text x="488" y="148" font-size="12.5" fill="#9b3b24">「秦女绝美，王可自取」</text>
+
+  <path d="M564 91 L696 91" stroke="#b3aa9c" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+  <text x="630" y="82" font-size="12.5" text-anchor="middle" fill="#6b6357">另娶齐女</text>
+
+  <path d="M562 180 C640 172 660 140 692 124" stroke="#9b3b24" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ar1)"/>
+  <text x="706" y="196" font-size="12.5" fill="#9b3b24">诬告谋反 · 前522</text>
+
+  <path d="M420 218 C380 232 350 236 330 244" stroke="#2e2a25" stroke-width="2" fill="none" marker-end="url(#ar3)"/>
+  <text x="352" y="228" font-size="12" text-anchor="middle" fill="#6b6357">牵连入狱</text>
+
+  <path d="M245 296 L170 320" stroke="#b3aa9c" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+  <path d="M330 296 L400 320" stroke="#4a6b52" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
+  <text x="560" y="310" font-size="12.5" fill="#2e2a25">「能致汝二子则生，不能则死」</text>
+  <text x="560" y="330" font-size="11.5" fill="#6b6357">楚平王对伍奢的逼命条件</text>
+
+  <defs>
+    <marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#9b3b24"/></marker>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#b3aa9c"/></marker>
+    <marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2e2a25"/></marker>
+    <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#4a6b52"/></marker>
+  </defs>
+</svg>
+<div class="fcap">图一 · 楚宫血案：一句话（「秦女绝美，王可自取」）→ 一桩丑闻 → 一次诬告 → 一个家族的覆灭</div>
+</div>
+
+<!-- ================= 故事二 ================= -->
+<h2 class="sec" id="s2"><span class="no">故事二</span><span class="tt">鱼肠剑——那个刺客，是我推荐的</span><span class="dur">约 10′</span></h2>
+
+<div class="card ok" data-plan="10">
+  <div class="chead">
+    <span class="cn">第二问</span>
+    <h3>他在吴国做了什么</h3>
+    <span class="plan">前522—前514 · 约 10′</span>
+    <span class="done" title="讲完点一下">✓</span>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">1</span><span class="ct">他到吴国时的样子：吹箫乞食</span><span class="pt">约 1′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <figure class="art">
+<span class="seal" aria-hidden="true">箫</span>
+<img class="artimg" src="../images/embedded/embed_060.jpg" loading="lazy" alt="插图四·吴市吹箫">
+<figcaption>插图四 · 吴市吹箫（前 522）：一个楚国的贵族，坐在吴国街边吹箫讨饭——《史记》「鼓腹吹箎，乞食于吴市」</figcaption>
+      </figure>
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>他到吴国的时候，已经一文不名。史书记这段日子，用了四个字：<b>吹箫乞食</b>——他在吴国的街市上，吹箫讨饭。</p>
+        <p>请记住这个画面：十几年后，为苏州画出第一张城市图纸的那个人，是从吹箫讨饭开始的。</p>
+      </div>
+      <div class="note"><b>动作：</b>重复第一则的黑板竖线——把「郢都」那一头划掉，写上「吹箫乞食」四个字。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">2 ★</span><span class="ct">先看懂这笔账：吴国的王位，本来是谁的？</span><span class="pt">约 3′ · 不可省</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>要讲他做的事，得先看懂吴国的家事——这一节是全课最要紧的地方。</p>
+        <p>第十九代吴王叫<b>寿梦</b>，有四个儿子：诸樊、余祭、余昧、季札。寿梦最想把位子传给小儿子季札，因为他最贤。可季札<b>三次推让</b>，死活不肯接。</p>
+        <p>于是吴国走了一条规矩，叫<b>「兄终弟及」</b>：老大传老二，老二传老三——意思是，这样一路轮下去，总该轮到季札了吧。</p>
+        <p>可老三余昧死的时候，季札还是<b>逃了</b>。位子没传给季札，落到了老三的儿子<b>僚</b>头上。</p>
+        <p><em>（停一拍）老大的儿子不服气了。他叫<b>公子光</b>。</em></p>
+        <p>公子光说了六个字：<b>「我真王嗣，当立。」</b>——按"兄终弟及"算，位子轮到季札，季札不要，那就该转回长房；按"父子相继"算，我是长子的长子，更该是我。<b>这笔账，怎么算他都有理。</b></p>
+        <p><em>（点题）而伍子胥一到吴国，就看懂了这笔账。</em></p>
+      </div>
+      <div class="quote">「我真王嗣，当立。」<span class="src">——《史记 · 吴太伯世家》（公子光语，意：我才是先王的嫡嗣，应当继位）</span></div>
+      <div class="note cau"><b>考据（学员可能追问）：</b>僚的身世有两说——《史记》作「余昧之子」，《公羊传》作「长庶也」。两说都指向同一结论：<b>僚不是正当继承人</b>。答「两说并存，指向一致」即可。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">3 ★</span><span class="ct">他不劝伐楚，他送了一个刺客</span><span class="pt">约 2′30″</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>伍子胥想报仇，一开始走的是正路：他<b>劝吴王僚出兵伐楚</b>。这是最正当的一条路——国家名义，光明正大。</p>
+        <p>可有人拦住了这件事。公子光对吴王僚说：伍子胥的父兄被楚国杀了，他劝您打楚国，是为了报自己的私仇，不是为了吴国——这话不能听。</p>
+        <p>伍子胥立刻就明白了两件事：</p>
+        <p>第一，<b>只要王僚在位，他这辈子都打不成楚国</b>；<br>第二，真正想要这个国家、也真正能把这个国家带向强大的人，是公子光。</p>
+        <p>于是他做了一个决定——他不劝伐楚了。他<b>把刺客送给了公子光</b>。</p>
+        <p><em>（慢）他退掉了一个"正当"的方案，换了一个"快"的方案。</em></p>
+      </div>
+      <div class="note cau"><b>讲法分寸：</b>这一节不要绕开"权谋"二字。可以直说：<b>他在这里做的是一个政治选择，不是一个道德选择</b>——这也是第三则故事里他命运的伏笔。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">4 ★</span><span class="ct">鱼肠剑：一盘烤鱼里的匕首（前 515）</span><span class="pt">约 2′30″</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <figure class="art">
+<img class="artimg" src="../images/embedded/embed_061.jpg" loading="lazy" alt="插图五·鱼肠藏剑">
+<figcaption>插图五 · 鱼肠藏剑（前 515）：专诸捧着热气腾腾的大鱼，一步一步走向高座上的吴王僚——鱼腹里藏着的是匕首，也是公子光的王位；推荐他的人，叫伍子胥</figcaption>
+      </figure>
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>伍子胥推荐的人，叫<b>专诸</b>——吴国街市上的屠夫，家里有老母要养，是个孝子。公子光待他极厚。</p>
+        <p>公元前 515 年，机会来了：楚平王死了。吴王僚派自己的两个弟弟带兵伐楚，自己留在国内——帮手少了，防备也松了。</p>
+        <p>公子光设宴请吴王僚。王僚也不傻：他穿着<b>三重甲</b>，满屋子都是亲兵，端菜的人要先在门外脱光衣服、换过衣服才准进去。</p>
+        <p>宴席上，专诸端上来一盘烤鱼。鱼肚子里，藏着一把匕首——就是那柄<b>鱼肠剑</b>。</p>
+        <p>上菜的那一刻，他抽出剑，一击致命。吴王僚当场死去；专诸也被乱刀砍死。</p>
+        <p>公子光即位，就是<b>吴王阖闾</b>。第二年——<b>公元前 514 年，阖闾任伍子胥为「行人」，参与国事。那座城，开工了。</b></p>
+        <p><em>（一句点透）他用一把剑，换来了落笔的资格。</em></p>
+      </div>
+      <div class="note"><b>动作：</b>在图二上用红笔补一条箭头指向「僚」，写「专诸刺僚 · 前515」。典故见《史记·刺客列传》。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">5</span><span class="ct">他不只荐了一个刺客——顺手一笔</span><span class="pt">约 1′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>这不是他唯一一次"荐人"。后来他又向阖闾荐了一个齐国人——<b>孙武</b>，也就是写《孙子兵法》的那位。</p>
+        <p>阖闾想试试他，让他训练宫女。孙武把一百八十名宫女分成两队，请吴王最宠爱的两位姬妾当队长，反复讲解号令——这就是「<b>三令五申</b>」的出处。宫女们哈哈大笑。孙武说：规矩讲明白了还不执行，那是队长的罪。下令——斩两位队长。</p>
+        <p>阖闾在台上急得喊：没有这两个人，我饭都吃不下！孙武只回了八个字：<b>将在军，君命有所不受。</b>两颗人头落地，全场鸦雀无声。</p>
+        <p><em>（收）一个流亡者，在别人的朝堂上，先后把刺客和兵圣送到了君王面前——吴国的班底，就是这样一块一块凑齐的。</em></p>
+      </div>
+      <div class="note"><b>考据：</b>见《史记·孙子吴起列传》。若学员质疑真假，答「传说的生动与史实的骨架，各有各的用处」。</div>
+      <div class="punch"><span class="lab">收束句（第二则）</span>「复仇的路上，他先成全了别人的王位，才拿到自己的图纸。」</div>
+      <div class="note"><b>转场：</b>「此后十六年，他帮吴国打进了楚国的都城，报了父兄的仇。可也正是在这时候，另一把剑，已经在他的名字上磨着了。」<span style="color:#4a6b52">→</span> 进第三则。</div>
+    </div>
+  </div>
+
+  <div class="cfoot"><span class="k">本则小结</span>他不劝伐楚（那报的是私仇、名不正），而是把专诸送给公子光——<b>用一场宫廷政变换来一个能落笔建城的君王</b>。这一手很有效，也很危险：它把"权谋"变成了他一生的方法论。</div>
+</div>
+
+<div class="figbox">
+<svg viewBox="0 0 1000 330" role="img" aria-label="故事二 吴国王位传承线">
+  <rect x="0" y="0" width="1000" height="330" fill="#fffdf8"/>
+  <text x="20" y="28" font-size="14" font-family="serif" fill="#a3803c">图二 · 吴国王位这笔糊涂账（兄终弟及 → 季札逃位 → 僚被截胡 → 公子光夺位）</text>
+
+  <rect x="70" y="60" width="150" height="52" rx="8" fill="#2e2a25"/>
+  <text x="145" y="82" font-size="15" text-anchor="middle" fill="#fff">寿梦</text>
+  <text x="145" y="100" font-size="12" text-anchor="middle" fill="#d8d2c8">第十九代吴王</text>
+
+  <line x1="220" y1="86" x2="300" y2="86" stroke="#c9c0ad" stroke-width="2"/>
+  <text x="260" y="76" font-size="12" text-anchor="middle" fill="#6b6357">四子</text>
+
+  <g>
+    <rect x="300" y="40" width="130" height="46" rx="7" fill="#f6f1e4" stroke="#e3dbcc"/>
+    <text x="365" y="60" font-size="14" text-anchor="middle" fill="#2e2a25">诸樊（长）</text>
+    <text x="365" y="77" font-size="11.5" text-anchor="middle" fill="#6b6357">公子光之父</text>
+
+    <rect x="300" y="102" width="130" height="46" rx="7" fill="#f6f1e4" stroke="#e3dbcc"/>
+    <text x="365" y="122" font-size="14" text-anchor="middle" fill="#2e2a25">余祭（次）</text>
+    <text x="365" y="139" font-size="11.5" text-anchor="middle" fill="#6b6357">—</text>
+
+    <rect x="300" y="164" width="130" height="46" rx="7" fill="#f6f1e4" stroke="#e3dbcc"/>
+    <text x="365" y="184" font-size="14" text-anchor="middle" fill="#2e2a25">余昧（三）</text>
+    <text x="365" y="201" font-size="11.5" text-anchor="middle" fill="#6b6357">僚之父（一说）</text>
+
+    <rect x="300" y="226" width="130" height="46" rx="7" fill="#fff" stroke="#a3803c" stroke-dasharray="4 3"/>
+    <text x="365" y="246" font-size="14" text-anchor="middle" fill="#a3803c">季札（四）</text>
+    <text x="365" y="263" font-size="11.5" text-anchor="middle" fill="#6b6357">三让 · 逃位</text>
+  </g>
+
+  <path d="M365 86 L365 98" stroke="#2e2a25" stroke-width="2" marker-end="url(#b3)"/>
+  <path d="M365 148 L365 160" stroke="#2e2a25" stroke-width="2" marker-end="url(#b3)"/>
+  <text x="443" y="127" font-size="11.5" fill="#6b6357">兄终弟及（一传到底）</text>
+
+  <rect x="530" y="145" width="150" height="54" rx="8" fill="#a3803c"/>
+  <text x="605" y="168" font-size="15" text-anchor="middle" fill="#fff">吴王 僚</text>
+  <text x="605" y="187" font-size="11.5" text-anchor="middle" fill="#f6ecd8">位落三房之子</text>
+  <path d="M430 187 C480 190 500 180 526 174" stroke="#c9c0ad" stroke-width="2" fill="none" marker-end="url(#b2)"/>
+  <text x="470" y="212" font-size="11.5" text-anchor="middle" fill="#6b6357">季札不受 → 三房</text>
+
+  <rect x="530" y="52" width="150" height="54" rx="8" fill="#9b3b24"/>
+  <text x="605" y="74" font-size="15" text-anchor="middle" fill="#fff">公子光</text>
+  <text x="605" y="93" font-size="11.5" text-anchor="middle" fill="#f6e0d6">「我真王嗣，当立」</text>
+  <path d="M430 63 L520 63" stroke="#9b3b24" stroke-width="2" marker-end="url(#b1)"/>
+  <text x="500" y="106" font-size="11.5" text-anchor="middle" fill="#9b3b24">长房之长子</text>
+
+  <line x1="680" y1="79" x2="760" y2="160" stroke="#9b3b24" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="742" y="112" font-size="13" fill="#9b3b24">专诸 · 鱼肠剑</text>
+  <text x="742" y="130" font-size="13" fill="#9b3b24">刺杀 · 前 515</text>
+
+  <rect x="770" y="145" width="150" height="54" rx="8" fill="#4a6b52"/>
+  <text x="845" y="167" font-size="15" text-anchor="middle" fill="#fff">吴王 阖闾</text>
+  <text x="845" y="186" font-size="11.5" text-anchor="middle" fill="#dfeae1">前514 任伍子胥为行人</text>
+  <path d="M760 172 L766 172" stroke="#4a6b52" stroke-width="2"/>
+
+  <rect x="770" y="226" width="150" height="46" rx="8" fill="#f6f1e4" stroke="#e3dbcc"/>
+  <text x="845" y="248" font-size="14" text-anchor="middle" fill="#2e2a25">吴王 夫差</text>
+  <text x="845" y="265" font-size="11.5" text-anchor="middle" fill="#6b6357">第三则故事的主角</text>
+  <path d="M845 199 L845 222" stroke="#c9c0ad" stroke-width="2" marker-end="url(#b2)"/>
+
+  <defs>
+    <marker id="b1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#9b3b24"/></marker>
+    <marker id="b2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#a9a094"/></marker>
+    <marker id="b3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2e2a25"/></marker>
+  </defs>
+</svg>
+<div class="fcap">图二 · 看懂这张图，就懂了伍子胥为什么敢动刀：<b>这个国家的王位，本来就是有争议的</b></div>
+</div>
+
+<!-- ================= 故事三 ================= -->
+<h2 class="sec" id="s3"><span class="no">故事三</span><span class="tt">属镂剑——一个吴国功臣，为什么死在自己人刀下？</span><span class="dur">约 12′</span></h2>
+
+<div class="card must" data-plan="12">
+  <div class="chead">
+    <span class="cn">第三问</span>
+    <h3>他为什么会死</h3>
+    <span class="plan">前506—前473 · 约 12′</span>
+    <span class="done" title="讲完点一下">✓</span>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">1</span><span class="ct">先看他立了多大的功</span><span class="pt">约 2′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>阖闾即位以后，伍子胥做了三件大事：<b>筑城、强兵、破楚</b>。</p>
+        <p>公元前 506 年，吴国联合唐、蔡两国大举西进。<b>柏举</b>一战，五战五胜，攻进了楚国的都城<b>郢</b>。楚昭王仓皇出逃。从父亲和哥哥被杀那天算起，他等了<b>十六年</b>。</p>
+        <p>又过了十二年，公元前 494 年，吴越之间打了一场<b>夫椒之战</b>，吴国大败越国。勾践带着五千残兵退到会稽，派人来求和，说愿意带着妻子，到吴国给吴王当臣妾。</p>
+        <p><em>（转）接下来的这一幕，决定了后面所有人的命运。</em></p>
+      </div>
+      <div class="note"><b>可选补充：</b>破楚之后"掘墓鞭尸"事，《史记》有载，唐司马贞、明末顾炎武皆有质疑——课堂口径「两说并存，问号留给学员」，本精简版不展开。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">2 ★</span><span class="ct">他讲了少康的故事，可听的人一个字没听进去</span><span class="pt">约 2′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>要不要接受勾践的投降？伍子胥坚决反对。他给夫差讲了一个夏朝的故事——<b>少康</b>的故事：</p>
+        <p>少康当年只剩下<b>一成之田、一旅之众</b>——一小块地、一小队人，最后却复了国、夺回了天下。今天你要是放过勾践，就是养虎遗患。</p>
+        <p>夫差没听。他听了太宰<b>伯嚭</b>的话。勾践夫妇入吴为奴，<b>三年之后被放了回去</b>。</p>
+        <p><em>（停一拍，加重）请记住伯嚭这个名字。</em>他和伍子胥一样，是从楚国逃出来的，一样背着灭门之仇——当年害死伍家的费无极灭族之后，伯嚭的父亲也被牵连而死，伯嚭才逃到吴国。<b>同一个吴宫里，两个楚国的难孤：一个忠，一个奸。</b>而二十年后，害死伍子胥的，正是他。</p>
+      </div>
+      <div class="quote">「少康有田一成，有众一旅，而能布其德……遂复禹之绩。」（大意）<span class="src">——《史记 · 吴太伯世家》伍子胥谏夫差语</span></div>
+      <div class="note"><b>呼应第一则：</b>这里可以停一下问学员——「还记得费无极的下场吗？」答案是：他后来被令尹子常灭族，而被他害死的郤宛之子伯嚭，正是从此逃奔吴国的。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">3 ★</span><span class="ct">分歧在哪里：两个人的两张地图</span><span class="pt">约 2′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>夫差想干什么？<b>北上争霸</b>——打齐国、会诸侯、当中原的霸主，像他的祖父、父亲那样风光。他心里的地图上，主角是中原。</p>
+        <p>伍子胥想的是什么？完全相反。他反复劝：<b>越国才是心腹之患，齐国不过是一片石头田</b>，打下来也没有收成。越国就在背后，那才是要命的地方。</p>
+        <p><em>（一句点透）夫差要的是"面子"，伍子胥要的是"命"。</em></p>
+        <p>从此，这个国家里出现了一个最扫兴的人：伐齐，他说不可以；放勾践，他说不可以；跟越国讲和，他还是说——不可以。</p>
+      </div>
+      <div class="quote">「越，腹心之疾；齐，疥癣也。」（语意）<span class="src">——伍子胥谏夫差伐齐语，见《史记》《吴越春秋》相关记载</span></div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">4 ★</span><span class="ct">一个父亲最无奈的决定：把儿子托给敌国</span><span class="pt">约 1′30″</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>公元前 484 年前后，夫差派伍子胥出使齐国。他<b>预感到大祸将至</b>。出发之前，他做了一件事：把儿子托付给了齐国的鲍氏。</p>
+        <p>为什么？他心里比谁都清楚：吴国快到头了，他这一支，不能跟着一起死。</p>
+        <p><em>（停一拍）这件事，立刻被伯嚭抓住了。</em>伯嚭在夫差面前说：把自己儿子送到敌国去，这不是要造反吗？</p>
+        <p><b>一个为国算到最后的老人，被一句话，变成了叛徒。</b></p>
+      </div>
+      <div class="note"><b>动作：</b>在黑板右侧写下两个名字——「伯嚭」与「伍子胥」，中间画一道裂缝，写「谗言」二字。</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">5 ★</span><span class="ct">属镂剑（前 484）</span><span class="pt">约 2′ · 全场最重</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <figure class="art">
+<span class="seal" aria-hidden="true">剑</span>
+<img class="artimg" src="../images/embedded/embed_062.jpg" loading="lazy" alt="插图六·属镂剑">
+<figcaption>插图六 · 属镂剑（前 484）：使者捧剑而来，老臣仰天长叹——「必树吾墓上以梓……抉吾眼县吴东门之上」（图为意象，非实物）</figcaption>
+      </figure>
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>夫差赐给他一把剑——<b>属镂剑</b>，令他自尽。</p>
+        <p>他留下最后两句话：</p>
+        <p><b>第一句</b>——在我的墓上种上梓树，等树长成、能做棺材的那一天，吴国就要亡了。</p>
+        <p><b>第二句</b>——把我的眼睛挖出来，挂在东门上。我要亲眼看着越国的军队，进城灭吴。</p>
+        <p>然后，他自尽了。</p>
+        <p><em>（停三秒。让全场安静。这三秒是这节课最贵的三秒。）</em></p>
+      </div>
+      <div class="quote">「必树吾墓上以梓，令可以为器；而抉吾眼县吴东门之上，以观越寇之入灭吴也。」<span class="src">——《史记 · 伍子胥列传》（「县」通「悬」）</span></div>
+      <div class="note cau"><b>考据：</b>遗言所悬为「吴<b>东</b>门」；后世民间把它与城西的<b>胥门</b>相连，属情感性附会——但正是这份附会，让胥门立起了那尊石像。<b>点明即可，不必纠正。</b></div>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3 class="ph"><span class="pn">6 ★</span><span class="ct">为什么？三层答案</span><span class="pt">约 2′30″</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>现在回答我们第三问：一个吴国的功臣，为什么死在自己人手里？我给你们三层答案，一层比一层深。</p>
+        <p><b>第一层，最直接的：谗言。</b>伯嚭收了越国的贿赂，替勾践说话；而夫差，愿意信他。<em>一个国家的崩塌，往往不是从敌人开始，而是从"君王想听什么"开始。</em></p>
+        <p><b>第二层：他挡了路。</b>一个人坐到那个位子上以后，只想听"可以"，不想听"不可以"。而伍子胥一辈子只会说"不可以"——他成了那个国家最扫兴的人。<em>把最扫兴的人杀掉，是很多君王最后都会做的选择。</em></p>
+        <p><b>第三层，也是最深的：他的位置，从一开始就是错的。</b>——他是楚国人，在吴国做官。他效忠的其实不是哪一个吴王，而是"吴国能不能活下去"这件事本身。当君王的意思和国家的利益分了岔，他一定会站在国家这一边。历史上这样的人，很少有好下场。</p>
+        <p><em>（收一层）所以，他的死不只是被小人害死的，也是被"他是谁"这件事决定的。</em></p>
+        <p>还有最后一个交代。公元前 473 年，越国灭了吴国。夫差被围，派人向勾践求和，勾践不答应。夫差说了一句话：<b>「吾悔不用子胥之言。」</b>他自刎了。传说他临死之前，让人用白布蒙住自己的眼睛——因为他没有脸，到地下去见伍子胥。</p>
+      </div>
+      <div class="quote">「吾悔不用子胥之言，自令陷此。」<span class="src">——《史记 · 吴太伯世家》（夫差自刎前的悔语）；白布蒙眼为后世传说</span></div>
+      <figure class="art">
+<span class="seal" aria-hidden="true">亡</span>
+<img class="artimg" src="../images/embedded/embed_063.jpg" loading="lazy" alt="插图七·姑苏台火">
+<figcaption>插图七 · 姑苏台火（前 473）：越军入吴，夫差自刎——传说他让人用白布蒙住眼睛，因为他没有脸到地下去见伍子胥</figcaption>
+      </figure>
+      <div class="punch"><span class="lab">收束句（第三则）</span>「他算出了吴国的结局，却算不出自己人的刀——因为他算的是一国的国运，而杀他的是一个人的私心。」</div>
+    </div>
+  </div>
+
+  <div class="cfoot"><span class="k">本则小结</span>功臣之死，三因叠加：<b>小人的谗言</b>＋<b>君王的厌听</b>＋<b>他本人"忠国不忠君"的位置</b>。前两条是别人的问题，第三条是他的宿命。</div>
+</div>
+
+<div class="figbox">
+<svg viewBox="0 0 1000 380" role="img" aria-label="故事三 功臣之死的三层原因">
+  <rect x="0" y="0" width="1000" height="380" fill="#fffdf8"/>
+  <text x="20" y="28" font-size="14" font-family="serif" fill="#4a6b52">图三 · 功臣之死的三层原因（由表及里）</text>
+
+  <rect x="40" y="60" width="270" height="86" rx="10" fill="#fff" stroke="#9b3b24" stroke-width="1.6"/>
+  <text x="60" y="88" font-size="14" fill="#9b3b24" font-family="serif">第一层 · 谗言</text>
+  <text x="60" y="112" font-size="13" fill="#2e2a25">伯嚭受贿，替越国说话</text>
+  <text x="60" y="132" font-size="13" fill="#2e2a25">夫差愿意信他</text>
+
+  <rect x="365" y="60" width="270" height="86" rx="10" fill="#fff" stroke="#a3803c" stroke-width="1.6"/>
+  <text x="385" y="88" font-size="14" fill="#a3803c" font-family="serif">第二层 · 挡了路</text>
+  <text x="385" y="112" font-size="13" fill="#2e2a25">一辈子只说「不可以」</text>
+  <text x="385" y="132" font-size="13" fill="#2e2a25">成了国家里最扫兴的人</text>
+
+  <rect x="690" y="60" width="270" height="86" rx="10" fill="#fff" stroke="#4a6b52" stroke-width="1.6"/>
+  <text x="710" y="88" font-size="14" fill="#4a6b52" font-family="serif">第三层 · 他的位置</text>
+  <text x="710" y="112" font-size="13" fill="#2e2a25">楚人仕吴：忠国不忠君</text>
+  <text x="710" y="132" font-size="13" fill="#2e2a25">君意与国利分岔时必站国家</text>
+
+  <path d="M310 103 L360 103" stroke="#c9c0ad" stroke-width="2" marker-end="url(#c2)"/>
+  <path d="M635 103 L685 103" stroke="#c9c0ad" stroke-width="2" marker-end="url(#c2)"/>
+
+  <path d="M175 146 L175 190" stroke="#9b3b24" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M500 146 L500 190" stroke="#a3803c" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M825 146 L825 190" stroke="#4a6b52" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <rect x="330" y="196" width="340" height="60" rx="10" fill="#9b3b24"/>
+  <text x="500" y="222" font-size="16" text-anchor="middle" fill="#fff" font-family="serif">前 484 · 赐属镂剑自尽</text>
+  <text x="500" y="243" font-size="12.5" text-anchor="middle" fill="#f6e0d6">遗言：抉吾眼县吴东门之上，以观越寇之入灭吴也</text>
+
+  <path d="M500 256 L500 288" stroke="#2e2a25" stroke-width="2" marker-end="url(#c3)"/>
+  <rect x="330" y="294" width="340" height="56" rx="10" fill="#f6f1e4" stroke="#e3dbcc"/>
+  <text x="500" y="318" font-size="15" text-anchor="middle" fill="#2e2a25" font-family="serif">前 473 · 越灭吴 · 夫差自刎</text>
+  <text x="500" y="338" font-size="12.5" text-anchor="middle" fill="#9b3b24">「吾悔不用子胥之言。」（传说：以白布蒙眼）</text>
+
+  <defs>
+    <marker id="c2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#b3aa9c"/></marker>
+    <marker id="c3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2e2a25"/></marker>
+  </defs>
+</svg>
+<div class="fcap">图三 · 三层原因叠加，落到一个结果：赐剑自尽；再往下九年，是吴国的灭亡</div>
+</div>
+
+<!-- ================= 收尾 ================= -->
+<h2 class="sec" id="s4"><span class="no">尾声</span><span class="tt">三则故事，一条线</span><span class="dur">约 3′</span></h2>
+
+<div class="card ok" data-plan="3">
+  <div class="chead">
+    <span class="cn">收束</span>
+    <h3>一个敌国的流亡者，成了苏州城的设计师</h3>
+    <span class="plan">约 3′</span>
+    <span class="done" title="讲完点一下">✓</span>
+  </div>
+  <div class="part">
+    <h3 class="ph"><span class="pn">1</span><span class="ct">回看三问</span><span class="pt">约 2′</span><span class="chev">▾</span></h3>
+    <div class="pb">
+      <div class="say"><span class="lab">讲法（口语稿）</span>
+        <p>三则故事讲完了，其实是三问连成的一根线：</p>
+        <p><b>他为什么来？</b>——因为一个小人的恐惧，他家破人亡，被逼出了楚国，也逼着改换了阵营。</p>
+        <p><b>他做了什么？</b>——他用一把剑，换来了落笔的权力，然后为吴国画下了苏州城的第一张图纸。</p>
+        <p><b>他为什么死？</b>——因为他忠的是这个国家的命，而不是某一个人的心意；当两者分岔，他只能被自己人杀掉。</p>
+        <p><em>（停一拍）从"别人容不下他"，到"他容不下别人"，中间隔着的，是仇恨这把刀。</em>（这里可以把第一则留的问号收掉：哥哥选了孝，弟弟选了仇——两个都对，两个都死。）</p>
+        <p>可他还留下了另一样东西。两千五百年过去了，今天苏州古城的门名还能一一对上：阊门、胥门、盘门、娄门、齐门、平门……<b>城址，几乎没有挪动过。</b>2026 年，苏州 2540 岁——而这座城的第一张设计图，是他画的。</p>
+      </div>
+      <div class="punch"><span class="lab">收束句（全场）</span>「一个敌国的流亡者，成了苏州城的设计师——苏州两千五百年的故事，从『不拘一格用人才』开始。」</div>
+      <div class="note"><b>课后小任务：</b>①去胥门走一走，拍一张「我与胥门」；②找一找身边带「胥」字的地名，问问家里老人；③如果伍子胥活在今天，他最想看到苏州的什么？</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec" id="s5"><span class="no">附</span><span class="tt">与完整版大纲的对应关系</span><span class="dur">备课速查</span></h2>
+<div class="how">
+  <ol>
+    <li><b>故事一</b>＝完整版大纲「贰 · 敌国来客」＋「插 · 一张关系图」第一至第三折（费无忌进谗／伍家灭门／伯嚭登场），另并入「壹 · 三个胥字」里的胥江地名链，可作开场引入。</li>
+    <li><b>故事二</b>＝「插 · 一张关系图」第四折（吴王世位）＋第五折（鱼肠剑），另并入「叁 · 一双慧眼」的吴宫教战（孙武）与「肆 · 相土尝水」的筑城开工。</li>
+    <li><b>故事三</b>＝「陆 · 属镂剑下」全部内容（少康之谏／托子于齐／属镂剑／鸱夷沉江／夫差自刎），并入「伍 · 破楚门」的破楚入郢。</li>
+    <li><b>时长换算：</b>三则合计约 37′。若只有 27′：删每则的铺垫小节（故事一第 1·4 节、故事二第 1·5 节、故事三第 1·3 节），保留全部 ★ 小节与收尾即可。</li>
+    <li>逐字稿写作请以本页黑框口语稿为骨架——它已经是可直接照读的完整讲稿，只需按您的语速增删口语垫字。</li>
+  </ol>
+</div>
+
+<footer class="foot">
+  伍子胥筑城 · 三则故事（精简版）<br>
+  据《吴地时光机》网页课件与《伍子胥筑城 · 现场讲解大纲》整理 ｜ 配图一（楚宫血案关系图）· 图二（吴王世位图）· 图三（死因三层图）
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  var tbHead = document.getElementById('tb');
+
+  /* ---------- 顶栏高度变量（供锚点偏移用） ---------- */
+  function headH(){ return tbHead.offsetHeight + 14; }
+  function syncTopH(){ document.documentElement.style.setProperty('--topH', tbHead.offsetHeight + 'px'); }
+
+  /* ---------- 小节折叠 ---------- */
+  [].slice.call(document.querySelectorAll('.part')).forEach(function(pt){
+    var ph = pt.querySelector('.ph');
+    if (!ph) return;
+    ph.addEventListener('click', function(){ pt.classList.toggle('fold'); });
+  });
+  var bFold = document.getElementById('bFold');
+  bFold.addEventListener('click', function(){
+    var anyOpen = [].slice.call(document.querySelectorAll('.part')).some(function(p){ return !p.classList.contains('fold'); });
+    [].slice.call(document.querySelectorAll('.part')).forEach(function(p){ p.classList.toggle('fold', anyOpen); });
+    bFold.classList.toggle('on', anyOpen);
+    bFold.textContent = anyOpen ? '全部展开' : '全部收起';
+  });
+
+  /* ---------- 大字 / 打印 ---------- */
+  var bBig = document.getElementById('bBig');
+  bBig.addEventListener('click', function(){
+    document.body.classList.toggle('big');
+    bBig.classList.toggle('on', document.body.classList.contains('big'));
+    syncTopH();
+  });
+  document.getElementById('bPrint').addEventListener('click', function(){ window.print(); });
+
+  /* ---------- 讲过打勾 ---------- */
+  var doneN = 0;
+  cards.forEach(function(c){
+    var d = c.querySelector('.done'); if (!d) return;
+    d.addEventListener('click', function(e){
+      e.stopPropagation();
+      c.classList.toggle('is-done');
+      doneN = cards.filter(function(x){ return x.classList.contains('is-done'); }).length;
+      render();
+    });
+  });
+
+  /* ---------- 计时 + 应到对照 ---------- */
+  var clock = document.getElementById('clock');
+  var stat = document.getElementById('stat');
+  var started = false, running = false, elapsed = 0, last = 0, timer = null;
+  function fmt(s){ s = Math.floor(s); var m = Math.floor(s/60), x = s%60; return (m<10?'0':'')+m+':'+(x<10?'0':'')+x; }
+  var plans = cards.map(function(c){ return parseFloat(c.getAttribute('data-plan')) || 0; });
+  var cum = [], acc = 0;
+  cards.forEach(function(c){ acc += parseFloat(c.getAttribute('data-plan')) || 0; cum.push(acc); });
+  var totalPlan = acc;
+  var curIdx = -1;
+
+  function planOfCur(){
+    if (curIdx < 0) return null;
+    return cum[curIdx];
+  }
+  function tick(){
+    var now = Date.now();
+    if (running) elapsed += (now - last) / 1000;
+    last = now;
+    clock.textContent = fmt(elapsed);
+    var s = '共 <b>' + totalPlan + '′</b> · 已讲 ' + doneN + ' / ' + cards.length;
+    var p = planOfCur();
+    if (p == null){
+      clock.classList.remove('warn');
+    } else {
+      var d = p - elapsed;   /* >0 富余，<0 超时 */
+      clock.classList.toggle('warn', d < -30);
+      s += ' ｜ 本则应到 <b>' + p + '′</b> · ' +
+           (d > 30 ? '富余 ' + Math.max(1, Math.round(d / 60)) + '′'
+                   : (d < -30 ? '已超 ' + Math.round(-d) + '″' : '基本准时'));
+    }
+    stat.innerHTML = s;
+  }
+  function start(){ if (!running){ running = true; last = Date.now(); if (!timer) timer = setInterval(tick, 500); } }
+  function pause(){ if (running){ running = false; } }
+  clock.addEventListener('click', function(){ running ? pause() : start(); });
+  document.addEventListener('keydown', function(e){
+    var k = e.key.toLowerCase();
+    if (k === 't'){ running ? pause() : start(); }
+    else if (k === 'b'){ bBig.click(); }
+    else if (k === 'd'){ var c = cards[curIdx]; if (c) c.querySelector('.done').click(); }
+  });
+
+  /* ---------- 当前所在则（滚动定位） ---------- */
+  var secs = ['s1','s2','s3','s4'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var chips = [].slice.call(document.querySelectorAll('#chips a'));
+  function sectionIdx(){
+    var y = window.pageYOffset + headH() + 8, hit = 0;
+    for (var i = 0; i < secs.length; i++){ if (secs[i].offsetTop <= y) hit = i; }
+    return hit;
+  }
+  var curChip = -1;
+  function onScroll(){
+    var i = sectionIdx();
+    if (i !== curChip){
+      curChip = i;
+      chips.forEach(function(a, n){ a.classList.toggle('cur', n === i); });
+    }
+    var ci = -1;
+    for (var k = 0; k < cards.length; k++){ if (cards[k].offsetTop <= window.pageYOffset + headH() + 8) ci = k; }
+    if (ci !== curIdx){ curIdx = ci; tick(); }
+    syncTopH();
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* ---------- 索引跳转（避开顶栏） ---------- */
+  function jumpTo(id){
+    var el = document.getElementById(id); if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - headH();
+    window.scrollTo({ top: (y < 0 ? 0 : y), behavior:'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = (a.getAttribute('href') || '').slice(1);
+    if (!id || !document.getElementById(id)) return;
+    e.preventDefault();
+    jumpTo(id);
+  });
+
+  function render(){
+    tick();
+  }
+
+  /* ---------- 初始化 ---------- */
+  syncTopH();
+  render();
+  onScroll();
+  window.addEventListener('resize', function(){ syncTopH(); onScroll(); });
+  if (location.hash && document.getElementById(location.hash.slice(1))){
+    setTimeout(function(){ jumpTo(location.hash.slice(1)); }, 300);
+  }
+})();
+</script>
+<script>
+/* 插图 / 结构图 全屏放大（投屏用） */
+(function(){
+  var ov=null;
+  function build(){
+    if(ov) return ov;
+    ov=document.createElement('div'); ov.id='lens';
+    var x=document.createElement('button'); x.className='x'; x.type='button'; x.textContent='关闭 ✕';
+    var h=document.createElement('div'); h.className='hint'; h.textContent='点任意处或按 Esc 关闭';
+    ov.appendChild(x); ov.appendChild(h);
+    ov.addEventListener('click', close);
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function open(svg){
+    var box=build();
+    [].slice.call(box.querySelectorAll('svg,img.artimg')).forEach(function(s){ s.remove(); });
+    var c=svg.cloneNode(true);
+    c.setAttribute('style',''); c.removeAttribute('width'); c.removeAttribute('height');
+    box.appendChild(c);
+    box.classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  function close(){
+    if(!ov) return;
+    ov.classList.remove('on');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('click', function(e){
+    if(ov && ov.classList.contains('on')) return;
+    var s=e.target.closest('figure.art svg, .figbox svg, figure.art img.artimg');
+    if(!s) return;
+    if(e.target.closest('a')) return;
+    e.preventDefault();
+    open(s);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') close();
+  });
+})();
+</script>
+</body>
+</html>

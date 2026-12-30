@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胥门 · 胥江 · 规划展示馆 —— 研学三大亮点</title>
+<style>
+  :root{ --ink:#2e2a25; --sub:#6b6357; --line:#e4dcc9; --bg:#f7f4ec; --card:#fffdf8; --seal:#9b3b24; --gold:#8a6d3b; --green:#4a6b4f; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Source Han Serif SC","Songti SC","Noto Serif SC",SimSun,serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:15.5px;}
+  .wrap{max-width:980px; margin:0 auto; padding:22px 20px 60px;}
+
+  header.hero{text-align:center; padding:26px 0 6px;}
+  header.hero h1{font-size:27px; letter-spacing:2px; font-weight:700;}
+  header.hero .sub{color:var(--sub); font-size:14.2px; margin-top:7px;}
+  .hr-seal{width:64px; height:4px; background:var(--seal); border-radius:2px; margin:14px auto 0;}
+  .metabar{display:inline-block; margin-top:13px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 18px; font-size:13.6px; color:var(--sub);}
+
+  nav.chips{position:sticky; top:0; z-index:50; background:#f7f4ecf2; backdrop-filter:blur(4px); border-bottom:1px solid var(--line); padding:9px 12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  nav.chips a{font-size:13.2px; color:var(--ink); text-decoration:none; border:1px solid var(--line); background:var(--card); padding:4px 13px; border-radius:999px;}
+  nav.chips a:hover{border-color:var(--seal); color:var(--seal);}
+  #bigbtn{cursor:pointer; font-family:inherit;}
+  body.big{font-size:18px;}
+
+  h2.sec{display:flex; align-items:center; gap:10px; margin:34px 0 14px; font-size:20px; letter-spacing:1px;}
+  h2.sec .no{flex:none; width:32px; height:32px; border-radius:8px; background:var(--seal); color:#fff; font-size:15px; display:flex; align-items:center; justify-content:center;}
+  h2.sec .dur{margin-left:auto; font-size:12.6px; color:var(--sub); font-weight:400; border:1px solid var(--line); padding:2px 10px; border-radius:999px; background:var(--card);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px 16px; margin-bottom:14px;}
+  .card h3{font-size:17.5px; margin-bottom:8px;}
+  .card h3 .tag{display:inline-block; vertical-align:2px; margin-right:8px; background:var(--seal); color:#fff; font-size:12.5px; padding:2px 9px; border-radius:5px; letter-spacing:1px;}
+  .card p{margin:7px 0;}
+  .lead{color:var(--ink);}
+  .say{border:1.6px solid var(--gold); background:#fdfaf1; border-radius:9px; padding:11px 14px; margin:10px 0; font-size:15.2px;}
+  .say b{color:var(--gold);}
+  .pts{margin:8px 0 4px; padding-left:0; list-style:none;}
+  .pts li{position:relative; padding:3px 0 3px 24px; margin:4px 0;}
+  .pts li::before{content:""; position:absolute; left:6px; top:14px; width:7px; height:7px; border-radius:50%; background:var(--seal);}
+  .note{font-size:13.2px; color:var(--sub); background:#f2ede0; border-left:3px solid var(--gold); padding:8px 12px; border-radius:0 8px 8px 0; margin-top:10px;}
+  .note b{color:var(--gold);}
+  .quote{font-size:14.2px; color:var(--sub); text-align:right; margin-top:6px;}
+  .quote span{border-top:1px solid var(--line); padding-top:4px;}
+
+  .route{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 10px 8px; margin:6px 0 4px;}
+  .route svg{width:100%; height:auto; display:block;}
+
+  .hl{border:1.6px solid var(--seal); border-radius:13px; background:var(--card); margin:18px 0; overflow:hidden;}
+  .hl .head{background:linear-gradient(90deg,#9b3b24,#b25437); color:#fff; padding:12px 18px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;}
+  .hl .head .n{font-size:21px; font-weight:700; letter-spacing:1px;}
+  .hl .head .q{font-size:14.5px; opacity:.94;}
+  .hl .body{padding:16px 20px 14px;}
+  .hook{font-size:15.8px; font-weight:700; margin:2px 0 10px;}
+  .hook em{font-style:normal; color:var(--seal);}
+
+  .ph{margin:14px 0 6px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; break-inside:avoid;}
+  .ph img{width:100%; height:auto; display:block;}
+  .ph .cap{font-size:12.4px; color:var(--sub); text-align:center; padding:7px 12px; background:#f7f4ec; border-top:1px solid var(--line);}
+  .ph.v{max-width:430px; margin-left:auto; margin-right:auto;}
+
+  .linkline{background:#eef2ea; border:1px dashed var(--green); border-radius:10px; padding:11px 15px; margin:12px 0; font-size:14.6px;}
+  .linkline b{color:var(--green);}
+
+  .info{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+  .info span{font-size:13.2px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:5px 12px; color:var(--sub);}
+
+  footer{text-align:center; color:var(--sub); font-size:12.8px; margin-top:36px;}
+
+  @media (max-width:720px){
+    body{font-size:14.6px;}
+    .wrap{padding:14px 13px 44px;}
+    header.hero h1{font-size:21px;}
+    h2.sec{font-size:17.5px;}
+    .card,.hl .body{padding:13px 14px 12px;}
+    .hl .head{padding:10px 14px;}
+    .hl .head .n{font-size:17.5px;}
+    .hl .head .q{font-size:13.2px;}
+    .say{font-size:14.2px; padding:9px 11px;}
+    body.big{font-size:16.5px;}
+  }
+  @media print{
+    nav.chips{display:none;}
+    body{background:#fff; font-size:12.5px;}
+    .wrap{max-width:none; padding:0;}
+    .card,.hl,.route{break-inside:avoid; box-shadow:none;}
+    .hl{border-color:#9b3b24;}
+    a{color:inherit; text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<nav class="chips">
+  <a href="#line">动线</a>
+  <a href="#open">第一站</a>
+  <a href="#h1">①平江图模型</a>
+  <a href="#h2">②万年桥·狮子山</a>
+  <a href="#h3">③胥门得名</a>
+  <a href="#shen">深·为什么是他</a>
+  <a href="#link">故事收尾</a>
+  <a href="#info">实用信息</a>
+  <button id="bigbtn" type="button">大字</button>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <h1>胥门 · 胥江 · 规划展示馆</h1>
+  <div class="sub">研学三大亮点 —— 一座门、一座桥、一张图，走完苏州城的一生</div>
+  <div class="hr-seal"></div>
+  <div class="metabar">9 月 23 日 上午 9:00 · 集合：姑苏区万年桥西 · 苏州城市规划展示馆广场 · 全程约 2 小时</div>
+</header>
+
+<h2 class="sec" id="line"><span class="no">线</span><span class="tt">研学动线：一条线走完三站</span><span class="dur">全程步行约 15 分钟</span></h2>
+<div class="route">
+<svg viewBox="0 0 1000 250" role="img" aria-label="动线图">
+  <rect x="0" y="0" width="1000" height="250" fill="#fffdf8"/>
+  <path d="M940 130 C 700 200, 540 190, 430 140 C 320 90, 220 90, 60 150" stroke="#4a6b4f" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>
+  <path d="M940 130 C 700 200, 540 190, 430 140 C 320 90, 220 90, 60 150" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="10 12" fill="none" stroke-linecap="round"/>
+  <!-- 护城河/胥江水纹 -->
+  <path d="M40 208 q22 -10 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0" stroke="#9db4a0" stroke-width="2.4" fill="none" opacity=".7"/>
+  <text x="60" y="238" font-size="13" fill="#6b6357" font-family="serif">护城河 · 胥江水系</text>
+  <!-- 第③站 胥门（终点） -->
+  <g>
+    <rect x="80" y="96" width="150" height="54" rx="8" fill="#9b3b24"/>
+    <text x="155" y="118" font-size="17" text-anchor="middle" fill="#fff" font-family="serif" font-weight="bold">第③站 · 胥门</text>
+    <text x="155" y="140" font-size="12.5" text-anchor="middle" fill="#f4d8cd" font-family="serif">城门下讲得名 · 收尾</text>
+    <path d="M155 96 L138 66 L172 66 Z" fill="#9b3b24"/>
+    <rect x="126" y="52" width="58" height="16" rx="3" fill="#7d2f1c"/>
+  </g>
+  <!-- 站2 万年桥 -->
+  <g>
+    <rect x="400" y="120" width="180" height="54" rx="8" fill="#8a6d3b"/>
+    <text x="490" y="142" font-size="17" text-anchor="middle" fill="#fff" font-family="serif" font-weight="bold">第②站 · 万年桥</text>
+    <text x="490" y="164" font-size="12.5" text-anchor="middle" fill="#efe4cd" font-family="serif">桥上望狮子山方向</text>
+  </g>
+  <!-- 第①站 展示馆（出发） -->
+  <g>
+    <rect x="760" y="86" width="200" height="60" rx="8" fill="#4a6b4f"/>
+    <text x="860" y="110" font-size="17" text-anchor="middle" fill="#fff" font-family="serif" font-weight="bold">第①站 · 规划展示馆</text>
+    <text x="860" y="132" font-size="12.5" text-anchor="middle" fill="#d7e2d6" font-family="serif">馆内看平江图 3D 模型 · 出发</text>
+    <path d="M790 86 L790 62 L930 62 L930 86" stroke="#4a6b4f" stroke-width="4" fill="none"/>
+  </g>
+  <rect x="36" y="176" width="72" height="30" rx="4" fill="#9b3b24"/>
+  <text x="72" y="197" font-size="14" text-anchor="middle" fill="#fff" font-family="serif">研学线</text>
+</svg>
+</div>
+<p class="quote"><span>现场顺序：进馆看图（城的一生）→ 再看桥（山与风水）→ 最后到门（人），由城到桥到门、层层收拢；<br>下面三张亮点卡的编号就是实地先后顺序，按着走即可</span></p>
+
+<h2 class="sec" id="open"><span class="no">开</span><span class="tt">出发前先说一句</span><span class="dur">展示馆广场集合后</span></h2>
+<div class="card">
+  <div class="say"><b>现场开场第一句：</b>「伍子胥这个人——刺客是他荐的，城是他修的，剑是吴王赐的。今天我们走三站：先看一张八百年前的地图，再看一座桥，最后站到他修的城门跟前。走完您就明白，苏州为什么是今天这个样子。」</div>
+  <ul class="pts">
+    <li>三站各问一个问题：门问<strong>「名字」</strong>，桥问<strong>「方位」</strong>，图问<strong>「来路」</strong>——谜底留到现场揭晓</li>
+    <li>三站都在步行范围内，走累了随时可以在城墙边、桥头坐下听，不赶路</li>
+    <li>不需要任何历史基础，跟着走、站着听就行，有疑问随时问</li>
+  </ul>
+</div>
+
+<!-- 亮点1 -->
+<h2 class="sec" id="h1"><span class="no">①</span><span class="tt">馆内 · 平江图 3D 模型</span><span class="dur">约 30–40 分钟（馆内）</span></h2>
+<div class="hl">
+  <div class="head"><span class="n">第 ① 站 · 馆内</span><span class="q">苏州最大的室内平江图 3D 模型——一张 800 年前的城市图纸，立起来了</span></div>
+  <div class="body">
+    <div class="hook">一句话核心：<em>图纸上的城，就是脚下的城。</em></div>
+    <figure class="ph v"><img src="../images/embedded/embed_055.jpg" loading="lazy" alt="馆内平江图3D模型实拍">
+      <div class="cap">馆内实拍：南宋 1229 年的苏州城，立体铺在眼前（摄于苏州规划展示馆）</div></figure>
+    <ul class="pts">
+      <li><strong>平江图是什么：</strong>南宋绍定二年（1229）刻成的石碑城市地图——中国现存最早、最完整的大型石刻城市平面图，原碑存苏州文庙（碑刻博物馆）</li>
+      <li><strong>模型看什么：</strong>整座 1229 年的苏州城立体铺在眼前——河道棋盘、双棋盘格局（水路一套、陆路一套）一眼看懂；找胥门、找万年桥、找自己的家在哪一块</li>
+      <li><strong>图和今天的城对一对：</strong>把宋代《平江图》与当代卫星影像叠合，河道走向吻合度约 87%——这座城<strong>两千五百年城址未变、格局未改</strong>，伍子胥当年画的棋盘，我们今天还在照着走</li>
+      <li><strong>为什么在规划馆：</strong>这座馆就是讲「苏州城的过去、现在、将来」——800 年城市格局基本没变，全世界罕见，这正是它进得了世界遗产大会会场的原因</li>
+      <li><strong>现场找一找：</strong>在模型上找三个地方——胥门、当年吴国宫城的位置、自己家所在的方位</li>
+    </ul>
+    <div class="say"><b>一句话记住：</b>「伍子胥当年相土尝水、象天法地画的那张图，八百年后有人把它刻成了碑，今天又把它立成了模型——城还是那座城。」</div>
+    <div class="note"><b>小注：</b>「苏州最大室内平江图 3D 模型」是馆方说法；平江图刻碑于南宋绍定二年（1229），与「现存最早、最完整的石刻城市平面图之一」同为学界通行说法——听完可以理直气壮地跟人讲。</div>
+  </div>
+</div>
+
+<!-- 亮点2 -->
+<h2 class="sec" id="h2"><span class="no">②</span><span class="tt">万年桥 · 狮子山</span><span class="dur">约 15 分钟（桥上）</span></h2>
+<div class="hl">
+  <div class="head"><span class="n">第 ② 站 · 万年桥</span><span class="q">万年桥为什么不正对胥门？——竟和一座狮子山有关</span></div>
+  <div class="body">
+    <div class="hook">现场要解的谜：<em>「苏州八座城门，七座门外有桥有水门，偏偏胥门两百年没桥——过河靠摆渡。为什么？跟西边一座山有关。」</em></div>
+    <figure class="ph"><img src="../images/embedded/embed_056.jpg" loading="lazy" alt="胥门城墙与远处万年桥航拍">
+      <div class="cap">前景胥门城墙，远处万年桥——桥斜对城门、不在正对面，答案就在本节（《姑苏繁华图》古今对照航拍）</div></figure>
+    <ul class="pts">
+      <li><strong>风水这段，四步听完：</strong>①胥门直线正对西边的狮子山（古称岞崿山）；②形家（风水先生）说：山如狮子、煞气狰狞，造桥等于把煞气引进城；③于是近两百年胥门外护城河上不许建桥——明嘉靖有人建，倭寇一来被拆；清康熙有人打桩，南濠街一场大火，风水先生一封信，桥又黄了；④过河全靠「三摆渡」，江宽水急，风大就翻船</li>
+      <li><strong>反转（点睛）：</strong>乾隆五年（1740），巡抚徐士林、知府汪德馨<strong>不信邪</strong>，力排风水说建桥——但桥址选在三摆渡处、<strong>横跨胥江</strong>，不在城门正对面。这就是今天万年桥斜对胥门的由来</li>
+      <li><strong>桥有多体面：</strong>三孔石墩木梁、两坡石阶各 53 级，西堍石牌坊题「三吴第一桥」；建成当天年画铺连夜刻出《姑苏万年桥》年画，卖到日本——神户市立博物馆至今藏有原版</li>
+      <li><strong>站在桥上往哪看：</strong>往西看是狮子山方向（古人说的「煞气从那来」），往桥下看是胥江水（从太湖来）——一比划就懂</li>
+    </ul>
+    <div class="say"><b>一句话记住：</b>「一座桥跟一座山较了两百年劲，最后赢的不是风水，是老百姓的脚底板——桥名万年，万年就是天天有人走。」</div>
+    <p class="quote"><span>徐士林《万年桥记》驳风水说原话：「究其说，则以岞崿山势狰狞，多煞气……嘻！亦惑矣。」（大意：说什么狮子山煞气——哼，迷信！）</span></p>
+    <div class="note"><b>小注：</b>狮子山（古称岞崿山）正对胥门、故无水门不宜建桥——袁宏道《岞崿》与徐士林《万年桥记》均有记载（苏州档案信息网）。桥址选在三摆渡处、横跨胥江，是志书里的坐标事实；至于「煞气」的因果，是<strong>古人自己的解释</strong>，我们今天听的是一个故事。另有「严嵩拆紫石巨桥运回江西分宜」一说，真伪存争，当个包袱听听就好。</div>
+  </div>
+</div>
+
+<!-- 亮点3 -->
+<h2 class="sec" id="h3"><span class="no">③</span><span class="tt">胥门 · 得名</span><span class="dur">约 10 分钟（城门下收尾）</span></h2>
+<div class="hl">
+  <div class="head"><span class="n">第 ③ 站 · 胥门</span><span class="q">胥门为什么叫胥门？——原来和苏州古城的这位总设计师有关</span></div>
+  <div class="body">
+    <div class="hook">现场要解的谜：<em>「八座城门，盘门因水盘绕、阊门通阊阖天门，各有来历。胥门的胥，是哪两个字？」</em></div>
+    <ul class="pts">
+      <li><strong>主流说法：</strong>「胥」＝<strong>伍子胥</strong>——苏州城的总设计师。城是他筑的，门外的胥江相传也是他主持开凿，吴国大军正是从这条水路出太湖、溯江而上伐楚报仇；百姓感念他，把这座西南的门叫作胥门</li>
+      <li><strong>故事的结尾就在这扇门上：</strong>伍子胥死后，传说吴王夫差把他的眼睛悬在胥门城头，要他「看越军入吴」——那把赐死的属镂剑，最后落点就是这座城门</li>
+      <li><strong>再听一层（爱较真的可以问）：</strong>苏州地方志办还有一说：「胥」早于伍子胥——上古佐禹治水的贤臣封于吴地，其地称「故胥」，「姑胥」转音就是「姑苏」；胥门之名见于《越绝书》所记九曲路，可登姑胥之台望太湖。也就是说：<strong>门可能因「胥地」得名，又因「伍子胥」而不朽</strong></li>
+      <li><strong>站在城门下再看一眼：</strong>「门因为人有了名字，人因为城有了千年——两千五百年了，苏州人没忘记这位总设计师。」</li>
+    </ul>
+    <div class="say"><b>一句话记住：</b>「说门因伍子胥得名也好，说胥地早就有也罢——两千五百年过去，苏州人提起这扇门，想起的都是同一个人。」</div>
+    <div class="note"><b>小注：</b>「纪念伍子胥」是通行说法；「故胥—姑苏转音、胥门之名早于伍子胥」则是苏州市地方志办引《越绝书》《左传》的学术口径。两说并不冲突——<strong>门可能因「胥地」得名，又因「伍子胥」而不朽。</strong></div>
+  </div>
+</div>
+
+<h2 class="sec" id="shen"><span class="no">深</span><span class="tt">人物深一层 · 为什么筑城的是伍子胥？</span><span class="dur">胥门下加讲 3–5 分钟</span></h2>
+<div class="card">
+  <div class="hook">现场要解的谜：<em>「春秋时期会筑城的能人不止一个，凭什么这座千古名城交到了一个逃亡者手里？」</em></div>
+  <ul class="pts">
+    <li><strong>家世底气——顶级贵族教育：</strong>伍家是楚国「三世忠臣」的门阀——曾祖父伍参在邲之战一句话帮楚庄王定下霸业，祖父伍举历事四朝以敢谏闻名，父亲伍奢是太子的老师。伍子胥自幼<strong>「少好于文，长习于武，文治邦国，武定天下」</strong>——文武两手都是家学</li>
+    <li><strong>本行经验——他干过这行：</strong>出逃前，伍子胥在楚国<strong>樊城当过城守</strong>（今湖北襄阳一带的北部边防重镇）。守城的实战、当地的水文地理、城防体系，他摸了整整几年——这些经验后来原封不动<strong>「反哺」给了吴国</strong>。所以筑城对他不是赶鸭子上架，是本行</li>
+    <li><strong>吴楚之间的「技术代差」——不是不想建，是真没人会：</strong>吴国立国数百年，太伯当年建的城不过<strong>「周三里二百步」</strong>，此后重心一直在水战和兵器（吴钩、宝剑名满天下），都邑始终是小城邑规模；而对面楚国的郢都（今纪南城遗址）方圆约 16 平方公里，是春秋时期的南方第一大都会，夯土城墙、城门水门体系经营了几百年。<strong>筑城这门「功课」吴国从没系统学过——有工匠，却没有既懂城防又懂水利、能总揽全局的规划型统帅</strong>；伍子胥正是把郢都一带积累的整套经验，打包带来了吴国</li>
+    <li><strong>从对话看阖闾——起初未必识得筑城的紧迫：</strong>《吴越春秋》里那段著名对话，是阖闾主动发问：「寡人欲强国霸王，何由而可？」——征求方案的口气，说明他此刻想的是报仇争霸的「快招」，未必先想到筑城这种慢功夫；他也自陈家底<strong>「君无守御，民无所依，仓库不设，田畴不垦」</strong>——缺什么他心里有数，缺的正是把短板变成蓝图的那个人。伍子胥抢在前头答「必先立城郭」，把慢功夫说成了争霸的第一块基石——君臣这才真正对上了眼</li>
+    <li><strong>知遇的底层逻辑——君臣互相成全：</strong>公子光刺僚夺位后内外交困：僚的两位王弟带着军队投了楚国，庆忌在卫国招兵买马，德高望重的季札终身不再入吴——新政权急需立国根基。伍子胥给的完整方案是十二个字——<strong>「立城郭，设守备，实仓廪，治兵库」</strong>。公子光要的是王位霸业，伍子胥交的不是一张图纸，是一整套立国方案</li>
+    <li><strong>系统工程——八年的奇迹：</strong>他「相土尝水，象天法地」科学选址；在三面受敌的态势下布下三道防线（西有太湖丘陵为屏障，望虞河第一道、湿地第二道、城墙第三道）；更关键的是<strong>筑城、治水、练兵、屯粮四件事同步推进</strong>——从筑城到柏举之战破楚只用了八年，靠的不是蛮干，是系统规划、分步实施</li>
+    <li><strong>不拘一格的团队：</strong>阖闾大胆任用外来客卿——伍子胥、伯嚭是楚国人，孙武是齐国人，在讲出身门第的春秋是破天荒的事。伍子胥<strong>七次举荐孙武</strong>，兵圣才得以登台——用好一个人，等于用好一群人</li>
+  </ul>
+  <div class="say"><b>一句话记住：</b>「公子光赏识伍子胥，不是怜悯一个落难贵族，而是看中了他肚子里那套治国本事；伍子胥报答知遇，也不是空谈忠心，而是交出了一座两千五百年没挪过窝的城——这才叫互相成全。」</div>
+  <div class="note"><b>小注（较真用）：</b>①伍子胥官职两说——《史记》记为「行人」（外交差遣），2008 年入藏清华的战国竹简《系年》则记「伍员为吴太宰」，学界普遍认为<strong>太宰（相当于相国）才是他的核心职务</strong>，「行人」是联络蔡唐两国时的临时差遣；②「欲强国霸王，何由而可」「君无守御，民无所依」「周三里二百步」等对话与记载出自<strong>《吴越春秋·阖闾内传》</strong>（《史记·伍子胥列传》所记两人对话集中在伐楚战略，未载筑城问答）；纪南城遗址面积约 16 平方公里为考古通行口径；③本文中「吻合度 87%」「河道密度」等数字为研究估算口径，讲解时说「八九不离十」「大约」即可，不必咬死数字。</div>
+</div>
+
+<h2 class="sec" id="link"><span class="no">续</span><span class="tt">三个伍子胥的故事，在这条路上收尾</span><span class="dur">边走边连起来</span></h2>
+<div class="card">
+  <div class="linkline"><b>开篇一眼 · 平江图模型：</b>人给城画了图，城给人立了传——两千五百年后，我们还在照着他画的格局过日子。</div>
+  <div class="linkline"><b>「出奔吴国」· 胥门与胥江：</b>他逃出楚国，为的是报仇；后来筑的这座城，今天叫苏州。门外的胥江相传由他主持开凿——吴国大军正是从这条水路出太湖、溯江伐楚。</div>
+  <div class="linkline"><b>「专诸刺王僚」· 万年桥：</b>那场王位血雨腥风过去近两百年，才有三摆渡口上的万年桥——太平年代的桥，比乱世里任何一把剑都珍贵。</div>
+  <div class="linkline"><b>「伍子胥之死」· 胥门城下收尾：</b>传说夫差把他的眼睛悬在胥门城头，要他「看越军入吴」——刺客、城、剑，三件事最后都汇到这座门上。</div>
+</div>
+
+<h2 class="sec" id="info"><span class="no">讯</span><span class="tt">实用信息</span></h2>
+<div class="card">
+  <div class="info">
+    <span>展示馆：姑苏区阊胥路 32 号（泰让桥北堍）</span>
+    <span>东接万年桥 · 南濒胥江 · 东临护城河</span>
+    <span>免费入场 · 无需预约</span>
+    <span>开放 9:00–16:00 · <strong style="color:#9b3b24">周一闭馆</strong></span>
+    <span>2004 年第 28 届世界遗产大会主会场</span>
+    <span>公交「胥门」站：7 / 51 / 70 / 300 / 522 / 921 路</span>
+  </div>
+  <div class="note" style="margin-top:12px;"><b>当天怎么走：</b>上午 9:00 展示馆广场集合 → 馆内看模型 30–40 分钟（开馆人少，看得从容）→ 万年桥约 15 分钟 → 胥门城下约 10 分钟收尾；全程约 2 小时。<strong>故事的高潮留在最后——胥门城下收尾</strong>。</div>
+</div>
+
+<footer>胥门 · 胥江 · 规划展示馆 —— 研学三大亮点 · 2026 年 9 月 23 日 上午</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('bigbtn');
+  btn.addEventListener('click',function(){ document.body.classList.toggle('big'); btn.textContent=document.body.classList.contains('big')?'标准':'大字'; });
+  document.querySelectorAll('nav.chips a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=a.getAttribute('href').slice(1), t=document.getElementById(id);
+      if(t) setTimeout(function(){ window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-64,behavior:'smooth'}); },0);
+    });
+  });
+})();
+</script>
+</body>
+</html>
