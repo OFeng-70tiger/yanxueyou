@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#17140f">
+<meta name="format-detection" content="telephone=no">
+<title>清·徐扬《姑苏繁华图》阊门至虎丘段 · 可放大长卷</title>
+<meta name="description" content="自阊门出城、沿七里山塘、至虎丘收笔——徐扬自跋一并收录。拖动横移展卷，双指捏合放大细看。">
+<meta property="og:title" content="《姑苏繁华图》阊门至虎丘段 · 高清可放大">
+<meta property="og:description" content="拖动横移展卷，双指捏合放大，阊门 · 七里山塘 · 虎丘，一键放大细看。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gusu-fanhua-scroll.app.workbuddy.host/changmenhuqiu/">
+<meta property="og:image" content="https://gusu-fanhua-scroll.app.workbuddy.host/changmenhuqiu/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《姑苏繁华图》阊门至虎丘段 · 高清可放大">
+<meta name="twitter:image" content="https://gusu-fanhua-scroll.app.workbuddy.host/changmenhuqiu/share.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#17140f;color:#e8dfd0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#app{display:flex;flex-direction:column;height:100%}
+
+/* 顶栏 */
+header{flex:0 0 auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding:9px 14px 8px;background:linear-gradient(#211c15,#1a1611);border-bottom:1px solid #302819;z-index:6}
+header h1{font-size:15px;font-weight:600;letter-spacing:.6px;color:#eadcbb}
+header .sub{font-size:11px;color:#8b7f6d;letter-spacing:.2px}
+
+/* 画心舞台 */
+#stage{position:relative;flex:1 1 auto;overflow:hidden;background:#0f0d0a;
+  touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#layer{position:absolute;inset:0}
+#layer img{position:absolute;left:0;top:0;display:block;will-change:transform}
+#base{position:absolute;left:0;top:0;display:block;filter:saturate(.96)}
+.tile{opacity:0;transition:opacity .25s ease-out}
+.tile.in{opacity:1}
+
+/* 控制按钮 */
+#ctrl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+#ctrl button{width:44px;height:36px;border:1px solid #453925;border-radius:9px;
+  background:rgba(28,23,17,.82);color:#e3d4b2;font-size:13px;font-family:inherit;
+  letter-spacing:.5px;backdrop-filter:blur(6px);cursor:pointer;line-height:1}
+#ctrl button:active{background:#3a2f1f}
+
+/* 加载指示 */
+#load{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:14px;
+  background:rgba(20,16,11,.78);border:1px solid #3b3120;color:#c9b98f;
+  font-size:11.5px;letter-spacing:.4px;z-index:5;opacity:0;transition:opacity .25s;pointer-events:none}
+#load.on{opacity:1}
+
+/* 首次提示 */
+#hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;
+  padding:12px 20px;border-radius:12px;background:rgba(18,14,10,.86);border:1px solid #4a3d26;
+  color:#e0d1ac;font-size:13.5px;letter-spacing:.6px;text-align:center;line-height:1.9;
+  pointer-events:none;transition:opacity .5s}
+#hint b{color:#f0dcae;font-weight:600}
+#hint.hide{opacity:0}
+
+/* 底部全卷索引条 */
+footer{flex:0 0 auto;background:linear-gradient(#1a1611,#14110d);border-top:1px solid #302819;z-index:6}
+#strip{position:relative;height:60px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:ew-resize}
+#strip::-webkit-scrollbar{display:none}
+#stripInner{position:relative;height:48px;margin:6px 0;width:max-content}
+#mini{height:48px;display:block;border-radius:2px;pointer-events:none}
+#win{position:absolute;top:-2px;bottom:-2px;border:1.5px solid #e0b45c;border-radius:3px;
+  background:rgba(224,180,92,.16);box-shadow:0 0 0 1px rgba(0,0,0,.5) inset;pointer-events:none}
+#pos{padding:0 12px 7px;font-size:11px;color:#8b7f6d;letter-spacing:.4px;display:flex;
+  justify-content:space-between;gap:8px}
+#pos em{font-style:normal;color:#c0a977}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>清·徐扬《姑苏繁华图》阊门至虎丘段</h1>
+    <span class="sub">纸本设色 · 纵 36.5 × 横 1241 厘米（画心）· 辽宁省博物馆藏 · 本段含徐扬自跋 · 底部色条可拖动定位</span>
+  </header>
+
+  <div id="stage">
+    <img id="base" src="preview.jpg" alt="">
+    <div id="layer"></div>
+    <div id="ctrl">
+      <button data-a="whole" title="看全卷">全卷</button>
+      <button data-a="h" title="整幅适高">适高</button>
+      <button data-a="out" title="缩小">−</button>
+      <button data-a="in" title="放大">＋</button>
+    </div>
+    <div id="load">正在加载…</div>
+    <div id="hint"><b>拖动</b>横移画卷<br><b>双指捏合</b>放大细看<br>底部色条可快速定位</div>
+  </div>
+
+  <footer>
+    <div id="strip"><div id="stripInner"><img id="mini" src="minimap.jpg" alt="全卷索引"><div id="win"></div></div></div>
+    <div id="pos"><span id="posL"></span><span id="posR">自阊门向左展卷，至虎丘收笔</span></div>
+  </footer>
+</div>
+
+<script src="meta.js"></script>
+<script>
+(function(){
+  var META = window.__META__;
+  if(!META){ document.getElementById('load').textContent='meta.js 未加载'; document.getElementById('load').classList.add('on'); return; }
+  var FW = META.fullW, FH = META.fullH, TW = META.tileW, LV = META.levels;
+  var stage = document.getElementById('stage'), layer = document.getElementById('layer');
+  var base = document.getElementById('base'), mini = document.getElementById('mini');
+  var strip = document.getElementById('strip'), winBox = document.getElementById('win');
+  var loadEl = document.getElementById('load'), hint = document.getElementById('hint');
+  var posL = document.getElementById('posL');
+
+  var k = 0.5, ox = 0, oy = 0;
+  var DPR = Math.max(2, Math.min(3, window.devicePixelRatio || 1));
+  var pool = {}, raf = 0, pending = 0, hinted = false;
+  var MAXK = 1.8;
+
+  function vw(){ return stage.clientWidth; }
+  function vh(){ return stage.clientHeight; }
+  function kmin(){ return Math.min(vw()/FW, vh()/FH); }
+  function ck(v){ return Math.max(kmin(), Math.min(MAXK, v)); }
+
+  function clampView(){
+    var w = vw()/k, h = vh()/k;
+    ox = (w >= FW) ? (FW - w)/2 : Math.max(0, Math.min(FW - w, ox));
+    oy = (h >= FH) ? (FH - h)/2 : Math.max(0, Math.min(FH - h, oy));
+  }
+  function req(){ if(!raf) raf = requestAnimationFrame(render); }
+
+  function render(){
+    raf = 0;
+    clampView();
+    var W = vw(), H = vh(), li, i, lv, s, c0, c1, c, key, el, ix, iw, need = {};
+
+    base.style.width  = (FW*k) + 'px';
+    base.style.height = (FH*k) + 'px';
+    base.style.left   = (-ox*k) + 'px';
+    base.style.top    = (-oy*k) + 'px';
+
+    var target = k * DPR * FW;                 // 目标：1 图像像素 ≈ 1 设备像素
+    li = LV.length - 1;
+    for(i = 0; i < LV.length; i++){ if(LV[i].w <= target){ li = i; break; } }
+    lv = LV[li]; s = FW / lv.w;                // s = 该层 1 像素对应多少全图像素
+
+    c0 = Math.max(0, Math.floor(ox/(TW*s)) - 1);
+    c1 = Math.min(lv.cols - 1, Math.floor((ox + W/k)/(TW*s)) + 1);
+    for(c = c0; c <= c1; c++){
+      key = li + '_' + c;
+      need[key] = 1;
+      el = pool[key];
+      if(!el){
+        el = document.createElement('img');
+        el.className = 'tile';
+        el.alt = '';
+        el.src = 'tiles/' + li + '/' + c + '.jpg';
+        (function(node){
+          pending++;
+          loadEl.classList.add('on');
+          node.onload = function(){ node.classList.add('in'); pending--; if(pending<=0) loadEl.classList.remove('on'); };
+          node.onerror = function(){ pending--; if(pending<=0) loadEl.classList.remove('on'); };
+        })(el);
+        layer.appendChild(el);
+        pool[key] = el;
+      }
+      ix = c * TW * s;
+      iw = Math.min(TW, lv.w - c*TW) * s;
+      el.style.left   = ((ix - ox)*k) + 'px';
+      el.style.top    = ((0  - oy)*k) + 'px';
+      el.style.width  = (iw*k) + 'px';
+      el.style.height = (FH*k) + 'px';
+    }
+    for(key in pool){ if(!need[key]){ pool[key].remove(); delete pool[key]; } }
+
+    // 底部索引条
+    var sw = mini.clientWidth || 1;
+    var lpx = (ox/FW)*sw;
+    var wpx = Math.max(7, (vw()/k/FW)*sw);
+    winBox.style.left  = lpx + 'px';
+    winBox.style.width = wpx + 'px';
+    strip.scrollLeft = lpx + wpx/2 - strip.clientWidth/2;
+
+    // 手卷自右向左展卷：卷首在图右端，默认从卷首起
+    var pct = Math.max(0, Math.min(100, Math.round((GATE_X - (ox + vw()/k/2)) / GATE_X * 100)));
+    posL.textContent = '展卷进度：自阊门 ' + pct + '%';
+    if(!hinted && pending === 0){ hinted = true; setTimeout(function(){ hint.classList.add('hide'); }, 900); }
+  }
+
+  function fitWhole(){ k = ck(Math.min(vw()/FW, vh()/FH) * 0.97); ox = (FW - vw()/k)/2; oy = (FH - vh()/k)/2; req(); }
+  function fitHeight(){
+    var cx = ox + vw()/k/2;
+    k = ck(vh()*0.93/FH);
+    ox = cx - vw()/k/2; oy = (FH - vh()/k)/2; req();
+  }
+  function zoomAt(f, px, py){
+    var ix = ox + px/k, iy = oy + py/k;
+    k = ck(k*f);
+    ox = ix - px/k; oy = iy - py/k; req();
+  }
+
+  /* ---------- 手势：拖动 / 双指捏合 ---------- */
+  var pts = {}, g = null;
+  function rel(e){ var r = stage.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+  function startG(){
+    var ids = Object.keys(pts);
+    if(ids.length === 1){
+      g = {t:'pan', x: pts[ids[0]].x, y: pts[ids[0]].y, ox: ox, oy: oy};
+    } else if(ids.length >= 2){
+      var a = pts[ids[0]], b = pts[ids[1]];
+      var mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+      g = {t:'pinch', d: Math.max(1, Math.hypot(a.x-b.x, a.y-b.y)), k: k,
+           ix: ox + mx/k, iy: oy + my/k};
+      hideHint();
+    } else { g = null; }
+  }
+  function hideHint(){ hint.classList.add('hide'); }
+
+  stage.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    stage.setPointerCapture(e.pointerId);
+    var p = rel(e); pts[e.pointerId] = p;
+    startG();
+    stage.classList.add('drag');
+    hideHint();
+  });
+  stage.addEventListener('pointermove', function(e){
+    if(!(e.pointerId in pts)) return;
+    var p = rel(e), ids, a, b, d, mx, my, f;
+    pts[e.pointerId] = p;
+    if(!g) return;
+    ids = Object.keys(pts);
+    if(g.t === 'pan' && ids.length === 1){
+      ox = g.ox - (p.x - g.x)/k;
+      oy = g.oy - (p.y - g.y)/k;
+      req();
+      e.preventDefault();
+    } else if(g.t === 'pinch' && ids.length >= 2){
+      a = pts[ids[0]]; b = pts[ids[1]];
+      d = Math.max(1, Math.hypot(a.x-b.x, a.y-b.y));
+      mx = (a.x+b.x)/2; my = (a.y+b.y)/2;
+      f = d / g.d;
+      k = ck(g.k * f);
+      ox = g.ix - mx/k; oy = g.iy - my/k;
+      req();
+      e.preventDefault();
+    }
+  });
+  function up(e){
+    if(!(e.pointerId in pts)) return;
+    delete pts[e.pointerId];
+    startG();
+    if(!Object.keys(pts).length) stage.classList.remove('drag');
+  }
+  stage.addEventListener('pointerup', function(e){
+    var p = rel(e), now = Date.now();
+    if(pts[e.pointerId] && g && g.t === 'pan'){
+      if(now - lastTap < 320 && Math.abs(p.x-lastP.x) < 26 && Math.abs(p.y-lastP.y) < 26){
+        zoomAt(1.9, p.x, p.y); lastTap = 0;
+      } else { lastTap = now; lastP = p; }
+    }
+    up(e);
+  });
+  stage.addEventListener('pointercancel', up);
+  var lastTap = 0, lastP = {x:0,y:0};
+
+  stage.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var r = stage.getBoundingClientRect();
+    zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top);
+  }, {passive:false});
+
+  /* ---------- 底部索引条：拖动即跳转 ---------- */
+  var sDrag = false;
+  function jump(clientX){
+    var r = mini.getBoundingClientRect();
+    var fx = Math.max(0, Math.min(1, (clientX - r.left)/r.width));
+    ox = fx*FW - vw()/k/2;
+    req();
+  }
+  strip.addEventListener('pointerdown', function(e){
+    sDrag = true; strip.setPointerCapture(e.pointerId); jump(e.clientX);
+  });
+  strip.addEventListener('pointermove', function(e){ if(sDrag){ jump(e.clientX); e.preventDefault(); } });
+  strip.addEventListener('pointerup', function(){ sDrag = false; });
+  strip.addEventListener('pointercancel', function(){ sDrag = false; });
+
+  /* ---------- 按钮 / 键盘 ---------- */
+  document.getElementById('ctrl').addEventListener('click', function(e){
+    var a = e.target.getAttribute('data-a'); if(!a) return;
+    if(a === 'whole') fitWhole();
+    else if(a === 'h') fitHeight();
+    else if(a === 'in') zoomAt(1.45, vw()/2, vh()/2);
+    else if(a === 'out') zoomAt(1/1.45, vw()/2, vh()/2);
+    hideHint();
+  });
+  window.addEventListener('keydown', function(e){
+    var step = vw()/k*0.2;
+    if(e.key === 'ArrowRight'){ ox += step; req(); }
+    else if(e.key === 'ArrowLeft'){ ox -= step; req(); }
+    else if(e.key === 'ArrowDown'){ oy += step; req(); }
+    else if(e.key === 'ArrowUp'){ oy -= step; req(); }
+    else if(e.key === '+' || e.key === '='){ zoomAt(1.3, vw()/2, vh()/2); }
+    else if(e.key === '-'){ zoomAt(1/1.3, vw()/2, vh()/2); }
+    else if(e.key === '0'){ fitWhole(); }
+    else return;
+    e.preventDefault();
+  });
+  window.addEventListener('resize', function(){ k = ck(k); req(); });
+
+  var GATE_X = 7050;  // 阊门城门中心（裁剪图坐标，构建脚本注入）
+  /* ---------- 起始视窗 ---------- */
+  function init(){
+    var q = location.search;
+    if(/x=/.test(q)){                       // 便于校验：?x=0.5&k=0.5
+      var mx = /[?&]x=([\d.]+)/.exec(q), mk = /[?&]k=([\d.]+)/.exec(q);
+      k = ck(mk ? parseFloat(mk[1]) : 0.5);
+      ox = (mx ? parseFloat(mx[1]) : 0.5)*FW - vw()/k/2;
+      oy = (FH - vh()/k)/2;
+      hinted = true; hint.classList.add('hide');
+    } else {
+      fitHeight();
+      // 默认停在阊门城门处（一打开即见城楼·门洞·吊桥）；进度以阊门为 0 点
+      ox = GATE_X - vw()/k/2;
+      if(ox > FW - vw()/k) ox = FW - vw()/k;
+      if(ox < 0) ox = 0;
+    }
+    req();
+    setTimeout(function(){ if(!hinted) hint.classList.add('hide'); }, 6000);
+  }
+  if(document.readyState === 'complete') init();
+  else window.addEventListener('load', init);
+  req();
+})();
+</script>
+</body>
+</html>
